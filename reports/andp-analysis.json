@@ -1,0 +1,4452 @@
+{
+  "schema": "brainage-eu-analysis/1",
+  "rom": {
+    "title": "DS TRAINING",
+    "game_code": "ANDP",
+    "maker_code": "01",
+    "unit_code": 0,
+    "version": 0,
+    "size": 16777216,
+    "sha256": "6b7beaf059af57c6b53717f851554aa83996d43b9d455dcc176a44fa55f75b43",
+    "sha1": "a4c8b20886cbfc44311658b97aeb23b407f7aba2",
+    "md5": "588b392dfd20e8c670ab3a2b2ee79cd8",
+    "arm9": {
+      "offset": 16384,
+      "entry": 33556480,
+      "ram": 33554432,
+      "size": 878584,
+      "sha256": "d765014178b3a7df65ad17dfa39c3958ec2b7d5b4266d90a1d4c5ed5eca4eb16"
+    },
+    "arm7": {
+      "offset": 895488,
+      "entry": 37224448,
+      "ram": 37224448,
+      "size": 159524,
+      "sha256": "abef0964e4dde0ad115b814ff5b31a3e748c48691bed8cd4e910bb709069b931"
+    },
+    "fnt": {
+      "offset": 1055232,
+      "size": 18899
+    },
+    "fat": {
+      "offset": 1074176,
+      "size": 7984
+    }
+  },
+  "reference_ande": {
+    "rom_sha256": "ac83193346fdca6ea449a6cb60bbe44d327eeb66f2d619d9b1bf8f73600faf5e",
+    "rom_size": 16777216,
+    "arm9_size": 864792,
+    "arm9_size_delta": 13792,
+    "arm9_functions": 2988,
+    "arm7_sha256": "abef0964e4dde0ad115b814ff5b31a3e748c48691bed8cd4e910bb709069b931",
+    "arm7_identical": true,
+    "arm7_functions": 846
+  },
+  "nitrofs": {
+    "file_count": 998,
+    "dirs_with_files": 41,
+    "payload_bytes": 12083731,
+    "max_file_end": "0xcc6000"
+  },
+  "nitrofs_vs_ande": {
+    "ande_file_count": 572,
+    "ande_payload_bytes": 6976591,
+    "common_paths": 558,
+    "identical": 474,
+    "changed": 84,
+    "only_in_this_rom": 440,
+    "only_in_ande": 14,
+    "changed_files": [
+      {
+        "path": "data/Calculation/Calculation.NANR",
+        "rom_size": 3492,
+        "ande_size": 3185
+      },
+      {
+        "path": "data/Calculation/Calculation.NCER",
+        "rom_size": 3270,
+        "ande_size": 2981
+      },
+      {
+        "path": "data/Calculation/CalculationR.NANR",
+        "rom_size": 1785,
+        "ande_size": 1668
+      },
+      {
+        "path": "data/Calculation/CalculationR.NCER",
+        "rom_size": 3131,
+        "ande_size": 2916
+      },
+      {
+        "path": "data/Calendar/Calendar.NANR",
+        "rom_size": 3443,
+        "ande_size": 3443
+      },
+      {
+        "path": "data/Calendar/Calendar.NCER",
+        "rom_size": 5013,
+        "ande_size": 5013
+      },
+      {
+        "path": "data/Calendar/Calendar2_pl.bin",
+        "rom_size": 512,
+        "ande_size": 512
+      },
+      {
+        "path": "data/Calendar/Calendar_pl.bin",
+        "rom_size": 512,
+        "ande_size": 512
+      },
+      {
+        "path": "data/Counting/Counting.NANR",
+        "rom_size": 213,
+        "ande_size": 213
+      },
+      {
+        "path": "data/Counting/Counting_ch.cmp",
+        "rom_size": 5004,
+        "ande_size": 4254
+      },
+      {
+        "path": "data/Decuma/_databas_le.bin",
+        "rom_size": 119504,
+        "ande_size": 113956
+      },
+      {
+        "path": "data/Letter/Question_e.txt",
+        "rom_size": 7305,
+        "ande_size": 7388
+      },
+      {
+        "path": "data/MB/child.srl",
+        "rom_size": 1066184,
+        "ande_size": 907976
+      },
+      {
+        "path": "data/MB/child_trial.srl",
+        "rom_size": 2426056,
+        "ande_size": 1309384
+      },
+      {
+        "path": "data/Menu/Communication/Com_HomeR_EU.NANR",
+        "rom_size": 1306,
+        "ande_size": 1223
+      },
+      {
+        "path": "data/Menu/Communication/Com_HomeR_EU.NCER",
+        "rom_size": 2408,
+        "ande_size": 2221
+      },
+      {
+        "path": "data/Menu/Communication/Com_HomeR_US.NANR",
+        "rom_size": 994,
+        "ande_size": 986
+      },
+      {
+        "path": "data/Menu/Communication/Com_HomeR_US.NCER",
+        "rom_size": 1916,
+        "ande_size": 1908
+      },
+      {
+        "path": "data/Menu/Communication/Com_SudokuDL.NANR",
+        "rom_size": 185,
+        "ande_size": 185
+      },
+      {
+        "path": "data/Menu/Communication/Com_SudokuDL_sc.bin",
+        "rom_size": 2048,
+        "ande_size": 2048
+      },
+      {
+        "path": "data/Menu/File/File_1stSelectR.NANR",
+        "rom_size": 1138,
+        "ande_size": 1053
+      },
+      {
+        "path": "data/Menu/File/File_1stSelectR.NCER",
+        "rom_size": 2078,
+        "ande_size": 1997
+      },
+      {
+        "path": "data/Menu/File/File_1stSelectR_e_ch.cmp",
+        "rom_size": 7874,
+        "ande_size": 7688
+      },
+      {
+        "path": "data/Menu/File/File_Nou.NANR",
+        "rom_size": 2132,
+        "ande_size": 1780
+      },
+      {
+        "path": "data/Menu/File/File_Nou.NCER",
+        "rom_size": 5804,
+        "ande_size": 4692
+      },
+      {
+        "path": "data/Menu/File/File_Time.NANR",
+        "rom_size": 1060,
+        "ande_size": 824
+      },
+      {
+        "path": "data/Menu/File/File_Time.NCER",
+        "rom_size": 1520,
+        "ande_size": 1220
+      },
+      {
+        "path": "data/Menu/File/File_Time_ch.cmp",
+        "rom_size": 2051,
+        "ande_size": 2051
+      },
+      {
+        "path": "data/Menu/File/File_User.NCER",
+        "rom_size": 1500,
+        "ande_size": 1494
+      },
+      {
+        "path": "data/Menu/File/File_User_e_ch.cmp",
+        "rom_size": 2464,
+        "ande_size": 2462
+      },
+      {
+        "path": "data/Menu/File/File_pl.bin",
+        "rom_size": 512,
+        "ande_size": 512
+      },
+      {
+        "path": "data/Menu/Guide/Guide.NANR",
+        "rom_size": 2812,
+        "ande_size": 2812
+      },
+      {
+        "path": "data/Menu/Guide/Guide1_erase_ch.cmp",
+        "rom_size": 2331,
+        "ande_size": 2216
+      },
+      {
+        "path": "data/Menu/Guide/Guide5_e_ch.cmp",
+        "rom_size": 5935,
+        "ande_size": 5926
+      },
+      {
+        "path": "data/Menu/Guide/Guide7_e_ch.cmp",
+        "rom_size": 6248,
+        "ande_size": 6247
+      },
+      {
+        "path": "data/Menu/Guide/Guide_ReadR.NANR",
+        "rom_size": 262,
+        "ande_size": 262
+      },
+      {
+        "path": "data/Menu/Guide/Guide_ReadR_e_ch.cmp",
+        "rom_size": 2741,
+        "ande_size": 2765
+      },
+      {
+        "path": "data/Menu/Guide/Guide_Stroop2_sc.bin",
+        "rom_size": 2048,
+        "ande_size": 2048
+      },
+      {
+        "path": "data/Menu/Practice/Prc_TrainingR.NANR",
+        "rom_size": 3295,
+        "ande_size": 3295
+      },
+      {
+        "path": "data/Menu/Quiz/QuizL2_sc.bin",
+        "rom_size": 2048,
+        "ande_size": 2048
+      },
+      {
+        "path": "data/Menu/Quiz/Quiz_e_ch.cmp",
+        "rom_size": 3081,
+        "ande_size": 3085
+      },
+      {
+        "path": "data/Menu/Result/ResultL.NANR",
+        "rom_size": 9359,
+        "ande_size": 8838
+      },
+      {
+        "path": "data/Menu/Result/ResultL.NCER",
+        "rom_size": 16597,
+        "ande_size": 15704
+      },
+      {
+        "path": "data/Menu/Result/ResultR_BG_ch.cmp",
+        "rom_size": 3742,
+        "ande_size": 3152
+      },
+      {
+        "path": "data/Oekaki/otehon01_ch.cmp",
+        "rom_size": 1735,
+        "ande_size": 1716
+      },
+      {
+        "path": "data/Oekaki/otehon04_ch.cmp",
+        "rom_size": 1587,
+        "ande_size": 1600
+      },
+      {
+        "path": "data/Oekaki/otehon06_ch.cmp",
+        "rom_size": 1687,
+        "ande_size": 1409
+      },
+      {
+        "path": "data/Oekaki/otehon07_ch.cmp",
+        "rom_size": 1572,
+        "ande_size": 1723
+      },
+      {
+        "path": "data/Oekaki/otehon13_ch.cmp",
+        "rom_size": 1666,
+        "ande_size": 1680
+      },
+      {
+        "path": "data/Oekaki/otehon18_ch.cmp",
+        "rom_size": 1641,
+        "ande_size": 1526
+      },
+      {
+        "path": "data/Oekaki/otehon24_ch.cmp",
+        "rom_size": 1678,
+        "ande_size": 1787
+      },
+      {
+        "path": "data/Oekaki/otehon27_ch.cmp",
+        "rom_size": 1894,
+        "ande_size": 1607
+      },
+      {
+        "path": "data/Oekaki/otehon28_ch.cmp",
+        "rom_size": 1719,
+        "ande_size": 1894
+      },
+      {
+        "path": "data/Oekaki/otehon29_ch.cmp",
+        "rom_size": 1565,
+        "ande_size": 1787
+      },
+      {
+        "path": "data/Oekaki/otehon30_ch.cmp",
+        "rom_size": 1725,
+        "ande_size": 1746
+      },
+      {
+        "path": "data/Oekaki/otehon31_ch.cmp",
+        "rom_size": 1778,
+        "ande_size": 1924
+      },
+      {
+        "path": "data/Oekaki/otehon37_ch.cmp",
+        "rom_size": 1635,
+        "ande_size": 1688
+      },
+      {
+        "path": "data/Oekaki/otehon38_ch.cmp",
+        "rom_size": 1906,
+        "ande_size": 1825
+      },
+      {
+        "path": "data/Oekaki/otehon43_ch.cmp",
+        "rom_size": 1487,
+        "ande_size": 1628
+      },
+      {
+        "path": "data/Oekaki/otehon46_ch.cmp",
+        "rom_size": 1517,
+        "ande_size": 1408
+      },
+      {
+        "path": "data/Oekaki/otehon47_ch.cmp",
+        "rom_size": 1571,
+        "ande_size": 1517
+      },
+      {
+        "path": "data/Oekaki/otehon48_ch.cmp",
+        "rom_size": 1487,
+        "ande_size": 1421
+      },
+      {
+        "path": "data/Oekaki/otehon50_ch.cmp",
+        "rom_size": 1667,
+        "ande_size": 1975
+      },
+      {
+        "path": "data/Oekaki/otehon52_ch.cmp",
+        "rom_size": 1526,
+        "ande_size": 1483
+      },
+      {
+        "path": "data/Oekaki/otehon57_ch.cmp",
+        "rom_size": 1672,
+        "ande_size": 1612
+      },
+      {
+        "path": "data/Oekaki/otehon58_ch.cmp",
+        "rom_size": 1631,
+        "ande_size": 1583
+      },
+      {
+        "path": "data/Oekaki/otehon59_ch.cmp",
+        "rom_size": 1846,
+        "ande_size": 2019
+      },
+      {
+        "path": "data/Oekaki/otehon60_ch.cmp",
+        "rom_size": 1447,
+        "ande_size": 1848
+      },
+      {
+        "path": "data/Oekaki/otehon65_ch.cmp",
+        "rom_size": 1628,
+        "ande_size": 1591
+      },
+      {
+        "path": "data/Oekaki/otehon67_ch.cmp",
+        "rom_size": 1527,
+        "ande_size": 1676
+      },
+      {
+        "path": "data/Oekaki/otehon70_ch.cmp",
+        "rom_size": 1614,
+        "ande_size": 1930
+      },
+      {
+        "path": "data/Oekaki/otehon72_ch.cmp",
+        "rom_size": 1723,
+        "ande_size": 1538
+      },
+      {
+        "path": "data/Oekaki/otehon76_ch.cmp",
+        "rom_size": 1621,
+        "ande_size": 1525
+      },
+      {
+        "path": "data/Oekaki/otehon78_ch.cmp",
+        "rom_size": 1576,
+        "ande_size": 2028
+      },
+      {
+        "path": "data/Text/msg_normal_e.bmg",
+        "rom_size": 50816,
+        "ande_size": 51744
+      },
+      {
+        "path": "data/Text/msg_programtext_e.bmg",
+        "rom_size": 4960,
+        "ande_size": 5088
+      },
+      {
+        "path": "data/Text/msg_reading_e.bmg",
+        "rom_size": 230880,
+        "ande_size": 227136
+      },
+      {
+        "path": "data/Title/Logo_ch.cmp",
+        "rom_size": 5627,
+        "ande_size": 5627
+      },
+      {
+        "path": "data/Title/Logo_e_ch.cmp",
+        "rom_size": 3180,
+        "ande_size": 3180
+      },
+      {
+        "path": "data/Title/Title_bg_ch.cmp",
+        "rom_size": 6912,
+        "ande_size": 6912
+      },
+      {
+        "path": "data/Title/Title_bg_e_ch.cmp",
+        "rom_size": 6077,
+        "ande_size": 5645
+      },
+      {
+        "path": "data/Title/Title_bg_pl.bin",
+        "rom_size": 512,
+        "ande_size": 512
+      },
+      {
+        "path": "data/Version/Version.txt",
+        "rom_size": 15,
+        "ande_size": 15
+      },
+      {
+        "path": "data/Word/e.txt",
+        "rom_size": 1803,
+        "ande_size": 1803
+      }
+    ],
+    "only_in_this_rom_files": [
+      "data/ASR/British/dtb.bin",
+      "data/ASR/British/hmm.bin",
+      "data/ASR/British/mdc.bin",
+      "data/ASR/British/phn.bin",
+      "data/ASR/British/str.bin",
+      "data/ASR/British/tree.bin",
+      "data/ASR/French/dtb.bin",
+      "data/ASR/French/hmm.bin",
+      "data/ASR/French/mdc.bin",
+      "data/ASR/French/phn.bin",
+      "data/ASR/French/str.bin",
+      "data/ASR/French/tree.bin",
+      "data/ASR/German/dtb.bin",
+      "data/ASR/German/hmm.bin",
+      "data/ASR/German/mdc.bin",
+      "data/ASR/German/phn.bin",
+      "data/ASR/German/str.bin",
+      "data/ASR/German/tree.bin",
+      "data/ASR/Italian/dtb.bin",
+      "data/ASR/Italian/hmm.bin",
+      "data/ASR/Italian/mdc.bin",
+      "data/ASR/Italian/phn.bin",
+      "data/ASR/Italian/str.bin",
+      "data/ASR/Italian/tree.bin",
+      "data/ASR/Spanish/dtb.bin",
+      "data/ASR/Spanish/hmm.bin",
+      "data/ASR/Spanish/mdc.bin",
+      "data/ASR/Spanish/phn.bin",
+      "data/ASR/Spanish/str.bin",
+      "data/ASR/Spanish/tree.bin",
+      "data/Calculation/CalculationR_d_ch.cmp",
+      "data/Calculation/CalculationR_d_rank_ch.cmp",
+      "data/Calculation/CalculationR_f_ch.cmp",
+      "data/Calculation/CalculationR_g_ch.cmp",
+      "data/Calculation/CalculationR_i_ch.cmp",
+      "data/Calculation/CalculationR_s_ch.cmp",
+      "data/Calculation/Calculation_d_ch.cmp",
+      "data/Calculation/Calculation_f_ch.cmp",
+      "data/Calculation/Calculation_g_ch.cmp",
+      "data/Calculation/Calculation_i_ch.cmp",
+      "data/Calculation/Calculation_s_ch.cmp",
+      "data/Calendar/Calendar_d_ch.cmp",
+      "data/Calendar/Calendar_f_ch.cmp",
+      "data/Calendar/Calendar_g_ch.cmp",
+      "data/Calendar/Calendar_i_ch.cmp",
+      "data/Calendar/Calendar_s_ch.cmp",
+      "data/Calendar/Cld_CheckBG3_d_ch.cmp",
+      "data/Calendar/Cld_CheckBG3_f_ch.cmp",
+      "data/Calendar/Cld_CheckBG3_g_ch.cmp",
+      "data/Calendar/Cld_CheckBG3_i_ch.cmp",
+      "data/Calendar/Cld_CheckBG3_s_ch.cmp",
+      "data/Calendar/Cld_Check_d_ch.cmp",
+      "data/Calendar/Cld_Check_f_ch.cmp",
+      "data/Calendar/Cld_Check_g_ch.cmp",
+      "data/Calendar/Cld_Check_i_ch.cmp",
+      "data/Calendar/Cld_Check_s_ch.cmp",
+      "data/Letter/Question_d.txt",
+      "data/Letter/Question_f.txt",
+      "data/Letter/Question_g.txt",
+      "data/Letter/Question_i.txt",
+      "data/Letter/Question_s.txt",
+      "data/Menu/Communication/Com_HomeR_EU2_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_EU_d_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_EU_f_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_EU_g_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_EU_i_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_EU_s_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_e_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_f_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_g_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_i_ch.cmp",
+      "data/Menu/Communication/Com_HomeR_s_ch.cmp",
+      "data/Menu/Communication/Com_SudokuDL_d_ch.cmp",
+      "data/Menu/Communication/Com_SudokuDL_f_ch.cmp",
+      "data/Menu/Communication/Com_SudokuDL_g_ch.cmp",
+      "data/Menu/Communication/Com_SudokuDL_i_ch.cmp",
+      "data/Menu/Communication/Com_SudokuDL_s_ch.cmp",
+      "data/Menu/File/File_1stSelectR_d_ch.cmp",
+      "data/Menu/File/File_1stSelectR_f_ch.cmp",
+      "data/Menu/File/File_1stSelectR_g_ch.cmp",
+      "data/Menu/File/File_1stSelectR_i_ch.cmp",
+      "data/Menu/File/File_1stSelectR_s_ch.cmp",
+      "data/Menu/File/File_Hand_d_ch.cmp",
+      "data/Menu/File/File_Hand_f_ch.cmp",
+      "data/Menu/File/File_Hand_g_ch.cmp",
+      "data/Menu/File/File_Hand_i_ch.cmp",
+      "data/Menu/File/File_Hand_s_ch.cmp",
+      "data/Menu/File/File_HomeR_d_ch.cmp",
+      "data/Menu/File/File_HomeR_f_ch.cmp",
+      "data/Menu/File/File_HomeR_g_ch.cmp",
+      "data/Menu/File/File_HomeR_i_ch.cmp",
+      "data/Menu/File/File_HomeR_s_ch.cmp",
+      "data/Menu/File/File_Nou_d_ch.cmp",
+      "data/Menu/File/File_Nou_f_ch.cmp",
+      "data/Menu/File/File_Nou_g_ch.cmp",
+      "data/Menu/File/File_Nou_i_ch.cmp",
+      "data/Menu/File/File_Nou_s_ch.cmp",
+      "data/Menu/File/File_Time_d_ch.cmp",
+      "data/Menu/File/File_Time_f_ch.cmp",
+      "data/Menu/File/File_Time_g_ch.cmp",
+      "data/Menu/File/File_Time_i_ch.cmp",
+      "data/Menu/File/File_Time_s_ch.cmp",
+      "data/Menu/File/File_User_d_ch.cmp",
+      "data/Menu/File/File_User_f_ch.cmp",
+      "data/Menu/File/File_User_g_ch.cmp",
+      "data/Menu/File/File_User_i_ch.cmp",
+      "data/Menu/File/File_User_s_ch.cmp",
+      "data/Menu/File/Save_Data_d_ch.cmp",
+      "data/Menu/File/Save_Data_d_sc.bin",
+      "data/Menu/File/Save_Data_f_ch.cmp",
+      "data/Menu/File/Save_Data_f_sc.bin",
+      "data/Menu/File/Save_Data_g_ch.cmp",
+      "data/Menu/File/Save_Data_g_sc.bin",
+      "data/Menu/File/Save_Data_i_ch.cmp",
+      "data/Menu/File/Save_Data_i_sc.bin",
+      "data/Menu/File/Save_Data_s_ch.cmp",
+      "data/Menu/File/Save_Data_s_sc.bin",
+      "data/Menu/Guide/Guide1_d_ch.cmp",
+      "data/Menu/Guide/Guide1_f_ch.cmp",
+      "data/Menu/Guide/Guide1_g_ch.cmp",
+      "data/Menu/Guide/Guide1_i_ch.cmp",
+      "data/Menu/Guide/Guide1_s_ch.cmp",
+      "data/Menu/Guide/Guide2_d_ch.cmp",
+      "data/Menu/Guide/Guide2_f_ch.cmp",
+      "data/Menu/Guide/Guide2_g_ch.cmp",
+      "data/Menu/Guide/Guide2_i_ch.cmp",
+      "data/Menu/Guide/Guide2_s_ch.cmp",
+      "data/Menu/Guide/Guide3_d_ch.cmp",
+      "data/Menu/Guide/Guide3_f_ch.cmp",
+      "data/Menu/Guide/Guide3_g_ch.cmp",
+      "data/Menu/Guide/Guide3_i_ch.cmp",
+      "data/Menu/Guide/Guide3_s_ch.cmp",
+      "data/Menu/Guide/Guide4_d_ch.cmp",
+      "data/Menu/Guide/Guide4_e_ch.cmp",
+      "data/Menu/Guide/Guide4_f_ch.cmp",
+      "data/Menu/Guide/Guide4_g_ch.cmp",
+      "data/Menu/Guide/Guide4_i_ch.cmp",
+      "data/Menu/Guide/Guide4_s_ch.cmp",
+      "data/Menu/Guide/Guide5_d_ch.cmp",
+      "data/Menu/Guide/Guide5_f_ch.cmp",
+      "data/Menu/Guide/Guide5_g_ch.cmp",
+      "data/Menu/Guide/Guide5_i_ch.cmp",
+      "data/Menu/Guide/Guide5_s_ch.cmp",
+      "data/Menu/Guide/Guide6_d_ch.cmp",
+      "data/Menu/Guide/Guide6_f_ch.cmp",
+      "data/Menu/Guide/Guide6_g_ch.cmp",
+      "data/Menu/Guide/Guide6_i_ch.cmp",
+      "data/Menu/Guide/Guide6_s_ch.cmp",
+      "data/Menu/Guide/Guide7_d_ch.cmp",
+      "data/Menu/Guide/Guide7_f_ch.cmp",
+      "data/Menu/Guide/Guide7_g_ch.cmp",
+      "data/Menu/Guide/Guide7_i_ch.cmp",
+      "data/Menu/Guide/Guide7_s_ch.cmp",
+      "data/Menu/Guide/Guide8_d_ch.cmp",
+      "data/Menu/Guide/Guide8_f_ch.cmp",
+      "data/Menu/Guide/Guide8_g_ch.cmp",
+      "data/Menu/Guide/Guide8_i_ch.cmp",
+      "data/Menu/Guide/Guide8_s_ch.cmp",
+      "data/Menu/Guide/Guide_Grid2_d_sc.bin",
+      "data/Menu/Guide/Guide_Grid2_f_sc.bin",
+      "data/Menu/Guide/Guide_Grid2_g_sc.bin",
+      "data/Menu/Guide/Guide_Grid2_i_sc.bin",
+      "data/Menu/Guide/Guide_Grid2_s_sc.bin",
+      "data/Menu/Guide/Guide_Grid_d_ch.cmp",
+      "data/Menu/Guide/Guide_Grid_d_sc.bin",
+      "data/Menu/Guide/Guide_Grid_f_ch.cmp",
+      "data/Menu/Guide/Guide_Grid_f_sc.bin",
+      "data/Menu/Guide/Guide_Grid_g_ch.cmp",
+      "data/Menu/Guide/Guide_Grid_g_sc.bin",
+      "data/Menu/Guide/Guide_Grid_i_ch.cmp",
+      "data/Menu/Guide/Guide_Grid_i_sc.bin",
+      "data/Menu/Guide/Guide_Grid_s_ch.cmp",
+      "data/Menu/Guide/Guide_Grid_s_sc.bin",
+      "data/Menu/Guide/Guide_ReadR_d_ch.cmp",
+      "data/Menu/Guide/Guide_ReadR_f_ch.cmp",
+      "data/Menu/Guide/Guide_ReadR_g_ch.cmp",
+      "data/Menu/Guide/Guide_ReadR_i_ch.cmp",
+      "data/Menu/Guide/Guide_ReadR_s_ch.cmp",
+      "data/Menu/Guide/Guide_afterTrial_d_ch.cmp",
+      "data/Menu/Guide/Guide_afterTrial_f_ch.cmp",
+      "data/Menu/Guide/Guide_afterTrial_g_ch.cmp",
+      "data/Menu/Guide/Guide_afterTrial_i_ch.cmp",
+      "data/Menu/Guide/Guide_afterTrial_s_ch.cmp",
+      "data/Menu/Guide/Guide_d_ch.cmp",
+      "data/Menu/Guide/Guide_f_ch.cmp",
+      "data/Menu/Guide/Guide_g_ch.cmp",
+      "data/Menu/Guide/Guide_i_ch.cmp",
+      "data/Menu/Guide/Guide_s_ch.cmp",
+      "data/Menu/GuideSudoku/G_Sud_ch.cmp",
+      "data/Menu/GuideSudoku/G_Suf_ch.cmp",
+      "data/Menu/GuideSudoku/G_Sug_ch.cmp",
+      "data/Menu/GuideSudoku/G_Sui_ch.cmp",
+      "data/Menu/GuideSudoku/G_Sus_ch.cmp",
+      "data/Menu/Option/Opt_HomeR_d_ch.cmp",
+      "data/Menu/Option/Opt_HomeR_f_ch.cmp",
+      "data/Menu/Option/Opt_HomeR_g_ch.cmp",
+      "data/Menu/Option/Opt_HomeR_i_ch.cmp",
+      "data/Menu/Option/Opt_HomeR_s_ch.cmp",
+      "data/Menu/Option/Opt_Setup_d_ch.cmp",
+      "data/Menu/Option/Opt_Setup_f_ch.cmp",
+      "data/Menu/Option/Opt_Setup_g_ch.cmp",
+      "data/Menu/Option/Opt_Setup_i_ch.cmp",
+      "data/Menu/Option/Opt_Setup_s_ch.cmp",
+      "data/Menu/Practice/Prc_HomeR_d_ch.cmp",
+      "data/Menu/Practice/Prc_HomeR_f_ch.cmp",
+      "data/Menu/Practice/Prc_HomeR_g_ch.cmp",
+      "data/Menu/Practice/Prc_HomeR_i_ch.cmp",
+      "data/Menu/Practice/Prc_HomeR_s_ch.cmp",
+      "data/Menu/Practice/Prc_NouCheckR_d_ch.cmp",
+      "data/Menu/Practice/Prc_NouCheckR_f_ch.cmp",
+      "data/Menu/Practice/Prc_NouCheckR_g_ch.cmp",
+      "data/Menu/Practice/Prc_NouCheckR_i_ch.cmp",
+      "data/Menu/Practice/Prc_NouCheckR_s_ch.cmp",
+      "data/Menu/Practice/Prc_SudokuR_d_ch.cmp",
+      "data/Menu/Practice/Prc_SudokuR_f_ch.cmp",
+      "data/Menu/Practice/Prc_SudokuR_g_ch.cmp",
+      "data/Menu/Practice/Prc_SudokuR_i_ch.cmp",
+      "data/Menu/Practice/Prc_SudokuR_s_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_d_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_f_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_fwd_d_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_fwd_f_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_fwd_g_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_fwd_i_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_fwd_s_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_g_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_i_ch.cmp",
+      "data/Menu/Practice/Prc_TrainingR_s_ch.cmp",
+      "data/Menu/Quiz/Quiz_d_ch.cmp",
+      "data/Menu/Quiz/Quiz_f_ch.cmp",
+      "data/Menu/Quiz/Quiz_g_ch.cmp",
+      "data/Menu/Quiz/Quiz_i_ch.cmp",
+      "data/Menu/Quiz/Quiz_s_ch.cmp",
+      "data/Menu/Record/Rec_Graph_d_ch.cmp",
+      "data/Menu/Record/Rec_Graph_f_ch.cmp",
+      "data/Menu/Record/Rec_Graph_g_ch.cmp",
+      "data/Menu/Record/Rec_Graph_i_ch.cmp",
+      "data/Menu/Record/Rec_Graph_s_ch.cmp",
+      "data/Menu/Result/ResultL_BG_d_ch.cmp",
+      "data/Menu/Result/ResultL_BG_f_ch.cmp",
+      "data/Menu/Result/ResultL_BG_g_ch.cmp",
+      "data/Menu/Result/ResultL_BG_i_ch.cmp",
+      "data/Menu/Result/ResultL_BG_s_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_all_d_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_all_f_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_all_g_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_all_i_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_all_s_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_d_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_f_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_g_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_i_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_s_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_zero_d_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_zero_f_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_zero_g_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_zero_i_ch.cmp",
+      "data/Menu/Result/ResultL_Flash_seikai_zero_s_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_all_d_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_all_f_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_all_g_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_all_i_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_all_s_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_d_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_f_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_g_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_i_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_s_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_zero_d_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_zero_f_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_zero_g_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_zero_i_ch.cmp",
+      "data/Menu/Result/ResultL_Kioku_zero_s_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_all_d_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_all_f_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_all_g_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_all_i_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_all_s_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_d_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_f_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_g_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_i_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_s_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_zero_d_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_zero_f_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_zero_g_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_zero_i_ch.cmp",
+      "data/Menu/Result/ResultL_Seikai_zero_s_ch.cmp",
+      "data/Menu/Result/ResultL_Sudoku_shippai_d_ch.cmp",
+      "data/Menu/Result/ResultL_Sudoku_shippai_f_ch.cmp",
+      "data/Menu/Result/ResultL_Sudoku_shippai_g_ch.cmp",
+      "data/Menu/Result/ResultL_Sudoku_shippai_i_ch.cmp",
+      "data/Menu/Result/ResultL_Sudoku_shippai_s_ch.cmp",
+      "data/Menu/Result/ResultL_d_ch.cmp",
+      "data/Menu/Result/ResultL_f_ch.cmp",
+      "data/Menu/Result/ResultL_g_ch.cmp",
+      "data/Menu/Result/ResultL_i_ch.cmp",
+      "data/Menu/Result/ResultL_s_ch.cmp",
+      "data/Menu/Result/ResultR_d_ch.cmp",
+      "data/Menu/Result/ResultR_f_ch.cmp",
+      "data/Menu/Result/ResultR_g_ch.cmp",
+      "data/Menu/Result/ResultR_i_ch.cmp",
+      "data/Menu/Result/ResultR_s_ch.cmp",
+      "data/Menu/Stay/Stay2_d_ch.cmp",
+      "data/Menu/Stay/Stay2_f_ch.cmp",
+      "data/Menu/Stay/Stay2_g_ch.cmp",
+      "data/Menu/Stay/Stay2_i_ch.cmp",
+      "data/Menu/Stay/Stay2_s_ch.cmp",
+      "data/Menu/Stay/Stay3_d_ch.cmp",
+      "data/Menu/Stay/Stay3_f_ch.cmp",
+      "data/Menu/Stay/Stay3_g_ch.cmp",
+      "data/Menu/Stay/Stay3_i_ch.cmp",
+      "data/Menu/Stay/Stay3_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt1_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt1_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt1_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt1_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt1_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt2_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt2_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt2_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt2_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt2_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt3_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt3_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt3_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt3_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt3_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt4_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt4_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt4_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt4_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt4_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt5_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt5_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt5_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt5_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt5_s_ch.cmp",
+      "data/Menu/Stay/Stay_Belt6_d_ch.cmp",
+      "data/Menu/Stay/Stay_Belt6_f_ch.cmp",
+      "data/Menu/Stay/Stay_Belt6_g_ch.cmp",
+      "data/Menu/Stay/Stay_Belt6_i_ch.cmp",
+      "data/Menu/Stay/Stay_Belt6_s_ch.cmp",
+      "data/Menu/Stay/Stay_d_ch.cmp",
+      "data/Menu/Stay/Stay_f_ch.cmp",
+      "data/Menu/Stay/Stay_g_ch.cmp",
+      "data/Menu/Stay/Stay_i_ch.cmp",
+      "data/Menu/Stay/Stay_s_ch.cmp",
+      "data/Menu/Trial/Tri_HomeR_d_ch.cmp",
+      "data/Menu/Trial/Tri_HomeR_f_ch.cmp",
+      "data/Menu/Trial/Tri_HomeR_g_ch.cmp",
+      "data/Menu/Trial/Tri_HomeR_i_ch.cmp",
+      "data/Menu/Trial/Tri_HomeR_s_ch.cmp",
+      "data/Stroop/Stroop_d_ch.cmp",
+      "data/Stroop/Stroop_f_ch.cmp",
+      "data/Stroop/Stroop_g_ch.cmp",
+      "data/Stroop/Stroop_i_ch.cmp",
+      "data/Stroop/Stroop_s_ch.cmp",
+      "data/Sudoku/Sudoku_button_d_ch.cmp",
+      "data/Sudoku/Sudoku_button_f_ch.cmp",
+      "data/Sudoku/Sudoku_button_g_ch.cmp",
+      "data/Sudoku/Sudoku_button_i_ch.cmp",
+      "data/Sudoku/Sudoku_button_s_ch.cmp",
+      "data/Sudoku/Sudoku_fwd2_d_ch.cmp",
+      "data/Sudoku/Sudoku_fwd2_f_ch.cmp",
+      "data/Sudoku/Sudoku_fwd2_g_ch.cmp",
+      "data/Sudoku/Sudoku_fwd2_i_ch.cmp",
+      "data/Sudoku/Sudoku_fwd2_s_ch.cmp",
+      "data/Sudoku/Sudoku_fwd3_d_ch.cmp",
+      "data/Sudoku/Sudoku_fwd3_f_ch.cmp",
+      "data/Sudoku/Sudoku_fwd3_g_ch.cmp",
+      "data/Sudoku/Sudoku_fwd3_i_ch.cmp",
+      "data/Sudoku/Sudoku_fwd3_s_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_d_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_e_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_f_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_g_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_i_ch.cmp",
+      "data/Sudoku/Sudoku_fwd_s_ch.cmp",
+      "data/Text/msg_ipltxt.bmg",
+      "data/Text/msg_normal_d.bmg",
+      "data/Text/msg_normal_f.bmg",
+      "data/Text/msg_normal_g.bmg",
+      "data/Text/msg_normal_i.bmg",
+      "data/Text/msg_normal_s.bmg",
+      "data/Text/msg_programtext_d.bmg",
+      "data/Text/msg_programtext_f.bmg",
+      "data/Text/msg_programtext_g.bmg",
+      "data/Text/msg_programtext_i.bmg",
+      "data/Text/msg_programtext_s.bmg",
+      "data/Text/msg_reading_d.bmg",
+      "data/Text/msg_reading_f.bmg",
+      "data/Text/msg_reading_g.bmg",
+      "data/Text/msg_reading_i.bmg",
+      "data/Text/msg_reading_s.bmg",
+      "data/Text/r_syllables_d.dat",
+      "data/Text/r_syllables_e.dat",
+      "data/Text/r_syllables_f.dat",
+      "data/Text/r_syllables_g.dat",
+      "data/Text/r_syllables_i.dat",
+      "data/Text/r_syllables_s.dat",
+      "data/Title/LanguageA_ch.cmp",
+      "data/Title/LanguageA_sc.bin",
+      "data/Title/LanguageB.NANR",
+      "data/Title/LanguageB.NCER",
+      "data/Title/LanguageB_ch.cmp",
+      "data/Title/Logo_d_ch.cmp",
+      "data/Title/Logo_f_ch.cmp",
+      "data/Title/Logo_g_ch.cmp",
+      "data/Title/Logo_i_ch.cmp",
+      "data/Title/Logo_s_ch.cmp",
+      "data/Title/Notes_d_ch.cmp",
+      "data/Title/Notes_e_ch.cmp",
+      "data/Title/Notes_f_ch.cmp",
+      "data/Title/Notes_g_ch.cmp",
+      "data/Title/Notes_i_ch.cmp",
+      "data/Title/Notes_s_ch.cmp",
+      "data/Title/Title_bg_d_ch.cmp",
+      "data/Title/Title_bg_f_ch.cmp",
+      "data/Title/Title_bg_g_ch.cmp",
+      "data/Title/Title_bg_i_ch.cmp",
+      "data/Title/Title_bg_noe_ch.cmp",
+      "data/Title/Title_bg_noe_sc.bin",
+      "data/Title/Title_bg_s_ch.cmp",
+      "data/Title/Warning_DU.NANR",
+      "data/Title/Warning_DU.NCER",
+      "data/Title/Warning_DU_ch.cmp",
+      "data/Title/Warning_DU_sc.bin",
+      "data/Watch/WatchL2_sc.bin",
+      "data/Watch/Watch_d_ch.cmp",
+      "data/Watch/Watch_f_ch.cmp",
+      "data/Watch/Watch_g_ch.cmp",
+      "data/Watch/Watch_i_ch.cmp",
+      "data/Watch/Watch_s_ch.cmp",
+      "data/Word/Word_fwd_WW_ch.cmp",
+      "data/Word/d.txt",
+      "data/Word/f.txt",
+      "data/Word/h.txt",
+      "data/Word/i.txt",
+      "data/Word/s.txt"
+    ],
+    "only_in_ande_files": [
+      "data/ASR/English/dtb.bin",
+      "data/ASR/English/hmm.bin",
+      "data/ASR/English/mdc.bin",
+      "data/ASR/English/phn.bin",
+      "data/ASR/English/str.bin",
+      "data/ASR/English/tree.bin",
+      "data/Menu/File/File_Nou_ch.cmp",
+      "data/Menu/File/File_Trial_pl.bin",
+      "data/Menu/File/Save_Data_ch.cmp",
+      "data/Menu/File/Save_Data_sc.bin",
+      "data/Menu/Guide/Guide4_US_ch.cmp",
+      "data/Text/r_syllables_us.dat",
+      "data/Text/text20.NFTR",
+      "data/Title/Notes_US_ch.cmp"
+    ]
+  },
+  "arm9_function_check": {
+    "method": "sha256 of the ANDP ARM9 bytes at each ANDE function's address is compared with the reference_sha256 in upstream sources.json (byte-identical whole function at the same address).",
+    "ande_functions_total": 2988,
+    "comparable_in_main_ram": 2977,
+    "skipped_outside_main_ram": 11,
+    "byte_identical_at_same_address": 582,
+    "matched_bytes": 72814,
+    "matched_by_class": {
+      "libs": 567,
+      "game": 15
+    },
+    "last_matched_end": "0x202583c",
+    "matched_functions": [
+      {
+        "symbol": "AutoloadCallback",
+        "address": "0x2000a10",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/sdk_02000a10.c"
+      },
+      {
+        "symbol": "OSi_ReferSymbol",
+        "address": "0x2000afc",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/sdk_02000afc.c"
+      },
+      {
+        "symbol": "NitroStartUp",
+        "address": "0x2000b00",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/sdk_02000afc.c"
+      },
+      {
+        "symbol": "MTX_Concat22",
+        "address": "0x2000bb8",
+        "bytes": 176,
+        "source": "src/arm9/libs/nitro/sdk_02000bb8.c"
+      },
+      {
+        "symbol": "MTX_Concat33",
+        "address": "0x2000cdc",
+        "bytes": 404,
+        "source": "src/arm9/libs/nitro/sdk_02000cdc.c"
+      },
+      {
+        "symbol": "MTX_ScaleApply33",
+        "address": "0x2000e70",
+        "bytes": 192,
+        "source": "src/arm9/libs/nitro/sdk_02000cdc.c"
+      },
+      {
+        "symbol": "MTX_Concat43",
+        "address": "0x2000f8c",
+        "bytes": 536,
+        "source": "src/arm9/libs/nitro/sdk_02000f8c.c"
+      },
+      {
+        "symbol": "MTX_Inverse43",
+        "address": "0x20011a4",
+        "bytes": 908,
+        "source": "src/arm9/libs/nitro/sdk_020011a4.c"
+      },
+      {
+        "symbol": "MTX_ScaleApply43",
+        "address": "0x2001530",
+        "bytes": 60,
+        "source": "src/arm9/libs/nitro/sdk_02001530.c"
+      },
+      {
+        "symbol": "MTX_Concat44",
+        "address": "0x20015cc",
+        "bytes": 796,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_DivS32",
+        "address": "0x20018e8",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_DivAsync",
+        "address": "0x200193c",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_InvAsync",
+        "address": "0x2001974",
+        "bytes": 60,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_GetDivResult",
+        "address": "0x20019b0",
+        "bytes": 60,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_GetDivResultFx64c",
+        "address": "0x20019ec",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_Inv",
+        "address": "0x2001a14",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_Div",
+        "address": "0x2001a2c",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "VEC_Normalize",
+        "address": "0x2001a44",
+        "bytes": 316,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "VEC_Mag",
+        "address": "0x2001b80",
+        "bytes": 104,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "VEC_CrossProduct",
+        "address": "0x2001be8",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "VEC_DotProduct",
+        "address": "0x2001c80",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "FX_Init",
+        "address": "0x2001cc0",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "GXx_SetMasterBrightness_",
+        "address": "0x2001cc4",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "GX_VBlankIntr",
+        "address": "0x2001df0",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "GX_HBlankIntr",
+        "address": "0x2001e20",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_020015cc.c"
+      },
+      {
+        "symbol": "GX_VRAMCNT_SetLCDC_",
+        "address": "0x2002dd0",
+        "bytes": 184,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG3CharPtr",
+        "address": "0x2002e88",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG3CharPtr",
+        "address": "0x2002ed8",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG2CharPtr",
+        "address": "0x2002f38",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG2CharPtr",
+        "address": "0x2002f80",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG1CharPtr",
+        "address": "0x2002fd8",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG1CharPtr",
+        "address": "0x2002ff8",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG0CharPtr",
+        "address": "0x200302c",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG0CharPtr",
+        "address": "0x200304c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG3ScrPtr",
+        "address": "0x2003080",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG3ScrPtr",
+        "address": "0x2003100",
+        "bytes": 140,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG2ScrPtr",
+        "address": "0x200318c",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG2ScrPtr",
+        "address": "0x200320c",
+        "bytes": 140,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG1ScrPtr",
+        "address": "0x2003298",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG1ScrPtr",
+        "address": "0x20032b8",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2S_GetBG0ScrPtr",
+        "address": "0x20032ec",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2_GetBG0ScrPtr",
+        "address": "0x200330c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2x_SetBlendBrightness_",
+        "address": "0x2003340",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2x_SetBlendAlpha_",
+        "address": "0x2003364",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G2x_SetBGyAffine_",
+        "address": "0x2003380",
+        "bytes": 176,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G3_Shininess",
+        "address": "0x2003430",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G3_MultMtx33",
+        "address": "0x200344c",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G3_MultMtx43",
+        "address": "0x2003468",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G3_LoadMtx43",
+        "address": "0x2003484",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02001fe4.c"
+      },
+      {
+        "symbol": "G3X_SetHOffset",
+        "address": "0x2003534",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_GetMtxStackLevelPJ",
+        "address": "0x2003544",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_GetMtxStackLevelPV",
+        "address": "0x2003570",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_GetVectorMtx",
+        "address": "0x2003650",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_GetClipMtx",
+        "address": "0x2003690",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_ResetMtxStack",
+        "address": "0x20036d0",
+        "bytes": 168,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_InitMtxStack",
+        "address": "0x2003778",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_ClearFifo",
+        "address": "0x2003824",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_Reset",
+        "address": "0x2003854",
+        "bytes": 132,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3X_Init",
+        "address": "0x20038d8",
+        "bytes": 344,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3i_LookAt_",
+        "address": "0x2003a30",
+        "bytes": 400,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "G3i_FrustumW_",
+        "address": "0x2003bc0",
+        "bytes": 748,
+        "source": "src/arm9/libs/nitro/bundle_02003534.c"
+      },
+      {
+        "symbol": "OS_WaitIrq",
+        "address": "0x2004b14",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/sdk_02004b14.c"
+      },
+      {
+        "symbol": "OSi_IrqTimer3",
+        "address": "0x2004b8c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OSi_IrqTimer2",
+        "address": "0x2004b9c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OSi_IrqTimer1",
+        "address": "0x2004bac",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OSi_IrqTimer0",
+        "address": "0x2004bbc",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OSi_IrqDma3",
+        "address": "0x2004bcc",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OSi_IrqDma2",
+        "address": "0x2004bdc",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "RTCi_SetHourFormatAsync",
+        "address": "0x2004bec",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "RTCi_ResetAsync",
+        "address": "0x2004bfc",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02004b8c.c"
+      },
+      {
+        "symbol": "OS_ResetRequestIrqMask",
+        "address": "0x2004ca4",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/func_02004ca4.c"
+      },
+      {
+        "symbol": "OS_DisableIrqMask",
+        "address": "0x2004cd8",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/func_02004cd8.c"
+      },
+      {
+        "symbol": "OS_EnableIrqMask",
+        "address": "0x2004d1c",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/bundle_02004d1c.c"
+      },
+      {
+        "symbol": "OS_SetIrqMask",
+        "address": "0x2004d54",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02004d1c.c"
+      },
+      {
+        "symbol": "OS_InitIrqTable",
+        "address": "0x2004f30",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/func_02004f30.c"
+      },
+      {
+        "symbol": "OSi_WaitByLoop",
+        "address": "0x2004fa8",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/func_02004fa8.c"
+      },
+      {
+        "symbol": "OSi_FreeCardBus",
+        "address": "0x2004fc0",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_AllocateCardBus",
+        "address": "0x2004fd8",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_UnlockCard",
+        "address": "0x2004ff0",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_LockCard",
+        "address": "0x200500c",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_FreeCartridgeBus",
+        "address": "0x2005028",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_AllocateCartridgeBus",
+        "address": "0x2005040",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_TryLockCartridge",
+        "address": "0x2005058",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_UnlockCartridge",
+        "address": "0x2005078",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_DoTryLockByWord",
+        "address": "0x2005098",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_UnlockByWord",
+        "address": "0x2005114",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_DoUnlockByWord",
+        "address": "0x2005124",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_LockByWord",
+        "address": "0x20051ac",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_DoLockByWord",
+        "address": "0x20051bc",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OSi_IdleThreadProc",
+        "address": "0x2005304",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_cluster_02004fc0.c"
+      },
+      {
+        "symbol": "OS_WakeupThreadDirect",
+        "address": "0x2005568",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/func_02005568.c"
+      },
+      {
+        "symbol": "OS_IsThreadTerminated",
+        "address": "0x200566c",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/func_0200566c.c"
+      },
+      {
+        "symbol": "OS_JoinThread",
+        "address": "0x2005680",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/func_02005680.c"
+      },
+      {
+        "symbol": "OSi_IsRunOnDebugger",
+        "address": "0x2005b58",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02005b58.c"
+      },
+      {
+        "symbol": "OSi_GetDeviceType",
+        "address": "0x2005b8c",
+        "bytes": 208,
+        "source": "src/arm9/libs/nitro/bundle_02005b58.c"
+      },
+      {
+        "symbol": "OS_JamMessage",
+        "address": "0x2005cd8",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/func_02005cd8.c"
+      },
+      {
+        "symbol": "OS_ReceiveMessage",
+        "address": "0x2005d84",
+        "bytes": 164,
+        "source": "src/arm9/libs/nitro/func_02005d84.c"
+      },
+      {
+        "symbol": "OS_SendMessage",
+        "address": "0x2005e28",
+        "bytes": 160,
+        "source": "src/arm9/libs/nitro/func_02005e28.c"
+      },
+      {
+        "symbol": "OS_InitMessageQueue",
+        "address": "0x2005ec8",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/func_02005ec8.c"
+      },
+      {
+        "symbol": "OSi_DequeueHead",
+        "address": "0x2005ee8",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/func_02005ee8.c"
+      },
+      {
+        "symbol": "OSi_DequeueItem",
+        "address": "0x2005f10",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/func_02005f10.c"
+      },
+      {
+        "symbol": "OSi_EnqueueTail",
+        "address": "0x2005f34",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/func_02005f34.c"
+      },
+      {
+        "symbol": "OSi_UnlockAllMutex",
+        "address": "0x2005fc8",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/func_02005fc8.c"
+      },
+      {
+        "symbol": "OS_InitMutex",
+        "address": "0x2006104",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/func_02006104.c"
+      },
+      {
+        "symbol": "OS_Init",
+        "address": "0x2006214",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_02006214.c"
+      },
+      {
+        "symbol": "OS_SetArenaLo",
+        "address": "0x200625c",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02006214.c"
+      },
+      {
+        "symbol": "OS_SetArenaHi",
+        "address": "0x2006270",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02006214.c"
+      },
+      {
+        "symbol": "OS_GetArenaLo",
+        "address": "0x2006454",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02006454.c"
+      },
+      {
+        "symbol": "OS_GetArenaHi",
+        "address": "0x2006468",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02006454.c"
+      },
+      {
+        "symbol": "OS_SetAlarm",
+        "address": "0x2006b74",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/func_02006b74.c"
+      },
+      {
+        "symbol": "OS_CreateAlarm",
+        "address": "0x2006d18",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_02006d18.c"
+      },
+      {
+        "symbol": "OSi_SetTimer",
+        "address": "0x2006d88",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/bundle_02006d18.c"
+      },
+      {
+        "symbol": "OS_Terminate",
+        "address": "0x2006f18",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/func_02006f18.c"
+      },
+      {
+        "symbol": "OS_ResetSystem",
+        "address": "0x2006f2c",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/sdk_02006f2c.c"
+      },
+      {
+        "symbol": "OSi_SendToPxi",
+        "address": "0x2006fa8",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_02006fa8.c"
+      },
+      {
+        "symbol": "OS_GetOwnerInfo",
+        "address": "0x2007070",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/bundle_02006fa8.c"
+      },
+      {
+        "symbol": "OS_GetMacAddress",
+        "address": "0x20070e8",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_02006fa8.c"
+      },
+      {
+        "symbol": "MI_SetWramBank",
+        "address": "0x20071c4",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MIi_CheckDma0SourceAddress",
+        "address": "0x20071d4",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MIi_CheckAnotherAutoDMA",
+        "address": "0x2007238",
+        "bytes": 176,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MI_StopDma",
+        "address": "0x20072e8",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MI_WaitDma",
+        "address": "0x2007368",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MI_DmaCopy32Async",
+        "address": "0x20073d4",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/bundle_0200710c.c"
+      },
+      {
+        "symbol": "MI_DmaFill32Async",
+        "address": "0x200746c",
+        "bytes": 200,
+        "source": "src/arm9/libs/nitro/sdk_0200746c.c"
+      },
+      {
+        "symbol": "MI_DmaCopy16",
+        "address": "0x2007534",
+        "bytes": 112,
+        "source": "src/arm9/libs/nitro/bundle_02007534.c"
+      },
+      {
+        "symbol": "MI_DmaCopy32",
+        "address": "0x20075a4",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/bundle_02007534.c"
+      },
+      {
+        "symbol": "MI_DmaFill32",
+        "address": "0x2007618",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/bundle_02007534.c"
+      },
+      {
+        "symbol": "MIi_CardDmaCopy32",
+        "address": "0x2007d94",
+        "bytes": 132,
+        "source": "src/arm9/libs/nitro/bundle_02007d94.c"
+      },
+      {
+        "symbol": "MI_Init",
+        "address": "0x2007e18",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02007d94.c"
+      },
+      {
+        "symbol": "SNDi_PushCommand",
+        "address": "0x2007e38",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/bundle_02007d94.c"
+      },
+      {
+        "symbol": "SNDi_SetSurroundDecay",
+        "address": "0x2007e88",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/func_02007e88.c"
+      },
+      {
+        "symbol": "SNDi_SetTrackParam",
+        "address": "0x2007eb0",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02007eb0.c"
+      },
+      {
+        "symbol": "SNDi_SetPlayerParam",
+        "address": "0x2007ee0",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02007eb0.c"
+      },
+      {
+        "symbol": "SND_SetOutputSelector",
+        "address": "0x2007f10",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/func_02007f10.c"
+      },
+      {
+        "symbol": "SND_InvalidateWaveData",
+        "address": "0x2007f40",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_InvalidateBankData",
+        "address": "0x2007f68",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_InvalidateSeqData",
+        "address": "0x2007f90",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_SetChannelVolume",
+        "address": "0x2007fb8",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_UnlockChannel",
+        "address": "0x2007fe8",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_StopTimer",
+        "address": "0x2008010",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_StartTimer",
+        "address": "0x200807c",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02007f40.c"
+      },
+      {
+        "symbol": "SND_SetTrackAllocatableChannel",
+        "address": "0x20080ac",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/func_020080ac.c"
+      },
+      {
+        "symbol": "SND_SetTrackPitch",
+        "address": "0x20080dc",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/func_020080dc.c"
+      },
+      {
+        "symbol": "SND_SetPlayerChannelPriority",
+        "address": "0x2008100",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SND_SetPlayerVolume",
+        "address": "0x2008118",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SND_PauseSeq",
+        "address": "0x2008130",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SND_StartPreparedSeq",
+        "address": "0x2008158",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SND_PrepareSeq",
+        "address": "0x2008180",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SND_StopSeq",
+        "address": "0x20081b0",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/merged_02008100.c"
+      },
+      {
+        "symbol": "SNDi_IsArm7SoundAvailable",
+        "address": "0x2008244",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/merged_020081d8.c"
+      },
+      {
+        "symbol": "SNDi_RequestCommandProc",
+        "address": "0x20082d4",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/merged_02008284.c"
+      },
+      {
+        "symbol": "SNDi_InitPxi",
+        "address": "0x2008304",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/merged_02008304.c"
+      },
+      {
+        "symbol": "SNDi_PxiFifoCallback",
+        "address": "0x2008364",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/merged_02008304.c"
+      },
+      {
+        "symbol": "SND_CountWaitingCommand",
+        "address": "0x2008390",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/merged_02008390.c"
+      },
+      {
+        "symbol": "SND_WaitForCommandProc",
+        "address": "0x20084b0",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/merged_02008390.c"
+      },
+      {
+        "symbol": "SND_AllocCommand",
+        "address": "0x2008724",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/merged_020086e0.c"
+      },
+      {
+        "symbol": "SNDi_InitSharedWork",
+        "address": "0x2008a8c",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/merged_02008a8c.c"
+      },
+      {
+        "symbol": "SND_GetWaveDataAddress",
+        "address": "0x2008bdc",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/merged_02008bdc.c"
+      },
+      {
+        "symbol": "SND_SetWaveDataAddress",
+        "address": "0x2008c20",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/merged_02008bdc.c"
+      },
+      {
+        "symbol": "SND_GetWaveDataCount",
+        "address": "0x2008c54",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/merged_02008bdc.c"
+      },
+      {
+        "symbol": "SND_GetNextInstData",
+        "address": "0x2008c5c",
+        "bytes": 456,
+        "source": "src/arm9/libs/nitro/merged_02008bdc.c"
+      },
+      {
+        "symbol": "SND_GetFirstInstDataPos",
+        "address": "0x2008e24",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/merged_02008bdc.c"
+      },
+      {
+        "symbol": "SND_DestroyWaveArc",
+        "address": "0x2008e44",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/merged_02008e44.c"
+      },
+      {
+        "symbol": "SND_DestroyBank",
+        "address": "0x2008e8c",
+        "bytes": 156,
+        "source": "src/arm9/libs/nitro/merged_02008e44.c"
+      },
+      {
+        "symbol": "SND_AssignWaveArc",
+        "address": "0x2008f28",
+        "bytes": 212,
+        "source": "src/arm9/libs/nitro/merged_02008e44.c"
+      },
+      {
+        "symbol": "PXI_SendWordByFifo",
+        "address": "0x2009124",
+        "bytes": 168,
+        "source": "src/arm9/libs/nitro/bundle_02009008.c"
+      },
+      {
+        "symbol": "PXI_IsCallbackReady",
+        "address": "0x20091cc",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/func_020091cc.c"
+      },
+      {
+        "symbol": "FSi_OpenFileDirectCommand",
+        "address": "0x200936c",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_0200936c.c"
+      },
+      {
+        "symbol": "FSi_OpenFileFastCommand",
+        "address": "0x2009394",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/bundle_0200936c.c"
+      },
+      {
+        "symbol": "FSi_FindPathCommand",
+        "address": "0x20097b8",
+        "bytes": 516,
+        "source": "src/arm9/libs/nitro/bundle_02009408.c"
+      },
+      {
+        "symbol": "FSi_ReadDirCommand",
+        "address": "0x20099bc",
+        "bytes": 264,
+        "source": "src/arm9/libs/nitro/bundle_02009408.c"
+      },
+      {
+        "symbol": "FSi_SeekDirCommand",
+        "address": "0x2009ac4",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/bundle_02009ac4.c"
+      },
+      {
+        "symbol": "FSi_WriteFileCommand",
+        "address": "0x2009b58",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02009ac4.c"
+      },
+      {
+        "symbol": "FSi_ReadFileCommand",
+        "address": "0x2009b8c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02009ac4.c"
+      },
+      {
+        "symbol": "FSi_StrNICmp",
+        "address": "0x2009bc0",
+        "bytes": 92,
+        "source": "src/arm9/libs/nitro/bundle_02009ac4.c"
+      },
+      {
+        "symbol": "FSi_SeekDirDirect",
+        "address": "0x2009c1c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02009ac4.c"
+      },
+      {
+        "symbol": "FSi_ReadTable",
+        "address": "0x2009c50",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/func_02009c50.c"
+      },
+      {
+        "symbol": "FSi_ReleaseCommand",
+        "address": "0x2009e88",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/func_02009e88.c"
+      },
+      {
+        "symbol": "FS_SetArchiveProc",
+        "address": "0x2009ec8",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/func_02009ec8.c"
+      },
+      {
+        "symbol": "FS_ResumeArchive",
+        "address": "0x2009ee8",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/func_02009ee8.c"
+      },
+      {
+        "symbol": "FS_SuspendArchive",
+        "address": "0x2009f60",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/bundle_02009f60.c"
+      },
+      {
+        "symbol": "FS_LoadArchiveTables",
+        "address": "0x200a00c",
+        "bytes": 296,
+        "source": "src/arm9/libs/nitro/bundle_02009f60.c"
+      },
+      {
+        "symbol": "FS_UnloadArchive",
+        "address": "0x200a134",
+        "bytes": 196,
+        "source": "src/arm9/libs/nitro/func_0200a134.c"
+      },
+      {
+        "symbol": "FS_LoadArchive",
+        "address": "0x200a1f8",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/func_0200a1f8.c"
+      },
+      {
+        "symbol": "FS_InitArchive",
+        "address": "0x200a3bc",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/func_0200a3bc.c"
+      },
+      {
+        "symbol": "FS_NotifyArchiveAsyncEnd",
+        "address": "0x200a3e0",
+        "bytes": 132,
+        "source": "src/arm9/libs/nitro/func_0200a3e0.c"
+      },
+      {
+        "symbol": "FSi_SendCommand",
+        "address": "0x200a464",
+        "bytes": 384,
+        "source": "src/arm9/libs/nitro/func_0200a464.c"
+      },
+      {
+        "symbol": "FSi_ExecuteSyncCommand",
+        "address": "0x200a5e4",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/func_0200a5e4.c"
+      },
+      {
+        "symbol": "FSi_ExecuteAsyncCommand",
+        "address": "0x200a628",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/func_0200a628.c"
+      },
+      {
+        "symbol": "FSi_NextCommand",
+        "address": "0x200a6bc",
+        "bytes": 540,
+        "source": "src/arm9/libs/nitro/func_0200a6bc.c"
+      },
+      {
+        "symbol": "FSi_ReadMemoryCore",
+        "address": "0x200a924",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_0200a8d8.c"
+      },
+      {
+        "symbol": "FSi_WriteArchiveMemory",
+        "address": "0x200a944",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_0200a8d8.c"
+      },
+      {
+        "symbol": "FSi_ReadArchiveMemory",
+        "address": "0x200a96c",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/bundle_0200a8d8.c"
+      },
+      {
+        "symbol": "FSi_GetPackedName",
+        "address": "0x200a990",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_SeekFile",
+        "address": "0x200a9f0",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_ReadFile",
+        "address": "0x200aa5c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_CancelFile",
+        "address": "0x200aa6c",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_WaitAsync",
+        "address": "0x200aab4",
+        "bytes": 200,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_CloseFile",
+        "address": "0x200ab7c",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_OpenFile",
+        "address": "0x200abbc",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_0200a990.c"
+      },
+      {
+        "symbol": "FS_OpenFileFast",
+        "address": "0x200ac04",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/bundle_0200ac04.c"
+      },
+      {
+        "symbol": "FS_OpenFileDirect",
+        "address": "0x200ac80",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/bundle_0200ac04.c"
+      },
+      {
+        "symbol": "FS_ConvertPathToFileID",
+        "address": "0x200acd0",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_0200ac04.c"
+      },
+      {
+        "symbol": "FSi_ReadFileCore",
+        "address": "0x200ad10",
+        "bytes": 132,
+        "source": "src/arm9/libs/nitro/func_0200ad10.c"
+      },
+      {
+        "symbol": "FS_InitFile",
+        "address": "0x200aee8",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_0200ad94.c"
+      },
+      {
+        "symbol": "FSi_AppendToList",
+        "address": "0x200af44",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_0200ad94.c"
+      },
+      {
+        "symbol": "FSi_RemoveFromList",
+        "address": "0x200af8c",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/func_0200af8c.c"
+      },
+      {
+        "symbol": "FSi_DummyArchiveProc",
+        "address": "0x200b160",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "FSi_ReadDummyCallback",
+        "address": "0x200b168",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "FSi_WriteDummyCallback",
+        "address": "0x200b1f0",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "FSi_OnRomReadDone",
+        "address": "0x200b240",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "CP_RestoreContext",
+        "address": "0x200b250",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "CP_SaveContext",
+        "address": "0x200b2bc",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/spi_cluster_0200afb8.c"
+      },
+      {
+        "symbol": "TP_WaitCalibratedResult",
+        "address": "0x200b77c",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/mic_cluster_0200b6cc.c"
+      },
+      {
+        "symbol": "TP_GetUserInfo",
+        "address": "0x200b9c4",
+        "bytes": 164,
+        "source": "src/arm9/libs/nitro/mic_cluster_0200b6cc.c"
+      },
+      {
+        "symbol": "MICi_SendPxiStopAutoSampling",
+        "address": "0x200bdb0",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_0200bdb0.c"
+      },
+      {
+        "symbol": "MICi_SendPxiStartAutoSampling",
+        "address": "0x200bde0",
+        "bytes": 272,
+        "source": "src/arm9/libs/nitro/bundle_0200bdb0.c"
+      },
+      {
+        "symbol": "MIC_GetLastSamplingAddress",
+        "address": "0x200c020",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/func_0200c020.c"
+      },
+      {
+        "symbol": "PMi_ExecuteList",
+        "address": "0x200c350",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PMi_DeleteList",
+        "address": "0x200c378",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PMi_AppendList",
+        "address": "0x200c3c4",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PMi_PrependList",
+        "address": "0x200c40c",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PM_GetLCDPower",
+        "address": "0x200c420",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PM_SetLCDPower",
+        "address": "0x200c43c",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/pm_cluster_0200c2f0.c"
+      },
+      {
+        "symbol": "PMi_SendPxiData",
+        "address": "0x200c778",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_GetAmpGain",
+        "address": "0x200c7a4",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_GetAmp",
+        "address": "0x200c7dc",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_GetBackLight",
+        "address": "0x200c814",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_SetAmpGain",
+        "address": "0x200c880",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_SetAmp",
+        "address": "0x200c898",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_ForceToPowerOff",
+        "address": "0x200c8b0",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_ForceToPowerOffAsync",
+        "address": "0x200c8e4",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_SetBackLight",
+        "address": "0x200c8fc",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_SetBackLightAsync",
+        "address": "0x200c930",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PM_GetLEDPattern",
+        "address": "0x200c9b8",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PMi_SetLEDAsync",
+        "address": "0x200c9ec",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PMi_WriteRegister",
+        "address": "0x200ca4c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PMi_ReadRegister",
+        "address": "0x200caf8",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "PMi_SyncCallback",
+        "address": "0x200cea4",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/pm_rtc_cluster_0200c778.c"
+      },
+      {
+        "symbol": "RTCi_BcdToHex",
+        "address": "0x200cf34",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/bundle_0200cf24.c"
+      },
+      {
+        "symbol": "RTCi_SendPxiCommand",
+        "address": "0x200d708",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "RTCi_WriteRawStatus2Async",
+        "address": "0x200d738",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "RTCi_ReadRawTimeAsync",
+        "address": "0x200d748",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "RTCi_ReadRawDateAsync",
+        "address": "0x200d758",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "CARD_UnlockBackup",
+        "address": "0x200d768",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "CARD_LockBackup",
+        "address": "0x200d778",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "G3C_Direct1",
+        "address": "0x200d788",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "CARD_LockRom",
+        "address": "0x200d7a4",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "CARD_CheckEnabled",
+        "address": "0x200d828",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/bundle_0200d688.c"
+      },
+      {
+        "symbol": "CARDi_WriteAndVerifyBackupCore",
+        "address": "0x200e008",
+        "bytes": 220,
+        "source": "src/arm9/libs/nitro/card_cluster_0200de64.c"
+      },
+      {
+        "symbol": "CARDi_ReadBackupCore",
+        "address": "0x200e0e4",
+        "bytes": 184,
+        "source": "src/arm9/libs/nitro/card_cluster_0200de64.c"
+      },
+      {
+        "symbol": "CARDi_EndTask",
+        "address": "0x200e19c",
+        "bytes": 104,
+        "source": "src/arm9/libs/nitro/card_cluster_0200de64.c"
+      },
+      {
+        "symbol": "CARD_WaitBackupAsync",
+        "address": "0x200e284",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/card_cluster_0200de64.c"
+      },
+      {
+        "symbol": "CARDi_SetRomOp",
+        "address": "0x200e6e0",
+        "bytes": 160,
+        "source": "src/arm9/libs/nitro/bundle_0200e68c.c"
+      },
+      {
+        "symbol": "CARDi_Request",
+        "address": "0x200e88c",
+        "bytes": 312,
+        "source": "src/arm9/libs/nitro/sdk_0200e88c.c"
+      },
+      {
+        "symbol": "CARD_TerminateForPulledOut",
+        "address": "0x200ea20",
+        "bytes": 60,
+        "source": "src/arm9/libs/nitro/bundle_0200ea20.c"
+      },
+      {
+        "symbol": "WMi_ResetCallbackControl",
+        "address": "0x200eb10",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/bundle_0200eadc.c"
+      },
+      {
+        "symbol": "WM_GetDispersionScanPeriod",
+        "address": "0x200f424",
+        "bytes": 160,
+        "source": "src/arm9/libs/nitro/bundle_0200f380.c"
+      },
+      {
+        "symbol": "WM_GetDispersionBeaconPeriod",
+        "address": "0x200f4c4",
+        "bytes": 160,
+        "source": "src/arm9/libs/nitro/bundle_0200f380.c"
+      },
+      {
+        "symbol": "WM_GetAID",
+        "address": "0x200f564",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/bundle_0200f380.c"
+      },
+      {
+        "symbol": "WM_GetAllowedChannel",
+        "address": "0x200f5fc",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_0200f380.c"
+      },
+      {
+        "symbol": "WM_ReadMPData",
+        "address": "0x200f624",
+        "bytes": 236,
+        "source": "src/arm9/libs/nitro/func_0200f624.c"
+      },
+      {
+        "symbol": "WM_GetMPReceiveBufferSize",
+        "address": "0x200f710",
+        "bytes": 220,
+        "source": "src/arm9/libs/nitro/func_0200f710.c"
+      },
+      {
+        "symbol": "WM_GetMPSendBufferSize",
+        "address": "0x200f7ec",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/func_0200f7ec.c"
+      },
+      {
+        "symbol": "WM_ReadStatus",
+        "address": "0x200f864",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/func_0200f864.c"
+      },
+      {
+        "symbol": "WM_SetPortCallback",
+        "address": "0x200f8c4",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/func_0200f8c4.c"
+      },
+      {
+        "symbol": "WM_SetIndCallback",
+        "address": "0x200f918",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/func_0200f918.c"
+      },
+      {
+        "symbol": "WM_Disconnect",
+        "address": "0x200f95c",
+        "bytes": 244,
+        "source": "src/arm9/libs/nitro/func_0200f95c.c"
+      },
+      {
+        "symbol": "WM_StartConnectEx",
+        "address": "0x200fa50",
+        "bytes": 196,
+        "source": "src/arm9/libs/nitro/func_0200fa50.c"
+      },
+      {
+        "symbol": "WM_EndScan",
+        "address": "0x200fb14",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/func_0200fb14.c"
+      },
+      {
+        "symbol": "WM_StartScan",
+        "address": "0x200fb54",
+        "bytes": 240,
+        "source": "src/arm9/libs/nitro/func_0200fb54.c"
+      },
+      {
+        "symbol": "WM_EndParent",
+        "address": "0x200fc44",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_0200fc44.c"
+      },
+      {
+        "symbol": "WM_StartParent",
+        "address": "0x200fc84",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/bundle_0200fc44.c"
+      },
+      {
+        "symbol": "WM_StartParentEX",
+        "address": "0x200fc94",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/bundle_0200fc44.c"
+      },
+      {
+        "symbol": "WMi_CheckParentParam",
+        "address": "0x200fce8",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/bundle_0200fc44.c"
+      },
+      {
+        "symbol": "WM_SetParentParameter",
+        "address": "0x200fd38",
+        "bytes": 244,
+        "source": "src/arm9/libs/nitro/func_0200fd38.c"
+      },
+      {
+        "symbol": "WM_End",
+        "address": "0x200fe2c",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_Reset",
+        "address": "0x200fe6c",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_Initialize",
+        "address": "0x200fea4",
+        "bytes": 96,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_PowerOff",
+        "address": "0x200ff04",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_PowerOn",
+        "address": "0x200ff44",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_Disable",
+        "address": "0x200ff84",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_Enable",
+        "address": "0x200ffc4",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_EndMP",
+        "address": "0x2010028",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/wm_cluster_0200fe2c.c"
+      },
+      {
+        "symbol": "WM_SetMPDataToPortEx",
+        "address": "0x20100a8",
+        "bytes": 364,
+        "source": "src/arm9/libs/nitro/bundle_020100a8.c"
+      },
+      {
+        "symbol": "WM_StartMPEx",
+        "address": "0x2010214",
+        "bytes": 352,
+        "source": "src/arm9/libs/nitro/bundle_020100a8.c"
+      },
+      {
+        "symbol": "WMi_GetSharedDataAddress",
+        "address": "0x2010374",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/bundle_020100a8.c"
+      },
+      {
+        "symbol": "WM_GetSharedDataAddress",
+        "address": "0x20103ac",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/func_020103ac.c"
+      },
+      {
+        "symbol": "WMi_TrySendDataSharing",
+        "address": "0x2010404",
+        "bytes": 380,
+        "source": "src/arm9/libs/nitro/wm_ds_02010404.c"
+      },
+      {
+        "symbol": "WMi_PutDataSharing",
+        "address": "0x2010580",
+        "bytes": 252,
+        "source": "src/arm9/libs/nitro/wm_ds_02010404.c"
+      },
+      {
+        "symbol": "WMi_DataSharingReceiveCallback_Child",
+        "address": "0x201067c",
+        "bytes": 272,
+        "source": "src/arm9/libs/nitro/wm_ds_02010404.c"
+      },
+      {
+        "symbol": "WMi_DataSharingSendCallback",
+        "address": "0x2010884",
+        "bytes": 236,
+        "source": "src/arm9/libs/nitro/wm_ds_cb_02010884.c"
+      },
+      {
+        "symbol": "WM_StepDataSharing",
+        "address": "0x2010970",
+        "bytes": 928,
+        "source": "src/arm9/libs/nitro/fs_02010970.c"
+      },
+      {
+        "symbol": "WM_EndDataSharing",
+        "address": "0x2010d10",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/func_02010d10.c"
+      },
+      {
+        "symbol": "WM_StartDataSharing",
+        "address": "0x2010dbc",
+        "bytes": 680,
+        "source": "src/arm9/libs/nitro/net_02010dbc.c"
+      },
+      {
+        "symbol": "WM_EndKeySharing",
+        "address": "0x2011064",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WM_StartKeySharing",
+        "address": "0x20110d8",
+        "bytes": 156,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WM_MeasureChannel",
+        "address": "0x2011174",
+        "bytes": 112,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WM_SetLifeTime",
+        "address": "0x20111e4",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WM_SetBeaconIndication",
+        "address": "0x2011248",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WM_SetWEPKey",
+        "address": "0x2011364",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/wm_cluster_02011064.c"
+      },
+      {
+        "symbol": "WBTi_StartNextCommand",
+        "address": "0x20113d8",
+        "bytes": 604,
+        "source": "src/arm9/libs/nitro/net_020113d8.c"
+      },
+      {
+        "symbol": "WBTi_SendCurrentCommand",
+        "address": "0x2011634",
+        "bytes": 340,
+        "source": "src/arm9/libs/nitro/sys_02011634.c"
+      },
+      {
+        "symbol": "WBTi_SendBlockInfoRes",
+        "address": "0x2011788",
+        "bytes": 156,
+        "source": "src/arm9/libs/nitro/sys_02011634.c"
+      },
+      {
+        "symbol": "WBTi_SendBlockInfoResIfPresent",
+        "address": "0x2011824",
+        "bytes": 160,
+        "source": "src/arm9/libs/nitro/sys_02011634.c"
+      },
+      {
+        "symbol": "WBTi_SendBlockDataRes",
+        "address": "0x20118c4",
+        "bytes": 332,
+        "source": "src/arm9/libs/nitro/sys_02011634.c"
+      },
+      {
+        "symbol": "WBTi_SendAckUserData",
+        "address": "0x2011a10",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/bundle_02011a10.c"
+      },
+      {
+        "symbol": "WBTi_SendAckBlockDone",
+        "address": "0x2011a68",
+        "bytes": 92,
+        "source": "src/arm9/libs/nitro/bundle_02011a10.c"
+      },
+      {
+        "symbol": "WBTi_RecvData",
+        "address": "0x2011b58",
+        "bytes": 1428,
+        "source": "src/arm9/libs/nitro/fs_02011b58.c"
+      },
+      {
+        "symbol": "WBTi_CompleteUserCommand",
+        "address": "0x20120ec",
+        "bytes": 212,
+        "source": "src/arm9/libs/nitro/fs_02011b58.c"
+      },
+      {
+        "symbol": "WBTi_NotifyPeerCommand",
+        "address": "0x20121c0",
+        "bytes": 276,
+        "source": "src/arm9/libs/nitro/fs_02011b58.c"
+      },
+      {
+        "symbol": "WBTi_CopyRecvBlockPacket",
+        "address": "0x20122d4",
+        "bytes": 144,
+        "source": "src/arm9/libs/nitro/bundle_020122d4.c"
+      },
+      {
+        "symbol": "WBTi_FindNextMissingPacket",
+        "address": "0x2012364",
+        "bytes": 144,
+        "source": "src/arm9/libs/nitro/bundle_020122d4.c"
+      },
+      {
+        "symbol": "WBTi_MarkPacketReceived",
+        "address": "0x20123f4",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/bundle_020122d4.c"
+      },
+      {
+        "symbol": "WBTi_IsPacketReceived",
+        "address": "0x2012424",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/net_02012424.c"
+      },
+      {
+        "symbol": "WBTi_InitRecvBlockInfo",
+        "address": "0x2012448",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/bundle_02012448.c"
+      },
+      {
+        "symbol": "WBTi_GetSendBlockPacketPtr",
+        "address": "0x20124d0",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/bundle_02012448.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketAckUserData",
+        "address": "0x2012658",
+        "bytes": 108,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketReqUserData",
+        "address": "0x20126c4",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketAckBlockDone",
+        "address": "0x201275c",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketReqBlockDone",
+        "address": "0x20127dc",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketResBlockInfo",
+        "address": "0x201285c",
+        "bytes": 200,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketReqBlockInfo",
+        "address": "0x2012924",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketResBlockData",
+        "address": "0x20129b8",
+        "bytes": 200,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketReqBlockData",
+        "address": "0x2012a80",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketAckSync",
+        "address": "0x2012b14",
+        "bytes": 168,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketReqSync",
+        "address": "0x2012bbc",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MakePacketWait",
+        "address": "0x2012c50",
+        "bytes": 104,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBT_MpChildRecvHook",
+        "address": "0x2012cb8",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBT_MpChildSendHook",
+        "address": "0x2012cf8",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_02012558.c"
+      },
+      {
+        "symbol": "WBTi_MpChildSendHookCore",
+        "address": "0x2012de4",
+        "bytes": 256,
+        "source": "src/arm9/libs/nitro/net_02012d24.c"
+      },
+      {
+        "symbol": "WBTi_MpChildRecvHookCore",
+        "address": "0x2012ee4",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/func_02012ee4.c"
+      },
+      {
+        "symbol": "WBT_PutUserData",
+        "address": "0x2012fd4",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/bundle_02012f10.c"
+      },
+      {
+        "symbol": "WBT_GetBlock",
+        "address": "0x2013028",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBT_GetBlockInfo",
+        "address": "0x201307c",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBT_RequestSync",
+        "address": "0x20130c0",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBTi_GetBlockInfoListCount",
+        "address": "0x20130e8",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBT_CalcPacketbitmapSize",
+        "address": "0x2013114",
+        "bytes": 80,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBT_AidbitmapToAid",
+        "address": "0x2013164",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "WBTi_FindBlockInfoList",
+        "address": "0x20131ac",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "MBi_CommCallParentError",
+        "address": "0x2013330",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "MBi_IsValidChildAid",
+        "address": "0x2013350",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "MBi_calc_nextsendblock",
+        "address": "0x201336c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/mb_cluster_02013028.c"
+      },
+      {
+        "symbol": "MBi_ReloadCache",
+        "address": "0x2013814",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/fs_02013814.c"
+      },
+      {
+        "symbol": "MB_ReadMultiBootParentBssDesc",
+        "address": "0x201472c",
+        "bytes": 152,
+        "source": "src/arm9/libs/nitro/mb_cluster_020144ac.c"
+      },
+      {
+        "symbol": "MBi_SetSegmentInfo",
+        "address": "0x2014b00",
+        "bytes": 420,
+        "source": "src/arm9/libs/nitro/mb_seg_020147c4.c"
+      },
+      {
+        "symbol": "MBi_ReadSegmentHeader",
+        "address": "0x2014fd4",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/bundle_02014d24.c"
+      },
+      {
+        "symbol": "MBi_calc_cksum",
+        "address": "0x20154c4",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/bundle_020154c4.c"
+      },
+      {
+        "symbol": "MBi_BlockHeaderEnd",
+        "address": "0x201550c",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/bundle_020154c4.c"
+      },
+      {
+        "symbol": "MBi_WcsLen",
+        "address": "0x2015b84",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/bundle_02015ae8.c"
+      },
+      {
+        "symbol": "MB_UpdateGameInfoMember",
+        "address": "0x2015bac",
+        "bytes": 128,
+        "source": "src/arm9/libs/nitro/bundle_02015ae8.c"
+      },
+      {
+        "symbol": "MBi_LoadIconFile",
+        "address": "0x2015c2c",
+        "bytes": 164,
+        "source": "src/arm9/libs/nitro/bundle_02015ae8.c"
+      },
+      {
+        "symbol": "MBi_MakeGameInfo",
+        "address": "0x2015cd0",
+        "bytes": 264,
+        "source": "src/arm9/libs/nitro/bundle_02015ae8.c"
+      },
+      {
+        "symbol": "MBi_SetMPData",
+        "address": "0x2015fc0",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/mb_cluster_02015fc0.c"
+      },
+      {
+        "symbol": "MBi_EndTaskCallback",
+        "address": "0x201627c",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/mb_cluster_020161bc.c"
+      },
+      {
+        "symbol": "MBi_IsCommSizeValid",
+        "address": "0x2016690",
+        "bytes": 112,
+        "source": "src/arm9/libs/nitro/net_020162e4.c"
+      },
+      {
+        "symbol": "MBi_GetBeaconPeriodDispersion",
+        "address": "0x20168f0",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/net_020162e4.c"
+      },
+      {
+        "symbol": "MBi_NextScanChannel",
+        "address": "0x2017a54",
+        "bytes": 116,
+        "source": "src/arm9/libs/nitro/bundle_02017a54.c"
+      },
+      {
+        "symbol": "MBi_ReadFromCache",
+        "address": "0x2017ac8",
+        "bytes": 156,
+        "source": "src/arm9/libs/nitro/bundle_02017a54.c"
+      },
+      {
+        "symbol": "MBi_AttachCacheBuffer",
+        "address": "0x2017b64",
+        "bytes": 112,
+        "source": "src/arm9/libs/nitro/bundle_02017a54.c"
+      },
+      {
+        "symbol": "MBi_InitCache",
+        "address": "0x2017bd4",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02017a54.c"
+      },
+      {
+        "symbol": "MBi_IsTaskBusy",
+        "address": "0x2017dc4",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/mb_cluster_02017dc4.c"
+      },
+      {
+        "symbol": "MBi_InitTaskInfo",
+        "address": "0x2017ddc",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/mb_cluster_02017dc4.c"
+      },
+      {
+        "symbol": "MBi_TaskThread",
+        "address": "0x2017e90",
+        "bytes": 276,
+        "source": "src/arm9/libs/nitro/bundle_02017e90.c"
+      },
+      {
+        "symbol": "MBi_MakeParentSendBuffer",
+        "address": "0x20181d4",
+        "bytes": 136,
+        "source": "src/arm9/libs/nitro/pkt_02018004.c"
+      },
+      {
+        "symbol": "CTRDGi_UnlockByProcessor",
+        "address": "0x2018354",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/func_02018354.c"
+      },
+      {
+        "symbol": "CTRDGi_RestoreAccessCycle",
+        "address": "0x20183ec",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/net_020183ec.c"
+      },
+      {
+        "symbol": "CTRDGi_ChangeLatestAccessCycle",
+        "address": "0x2018420",
+        "bytes": 72,
+        "source": "src/arm9/libs/nitro/func_02018420.c"
+      },
+      {
+        "symbol": "CTRDG_TerminateForPulledOut",
+        "address": "0x20185b4",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/ctrdg_cluster_020185b4.c"
+      },
+      {
+        "symbol": "MATH_CountPopulation",
+        "address": "0x20188ac",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/ctrdg_math_02018818.c"
+      },
+      {
+        "symbol": "WM_IsBssDescDownloadStation",
+        "address": "0x20188f0",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/net_020188f0.c"
+      },
+      {
+        "symbol": "abs",
+        "address": "0x2018bcc",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/bundle_02018acc.c"
+      },
+      {
+        "symbol": "__flush_buffer",
+        "address": "0x2018bd8",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/bundle_02018acc.c"
+      },
+      {
+        "symbol": "__prep_buffer",
+        "address": "0x2018c6c",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/bundle_02018acc.c"
+      },
+      {
+        "symbol": "__convert_from_newlines",
+        "address": "0x2018ca0",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/bundle_02018acc.c"
+      },
+      {
+        "symbol": "fflush",
+        "address": "0x2018ca4",
+        "bytes": 232,
+        "source": "src/arm9/libs/nitro/net_02018ca4.c"
+      },
+      {
+        "symbol": "scalbn",
+        "address": "0x2018d8c",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/net_02018d8c.c"
+      },
+      {
+        "symbol": "wcstombs",
+        "address": "0x2018db8",
+        "bytes": 140,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "__wctomb_noconv",
+        "address": "0x2018e68",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "__mbtowc_noconv",
+        "address": "0x2018e7c",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "memcmp",
+        "address": "0x2018ed8",
+        "bytes": 64,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "memchr",
+        "address": "0x2018f18",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "memset",
+        "address": "0x2018f44",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "memcpy",
+        "address": "0x2018f58",
+        "bytes": 32,
+        "source": "src/arm9/libs/nitro/bundle_02018db8.c"
+      },
+      {
+        "symbol": "sprintf",
+        "address": "0x2019024",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/msl_printf_02019024.c"
+      },
+      {
+        "symbol": "vsnprintf",
+        "address": "0x2019058",
+        "bytes": 104,
+        "source": "src/arm9/libs/nitro/msl_printf_02019024.c"
+      },
+      {
+        "symbol": "__StringWrite",
+        "address": "0x20190c0",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/msl_printf_02019024.c"
+      },
+      {
+        "symbol": "Msl_RoundDecimal",
+        "address": "0x2019fe4",
+        "bytes": 288,
+        "source": "src/arm9/libs/nitro/crt_02019fe4.c"
+      },
+      {
+        "symbol": "Msl_LongLong2Str",
+        "address": "0x201a4c4",
+        "bytes": 744,
+        "source": "src/arm9/libs/nitro/net_0201a4c4.c"
+      },
+      {
+        "symbol": "Msl_Long2Str",
+        "address": "0x201a7ac",
+        "bytes": 612,
+        "source": "src/arm9/libs/nitro/crt_0201a7ac.c"
+      },
+      {
+        "symbol": "OS_SPrintf",
+        "address": "0x201afe0",
+        "bytes": 48,
+        "source": "src/arm9/libs/nitro/crt_0201afe0.c"
+      },
+      {
+        "symbol": "OS_VSPrintf",
+        "address": "0x201b010",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/crt_0201afe0.c"
+      },
+      {
+        "symbol": "__StringRead",
+        "address": "0x201b068",
+        "bytes": 120,
+        "source": "src/arm9/libs/nitro/crt_0201afe0.c"
+      },
+      {
+        "symbol": "strchr",
+        "address": "0x201c230",
+        "bytes": 60,
+        "source": "src/arm9/libs/nitro/crt_0201c0ec.c"
+      },
+      {
+        "symbol": "strncpy",
+        "address": "0x201c26c",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/crt_0201c0ec.c"
+      },
+      {
+        "symbol": "strcpy",
+        "address": "0x201c2d0",
+        "bytes": 200,
+        "source": "src/arm9/libs/nitro/crt_0201c0ec.c"
+      },
+      {
+        "symbol": "strlen",
+        "address": "0x201c398",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/crt_0201c0ec.c"
+      },
+      {
+        "symbol": "copysign",
+        "address": "0x201f154",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/crt_0201f154.c"
+      },
+      {
+        "symbol": "fabs",
+        "address": "0x201f17c",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/crt_0201f154.c"
+      },
+      {
+        "symbol": "frexp",
+        "address": "0x201f1a0",
+        "bytes": 192,
+        "source": "src/arm9/libs/nitro/crt_0201f154.c"
+      },
+      {
+        "symbol": "ldexp",
+        "address": "0x201f260",
+        "bytes": 740,
+        "source": "src/arm9/libs/nitro/crt_0201f154.c"
+      },
+      {
+        "symbol": "pow",
+        "address": "0x201f544",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/net_0201f544.c"
+      },
+      {
+        "symbol": "__num2dec",
+        "address": "0x201fc8c",
+        "bytes": 188,
+        "source": "src/arm9/libs/nitro/math_0201fc8c.c"
+      },
+      {
+        "symbol": "__num2dec_internal",
+        "address": "0x201fd48",
+        "bytes": 600,
+        "source": "src/arm9/libs/nitro/math_0201fc8c.c"
+      },
+      {
+        "symbol": "__minus_dec",
+        "address": "0x201ffa0",
+        "bytes": 692,
+        "source": "src/arm9/libs/nitro/math_0201fc8c.c"
+      },
+      {
+        "symbol": "__less_dec",
+        "address": "0x2020254",
+        "bytes": 260,
+        "source": "src/arm9/libs/nitro/math_0201fc8c.c"
+      },
+      {
+        "symbol": "__equals_dec",
+        "address": "0x2020358",
+        "bytes": 224,
+        "source": "src/arm9/libs/nitro/math_0201fc8c.c"
+      },
+      {
+        "symbol": "__str2dec",
+        "address": "0x20207bc",
+        "bytes": 180,
+        "source": "src/arm9/libs/nitro/msl_dec_020207bc.c"
+      },
+      {
+        "symbol": "__timesdec",
+        "address": "0x2020870",
+        "bytes": 408,
+        "source": "src/arm9/libs/nitro/msl_dec_020207bc.c"
+      },
+      {
+        "symbol": "__ull2dec",
+        "address": "0x2020a08",
+        "bytes": 204,
+        "source": "src/arm9/libs/nitro/crt_02020a08.c"
+      },
+      {
+        "symbol": "__rounddec",
+        "address": "0x2020ad4",
+        "bytes": 84,
+        "source": "src/arm9/libs/nitro/crt_02020a08.c"
+      },
+      {
+        "symbol": "__dorounddecup",
+        "address": "0x2020b28",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/rt_02020b28.c"
+      },
+      {
+        "symbol": "Msl_AnsiFpTailStub",
+        "address": "0x2020b74",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/rt_02020b28.c"
+      },
+      {
+        "symbol": "__must_round",
+        "address": "0x2020b78",
+        "bytes": 112,
+        "source": "src/arm9/libs/nitro/crt_02020b78.c"
+      },
+      {
+        "symbol": "__count_trailing_zerol",
+        "address": "0x2020be8",
+        "bytes": 124,
+        "source": "src/arm9/libs/nitro/crt_02020b78.c"
+      },
+      {
+        "symbol": "_fp_init",
+        "address": "0x2023b58",
+        "bytes": 4,
+        "source": "src/arm9/libs/msl/rt_cluster_02023b58.c"
+      },
+      {
+        "symbol": "Msl_FpGetStatusStub",
+        "address": "0x2023b5c",
+        "bytes": 8,
+        "source": "src/arm9/libs/msl/rt_cluster_02023b58.c"
+      },
+      {
+        "symbol": "Msl_FpGetRoundModeStub",
+        "address": "0x2023b64",
+        "bytes": 8,
+        "source": "src/arm9/libs/msl/rt_cluster_02023b58.c"
+      },
+      {
+        "symbol": "_ExitProcess",
+        "address": "0x2023b6c",
+        "bytes": 12,
+        "source": "src/arm9/libs/msl/rt_cluster_02023b58.c"
+      },
+      {
+        "symbol": "MwExcept_SkipExceptionRecordHeader",
+        "address": "0x2023bf4",
+        "bytes": 48,
+        "source": "src/arm9/libs/msl/func_02023bf4.c"
+      },
+      {
+        "symbol": "MwExcept_DecodeFrameInfo",
+        "address": "0x2023c44",
+        "bytes": 160,
+        "source": "src/arm9/libs/msl/rt_02023c44.c"
+      },
+      {
+        "symbol": "MwExcept_PopStackFrame",
+        "address": "0x2023ce4",
+        "bytes": 96,
+        "source": "src/arm9/libs/msl/func_02023ce4.c"
+      },
+      {
+        "symbol": "__close_console",
+        "address": "0x2023d7c",
+        "bytes": 8,
+        "source": "src/arm9/libs/msl/rt_console_02023d7c.c"
+      },
+      {
+        "symbol": "__write_console",
+        "address": "0x2023d84",
+        "bytes": 52,
+        "source": "src/arm9/libs/msl/rt_console_02023d7c.c"
+      },
+      {
+        "symbol": "__read_console",
+        "address": "0x2023db8",
+        "bytes": 96,
+        "source": "src/arm9/libs/msl/rt_console_02023d7c.c"
+      },
+      {
+        "symbol": "MwExcept_ReadVarU32",
+        "address": "0x2023e18",
+        "bytes": 152,
+        "source": "src/arm9/libs/msl/rt_02023e18.c"
+      },
+      {
+        "symbol": "MwExcept_ReadVarS32",
+        "address": "0x2023eb0",
+        "bytes": 152,
+        "source": "src/arm9/libs/msl/rt_02023eb0.c"
+      },
+      {
+        "symbol": "__end__catch",
+        "address": "0x2023f48",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_ThrowHandler",
+        "address": "0x2023f84",
+        "bytes": 224,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_SetupCatchInfo",
+        "address": "0x2024064",
+        "bytes": 104,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_FindCatchBlock",
+        "address": "0x20240cc",
+        "bytes": 476,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_HandleUnexpected",
+        "address": "0x20242a8",
+        "bytes": 104,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_MatchExceptionSpec",
+        "address": "0x2024310",
+        "bytes": 132,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_FindActiveCatch",
+        "address": "0x2024394",
+        "bytes": 336,
+        "source": "src/arm9/libs/msl/bundle_02023f48.c"
+      },
+      {
+        "symbol": "MwExcept_NextAction",
+        "address": "0x2024d60",
+        "bytes": 916,
+        "source": "src/arm9/game/mw_except_actions.c"
+      },
+      {
+        "symbol": "MwExcept_GetActionType",
+        "address": "0x20250f4",
+        "bytes": 28,
+        "source": "src/arm9/game/mw_except_actions.c"
+      },
+      {
+        "symbol": "MwExcept_FindExceptionRecord",
+        "address": "0x2025110",
+        "bytes": 272,
+        "source": "src/arm9/game/mw_except_actions.c"
+      },
+      {
+        "symbol": "MwExcept_SearchExceptionIndex",
+        "address": "0x2025220",
+        "bytes": 100,
+        "source": "src/arm9/game/mw_rt_init_bundle.c"
+      },
+      {
+        "symbol": "MwExcept_DefaultTerminate",
+        "address": "0x2025510",
+        "bytes": 12,
+        "source": "src/arm9/game/mw_except_terminate.c"
+      },
+      {
+        "symbol": "Calc_CheckAnswer",
+        "address": "0x2025698",
+        "bytes": 224,
+        "source": "src/arm9/game/calc_game.c"
+      },
+      {
+        "symbol": "Calc_HandleDigitInput",
+        "address": "0x2025778",
+        "bytes": 196,
+        "source": "src/arm9/game/calc_game.c"
+      },
+      {
+        "symbol": "MTX_Copy43To44_",
+        "address": "0x2000f58",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/sdk_02000f58_asm.s"
+      },
+      {
+        "symbol": "MTX_Identity44_",
+        "address": "0x200156c",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/sdk_0200156c_asm.s"
+      },
+      {
+        "symbol": "MTX_Copy44To43_",
+        "address": "0x2001598",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/sdk_02001598_asm.s"
+      },
+      {
+        "symbol": "GXi_NopClearFifo128_",
+        "address": "0x20034a0",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/sdk_020034a0_asm.s"
+      },
+      {
+        "symbol": "OS_GetLockID",
+        "address": "0x2004f50",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/sdk_02004f50_asm.s"
+      },
+      {
+        "symbol": "OS_SaveContext",
+        "address": "0x2005ac8",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/sdk_02005ac8_asm.s"
+      },
+      {
+        "symbol": "OS_LoadContext",
+        "address": "0x2005b14",
+        "bytes": 68,
+        "source": "src/arm9/libs/nitro/sdk_02005b14_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuClearFast",
+        "address": "0x2007a34",
+        "bytes": 76,
+        "source": "src/arm9/libs/nitro/sdk_02007a34_asm.s"
+      },
+      {
+        "symbol": "MI_CpuFill8",
+        "address": "0x2007b24",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/sdk_02007b24_asm.s"
+      },
+      {
+        "symbol": "MI_CpuCopy8",
+        "address": "0x2007bb8",
+        "bytes": 304,
+        "source": "src/arm9/libs/nitro/sdk_02007bb8_asm.s"
+      },
+      {
+        "symbol": "MI_UncompressLZ8",
+        "address": "0x2007d00",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/sdk_02007d00_asm.s"
+      },
+      {
+        "symbol": "_dadd",
+        "address": "0x2020c64",
+        "bytes": 792,
+        "source": "src/arm9/libs/msl/rt_02020c64_asm.s"
+      },
+      {
+        "symbol": "_d2f",
+        "address": "0x2020f7c",
+        "bytes": 260,
+        "source": "src/arm9/libs/msl/rt_02020f7c_asm.s"
+      },
+      {
+        "symbol": "_d2u",
+        "address": "0x2021080",
+        "bytes": 88,
+        "source": "src/arm9/libs/msl/rt_02021080_asm.s"
+      },
+      {
+        "symbol": "_d2ull",
+        "address": "0x20210d8",
+        "bytes": 140,
+        "source": "src/arm9/libs/msl/rt_020210d8_asm.s"
+      },
+      {
+        "symbol": "_u2d",
+        "address": "0x2021164",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021164_asm.s"
+      },
+      {
+        "symbol": "_s2d",
+        "address": "0x20211a0",
+        "bytes": 64,
+        "source": "src/arm9/libs/msl/rt_020211a0_asm.s"
+      },
+      {
+        "symbol": "_dmul",
+        "address": "0x20211e0",
+        "bytes": 868,
+        "source": "src/arm9/libs/msl/rt_020211e0_asm.s"
+      },
+      {
+        "symbol": "_dsqrt",
+        "address": "0x2021544",
+        "bytes": 396,
+        "source": "src/arm9/libs/msl/rt_02021544_asm.s"
+      },
+      {
+        "symbol": "_dsub",
+        "address": "0x20216e8",
+        "bytes": 948,
+        "source": "src/arm9/libs/msl/rt_020216e8_asm.s"
+      },
+      {
+        "symbol": "_fadd",
+        "address": "0x2021a9c",
+        "bytes": 540,
+        "source": "src/arm9/libs/msl/rt_02021a9c_asm.s"
+      },
+      {
+        "symbol": "_f_qnan",
+        "address": "0x2021cb8",
+        "bytes": 8,
+        "source": "src/arm9/libs/msl/rt_02021cb8_asm.s"
+      },
+      {
+        "symbol": "_fcmp",
+        "address": "0x2021cc0",
+        "bytes": 72,
+        "source": "src/arm9/libs/msl/rt_02021cc0_asm.s"
+      },
+      {
+        "symbol": "_fcmpe",
+        "address": "0x2021d08",
+        "bytes": 64,
+        "source": "src/arm9/libs/msl/rt_02021d08_asm.s"
+      },
+      {
+        "symbol": "_fneq",
+        "address": "0x2021d48",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021d48_asm.s"
+      },
+      {
+        "symbol": "_feq",
+        "address": "0x2021d84",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021d84_asm.s"
+      },
+      {
+        "symbol": "_fcmp_eq_flags",
+        "address": "0x2021dc0",
+        "bytes": 56,
+        "source": "src/arm9/libs/msl/rt_02021dc0_asm.s"
+      },
+      {
+        "symbol": "_flt",
+        "address": "0x2021df8",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021df8_asm.s"
+      },
+      {
+        "symbol": "_fle",
+        "address": "0x2021e34",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021e34_asm.s"
+      },
+      {
+        "symbol": "_fcmp_lt_flags",
+        "address": "0x2021e70",
+        "bytes": 68,
+        "source": "src/arm9/libs/msl/rt_02021e70_asm.s"
+      },
+      {
+        "symbol": "_fgt",
+        "address": "0x2021eb4",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021eb4_asm.s"
+      },
+      {
+        "symbol": "_fge",
+        "address": "0x2021ef0",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021ef0_asm.s"
+      },
+      {
+        "symbol": "_fcmp_gt_flags",
+        "address": "0x2021f2c",
+        "bytes": 60,
+        "source": "src/arm9/libs/msl/rt_02021f2c_asm.s"
+      },
+      {
+        "symbol": "_fun",
+        "address": "0x2021f68",
+        "bytes": 36,
+        "source": "src/arm9/libs/msl/rt_02021f68_asm.s"
+      },
+      {
+        "symbol": "_for",
+        "address": "0x2021f8c",
+        "bytes": 36,
+        "source": "src/arm9/libs/msl/rt_02021f8c_asm.s"
+      },
+      {
+        "symbol": "_dcmp",
+        "address": "0x2021fb0",
+        "bytes": 144,
+        "source": "src/arm9/libs/msl/rt_02021fb0_asm.s"
+      },
+      {
+        "symbol": "_dcmpe",
+        "address": "0x2022040",
+        "bytes": 144,
+        "source": "src/arm9/libs/msl/rt_02022040_asm.s"
+      },
+      {
+        "symbol": "MslRt__dneq",
+        "address": "0x20220d0",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_020220d0_asm.s"
+      },
+      {
+        "symbol": "_deq",
+        "address": "0x2022158",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_02022158_asm.s"
+      },
+      {
+        "symbol": "_dcmp_eq_flags",
+        "address": "0x20221e0",
+        "bytes": 128,
+        "source": "src/arm9/libs/msl/rt_020221e0_asm.s"
+      },
+      {
+        "symbol": "_dcmp_eq_flags_ordered",
+        "address": "0x2022260",
+        "bytes": 4,
+        "source": "src/arm9/libs/msl/rt_020221e0_asm.s"
+      },
+      {
+        "symbol": "_dlt",
+        "address": "0x2022264",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_02022264_asm.s"
+      },
+      {
+        "symbol": "_dle",
+        "address": "0x20222ec",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_020222ec_asm.s"
+      },
+      {
+        "symbol": "_dcmp_lt_flags",
+        "address": "0x2022374",
+        "bytes": 148,
+        "source": "src/arm9/libs/msl/rt_02022374_asm.s"
+      },
+      {
+        "symbol": "_dcmp_lt_flags_ordered",
+        "address": "0x2022408",
+        "bytes": 4,
+        "source": "src/arm9/libs/msl/rt_02022374_asm.s"
+      },
+      {
+        "symbol": "_dgt",
+        "address": "0x202240c",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_0202240c_asm.s"
+      },
+      {
+        "symbol": "_dge",
+        "address": "0x2022494",
+        "bytes": 136,
+        "source": "src/arm9/libs/msl/rt_02022494_asm.s"
+      },
+      {
+        "symbol": "_dcmp_gt_flags",
+        "address": "0x202251c",
+        "bytes": 148,
+        "source": "src/arm9/libs/msl/rt_0202251c_asm.s"
+      },
+      {
+        "symbol": "_dcmp_gt_flags_ordered",
+        "address": "0x20225b0",
+        "bytes": 4,
+        "source": "src/arm9/libs/msl/rt_0202251c_asm.s"
+      },
+      {
+        "symbol": "_dun",
+        "address": "0x20225b4",
+        "bytes": 80,
+        "source": "src/arm9/libs/msl/rt_020225b4_asm.s"
+      },
+      {
+        "symbol": "_dor",
+        "address": "0x2022604",
+        "bytes": 80,
+        "source": "src/arm9/libs/msl/rt_02022604_asm.s"
+      },
+      {
+        "symbol": "_f2d",
+        "address": "0x2022a18",
+        "bytes": 132,
+        "source": "src/arm9/libs/msl/rt_02022a18_asm.s"
+      },
+      {
+        "symbol": "_f2s",
+        "address": "0x2022a9c",
+        "bytes": 52,
+        "source": "src/arm9/libs/msl/rt_02022a9c_asm.s"
+      },
+      {
+        "symbol": "_f2u",
+        "address": "0x2022ad0",
+        "bytes": 64,
+        "source": "src/arm9/libs/msl/rt_02022ad0_asm.s"
+      },
+      {
+        "symbol": "_u2f",
+        "address": "0x2022b10",
+        "bytes": 72,
+        "source": "src/arm9/libs/msl/rt_02022b10_asm.s"
+      },
+      {
+        "symbol": "_s2f",
+        "address": "0x2022b58",
+        "bytes": 72,
+        "source": "src/arm9/libs/msl/rt_02022b58_asm.s"
+      },
+      {
+        "symbol": "_fmul",
+        "address": "0x2022ba0",
+        "bytes": 480,
+        "source": "src/arm9/libs/msl/rt_02022ba0_asm.s"
+      },
+      {
+        "symbol": "_fsub",
+        "address": "0x2022d8c",
+        "bytes": 632,
+        "source": "src/arm9/libs/msl/rt_02022d8c_asm.s"
+      },
+      {
+        "symbol": "_ull_div",
+        "address": "0x2023004",
+        "bytes": 88,
+        "source": "src/arm9/libs/msl/rt_02023004_asm.s"
+      },
+      {
+        "symbol": "_sll_div",
+        "address": "0x202305c",
+        "bytes": 432,
+        "source": "src/arm9/libs/msl/rt_0202305c_asm.s"
+      },
+      {
+        "symbol": "_s32_div_f",
+        "address": "0x202320c",
+        "bytes": 524,
+        "source": "src/arm9/libs/msl/rt_0202320c_asm.s"
+      },
+      {
+        "symbol": "_u32_div_f",
+        "address": "0x2023418",
+        "bytes": 484,
+        "source": "src/arm9/libs/msl/rt_02023418_asm.s"
+      },
+      {
+        "symbol": "MwExcept_TransferControl",
+        "address": "0x2023b78",
+        "bytes": 48,
+        "source": "src/arm9/libs/msl/rt_02023b78_asm.s"
+      },
+      {
+        "symbol": "__rethrow",
+        "address": "0x2023ba8",
+        "bytes": 76,
+        "source": "src/arm9/libs/msl/rt_02023ba8_asm.s"
+      },
+      {
+        "symbol": "Entry",
+        "address": "0x2000800",
+        "bytes": 256,
+        "source": "src/arm9/libs/nitro/sdk_02000800_asm.s"
+      },
+      {
+        "symbol": "CRTi_CpuClear32",
+        "address": "0x2000900",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_02000900_asm.s"
+      },
+      {
+        "symbol": "MIi_UncompressBackward",
+        "address": "0x2000914",
+        "bytes": 164,
+        "source": "src/arm9/libs/nitro/sdk_02000914_asm.s"
+      },
+      {
+        "symbol": "do_autoload",
+        "address": "0x20009b8",
+        "bytes": 88,
+        "source": "src/arm9/libs/nitro/sdk_020009b8_asm.s"
+      },
+      {
+        "symbol": "init_cp15",
+        "address": "0x2000a14",
+        "bytes": 232,
+        "source": "src/arm9/libs/nitro/sdk_02000a14_asm.s"
+      },
+      {
+        "symbol": "MTX_Identity22_",
+        "address": "0x2000b94",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02000b94_asm.s"
+      },
+      {
+        "symbol": "MTX_Identity33_",
+        "address": "0x2000c68",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/sdk_02000c68_asm.s"
+      },
+      {
+        "symbol": "MTX_Identity43_",
+        "address": "0x2000f30",
+        "bytes": 40,
+        "source": "src/arm9/libs/nitro/sdk_02000f30_asm.s"
+      },
+      {
+        "symbol": "GX_SendFifo48B",
+        "address": "0x2004ac4",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/sdk_02004ac4_asm.s"
+      },
+      {
+        "symbol": "GX_SendFifo128B",
+        "address": "0x2004ae8",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/sdk_02004ae8_asm.s"
+      },
+      {
+        "symbol": "OS_IrqDummy",
+        "address": "0x2004ca0",
+        "bytes": 4,
+        "source": "src/arm9/libs/nitro/sdk_02004ca0_asm.s"
+      },
+      {
+        "symbol": "OS_UnLockCard",
+        "address": "0x2004f44",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02004f44_asm.s"
+      },
+      {
+        "symbol": "OS_ReadOwnerOfLockWord",
+        "address": "0x2004fb8",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02004fb8_asm.s"
+      },
+      {
+        "symbol": "OSi_SleepAlarmCallback",
+        "address": "0x2005348",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02005348_asm.s"
+      },
+      {
+        "symbol": "OS_GetThreadPriority",
+        "address": "0x20053c0",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_020053c0_asm.s"
+      },
+      {
+        "symbol": "OS_InitContext",
+        "address": "0x2005a64",
+        "bytes": 100,
+        "source": "src/arm9/libs/nitro/sdk_02005a64_asm.s"
+      },
+      {
+        "symbol": "OS_IsRunOnEmulator",
+        "address": "0x2005cd0",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02005cd0_asm.s"
+      },
+      {
+        "symbol": "DC_InvalidateAll",
+        "address": "0x2006118",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02006118_asm.s"
+      },
+      {
+        "symbol": "DC_StoreAll",
+        "address": "0x2006124",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/sdk_02006124_asm.s"
+      },
+      {
+        "symbol": "DC_FlushAll",
+        "address": "0x2006150",
+        "bytes": 52,
+        "source": "src/arm9/libs/nitro/sdk_02006150_asm.s"
+      },
+      {
+        "symbol": "DC_InvalidateRange",
+        "address": "0x2006184",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_02006184_asm.s"
+      },
+      {
+        "symbol": "DC_StoreRange",
+        "address": "0x20061a0",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_020061a0_asm.s"
+      },
+      {
+        "symbol": "DC_FlushRange",
+        "address": "0x20061bc",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/sdk_020061bc_asm.s"
+      },
+      {
+        "symbol": "DC_WaitWriteBufferEmpty",
+        "address": "0x20061e0",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_020061e0_asm.s"
+      },
+      {
+        "symbol": "IC_InvalidateAll",
+        "address": "0x20061ec",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_020061ec_asm.s"
+      },
+      {
+        "symbol": "IC_InvalidateRange",
+        "address": "0x20061f8",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_020061f8_asm.s"
+      },
+      {
+        "symbol": "OS_GetDTCMAddress",
+        "address": "0x2006618",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_02006618_asm.s"
+      },
+      {
+        "symbol": "OS_EnableProtectionUnit",
+        "address": "0x200662c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/sdk_0200662c_asm.s"
+      },
+      {
+        "symbol": "OS_DisableProtectionUnit",
+        "address": "0x200663c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/sdk_0200663c_asm.s"
+      },
+      {
+        "symbol": "OS_SetProtectionRegion1",
+        "address": "0x200664c",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_0200664c_asm.s"
+      },
+      {
+        "symbol": "OS_SetProtectionRegion2",
+        "address": "0x2006654",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02006654_asm.s"
+      },
+      {
+        "symbol": "OS_GetProtectionRegion2",
+        "address": "0x200665c",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_0200665c_asm.s"
+      },
+      {
+        "symbol": "OSi_GetAndDisplayContext",
+        "address": "0x20066d8",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_020066d8_asm.s"
+      },
+      {
+        "symbol": "OSi_AlarmHandler",
+        "address": "0x2006a5c",
+        "bytes": 16,
+        "source": "src/arm9/libs/nitro/sdk_02006a5c_asm.s"
+      },
+      {
+        "symbol": "OS_EnableInterrupts",
+        "address": "0x2006e88",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_02006e88_asm.s"
+      },
+      {
+        "symbol": "OS_DisableInterrupts",
+        "address": "0x2006e9c",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_02006e9c_asm.s"
+      },
+      {
+        "symbol": "OS_RestoreInterrupts",
+        "address": "0x2006eb0",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02006eb0_asm.s"
+      },
+      {
+        "symbol": "OS_DisableInterrupts_IrqAndFiq",
+        "address": "0x2006ec8",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_02006ec8_asm.s"
+      },
+      {
+        "symbol": "OS_RestoreInterrupts_IrqAndFiq",
+        "address": "0x2006edc",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02006edc_asm.s"
+      },
+      {
+        "symbol": "OS_GetProcMode",
+        "address": "0x2006ef4",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02006ef4_asm.s"
+      },
+      {
+        "symbol": "OS_Halt",
+        "address": "0x2006f00",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02006f00_asm.s"
+      },
+      {
+        "symbol": "OS_SpinWait",
+        "address": "0x2006f0c",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02006f0c_asm.s"
+      },
+      {
+        "symbol": "OSi_CountLeadingZeros",
+        "address": "0x2007104",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02007104_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuClear16",
+        "address": "0x20079bc",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_020079bc_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuCopy16",
+        "address": "0x20079d4",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_020079d4_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuClear32",
+        "address": "0x20079f0",
+        "bytes": 20,
+        "source": "src/arm9/libs/nitro/sdk_020079f0_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuCopy32",
+        "address": "0x2007a04",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02007a04_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuSend32",
+        "address": "0x2007a1c",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02007a1c_asm.s"
+      },
+      {
+        "symbol": "MIi_CpuCopyFast",
+        "address": "0x2007a80",
+        "bytes": 56,
+        "source": "src/arm9/libs/nitro/sdk_02007a80_asm.s"
+      },
+      {
+        "symbol": "MI_Copy36B",
+        "address": "0x2007ab8",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_02007ab8_asm.s"
+      },
+      {
+        "symbol": "MI_Copy48B",
+        "address": "0x2007ad4",
+        "bytes": 36,
+        "source": "src/arm9/libs/nitro/sdk_02007ad4_asm.s"
+      },
+      {
+        "symbol": "MI_Copy64B",
+        "address": "0x2007af8",
+        "bytes": 44,
+        "source": "src/arm9/libs/nitro/sdk_02007af8_asm.s"
+      },
+      {
+        "symbol": "MI_SwapWord",
+        "address": "0x2007cf8",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02007cf8_asm.s"
+      },
+      {
+        "symbol": "_fdiv",
+        "address": "0x2022660",
+        "bytes": 952,
+        "source": "src/arm9/libs/msl/rt_02022660_asm.s"
+      },
+      {
+        "symbol": "_ddiv",
+        "address": "0x2023614",
+        "bytes": 1348,
+        "source": "src/arm9/libs/msl/rt_02023614_asm.s"
+      },
+      {
+        "symbol": "PXI_Init",
+        "address": "0x2008ffc",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02008ffc.c"
+      },
+      {
+        "symbol": "FSi_CloseFileCommand",
+        "address": "0x2009364",
+        "bytes": 8,
+        "source": "src/arm9/libs/nitro/sdk_02009364.c"
+      },
+      {
+        "symbol": "SemiHost_WriteC",
+        "address": "0x2023d44",
+        "bytes": 20,
+        "source": "src/arm9/libs/msl/rt_02023d44_asm.s"
+      },
+      {
+        "symbol": "SemiHost_ReadC",
+        "address": "0x2023d58",
+        "bytes": 20,
+        "source": "src/arm9/libs/msl/rt_02023d58_asm.s"
+      },
+      {
+        "symbol": "SemiHost_Exit",
+        "address": "0x2023d6c",
+        "bytes": 16,
+        "source": "src/arm9/libs/msl/rt_02023d6c_asm.s"
+      },
+      {
+        "symbol": "MwExcept_UnwindStack",
+        "address": "0x20244e4",
+        "bytes": 2164,
+        "source": "src/arm9/game/mw_except_unwind.c"
+      },
+      {
+        "symbol": "MwExcept_UnwindStackTail",
+        "address": "0x2024d58",
+        "bytes": 8,
+        "source": "src/arm9/game/mw_except_unwind.c"
+      },
+      {
+        "symbol": "__fill_mem",
+        "address": "0x2018f78",
+        "bytes": 172,
+        "source": "src/arm9/libs/nitro/net_02018f78.c"
+      },
+      {
+        "symbol": "MwRt_DestroyArray",
+        "address": "0x202551c",
+        "bytes": 80,
+        "source": "src/arm9/game/mw_rt_destroy_array.cpp"
+      },
+      {
+        "symbol": "MwRt_DestroyArrayCatch",
+        "address": "0x202556c",
+        "bytes": 24,
+        "source": "src/arm9/game/mw_rt_destroy_array.cpp"
+      },
+      {
+        "symbol": "MwRt_DestroyArrayRange",
+        "address": "0x2025638",
+        "bytes": 72,
+        "source": "src/arm9/game/mw_rt_destroy_array_range.cpp"
+      },
+      {
+        "symbol": "MwRt_DestroyArrayRangeCatch",
+        "address": "0x2025680",
+        "bytes": 24,
+        "source": "src/arm9/game/mw_rt_destroy_array_range.cpp"
+      },
+      {
+        "symbol": "MwRt_ConstructArray",
+        "address": "0x2025584",
+        "bytes": 180,
+        "source": "src/arm9/game/mw_rt_construct_array.cpp"
+      },
+      {
+        "symbol": "TP_CalcCalibrateParam",
+        "address": "0x200b47c",
+        "bytes": 592,
+        "source": "src/arm9/libs/nitro/sdk_0200b47c.c"
+      },
+      {
+        "symbol": "WMi_DataSharingReceiveCallback_Parent",
+        "address": "0x201078c",
+        "bytes": 248,
+        "source": "src/arm9/libs/nitro/sdk_0201078c.c"
+      },
+      {
+        "symbol": "MwExcept_CompareCatchType",
+        "address": "0x2025304",
+        "bytes": 492,
+        "source": "src/arm9/game/mw_except_compare_type.c"
+      },
+      {
+        "symbol": "MTX_Rot22_",
+        "address": "0x2000bac",
+        "bytes": 12,
+        "source": "src/arm9/libs/nitro/sdk_02000bac.c"
+      },
+      {
+        "symbol": "MTX_RotX33_",
+        "address": "0x2000c8c",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_02000c8c_thumb_asm.c"
+      },
+      {
+        "symbol": "MTX_RotY33_",
+        "address": "0x2000ca8",
+        "bytes": 28,
+        "source": "src/arm9/libs/nitro/sdk_02000c8c_thumb_asm.c"
+      },
+      {
+        "symbol": "MTX_RotZ33_",
+        "address": "0x2000cc4",
+        "bytes": 24,
+        "source": "src/arm9/libs/nitro/sdk_02000c8c_thumb_asm.c"
+      },
+      {
+        "symbol": "MI_Zero36B",
+        "address": "0x2007ce8",
+        "bytes": 14,
+        "source": "src/arm9/libs/nitro/sdk_02007ce8_thumb_asm.c"
+      },
+      {
+        "symbol": "WBTi_SendAckSync",
+        "address": "0x2011ac4",
+        "bytes": 148,
+        "source": "src/arm9/libs/nitro/sdk_02011ac4.c"
+      }
+    ]
+  },
+  "identity": {
+    "expected_no_intro_sha1": "a4c8b20886cbfc44311658b97aeb23b407f7aba2",
+    "sha1_matches_expected": true
+  }
+}

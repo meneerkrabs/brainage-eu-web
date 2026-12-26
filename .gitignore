@@ -1,0 +1,9 @@
+# local caches, build output and game files
+local/
+*.nds
+*.srl
+*.sav
+*.dsv
+*.bin
+__pycache__/
+*.pyc
