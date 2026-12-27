@@ -266,11 +266,13 @@ async function seedEjs(page, bytes) {
 (async () => {
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({
+  const launchOptions = {
     headless: true,
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
     args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"],
-  });
+  };
+  const nBrowser = await chromium.launch(launchOptions);
+  const eBrowser = await chromium.launch(launchOptions);
   const report = { lang: LANG, romSha256: "", checkpoints: [] };
   try {
     report.romSha256 = sha(fs.readFileSync(ROM));
@@ -290,7 +292,7 @@ async function seedEjs(page, bytes) {
     async function runGroup({ save: name, tours }) {
       const save = name === undefined ? null : fixture(name);
       // ---------- Native boot ----------
-      const nctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const nctx = await nBrowser.newContext({ viewport: { width: 1280, height: 900 } });
       const npage = await nctx.newPage();
       await npage.goto(`${base}/?lang=${LANG}`, { waitUntil: "load" });
       await npage.waitForSelector("#rom-input", { state: "attached" });
@@ -355,7 +357,7 @@ async function seedEjs(page, bytes) {
       const nativeTitle = { top: titleFrames[titleFrames.length - 1].top, touch: titleFrames[titleFrames.length - 1].touch };
 
       // ---------- EmulatorJS DeSmuME reference boot ----------
-      const ectx = await browser.newContext({ viewport: { width: 480, height: 720 } });
+      const ectx = await eBrowser.newContext({ viewport: { width: 480, height: 720 } });
       const epage = await ectx.newPage();
       await epage.goto(`${base}/emulator/`, { waitUntil: "load" });
       await epage.waitForSelector("#rom-input", { state: "attached" });
@@ -463,7 +465,7 @@ async function seedEjs(page, bytes) {
     console.log(report.ok ? "reference-pixels: OK" : "reference-pixels: FAILED");
     if (!report.ok) process.exitCode = 1;
   } finally {
-    await browser.close();
+    await nBrowser.close(); await eBrowser.close();
     server.close();
   }
 })().catch((err) => { console.error(err); process.exit(1); });
