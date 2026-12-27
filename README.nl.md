@@ -2,9 +2,15 @@
 
 [English](README.md) · **Nederlands**
 
-Onderzoek en gereedschap om de Europese Nintendo DS-release van *Dr Kawashima's Brain Training: How Old Is Your Brain?* (PAL, gamecode `ANDP`) native in de browser te draaien, door de WebAssembly-poort van [`brainage-decomp-web`](https://github.com/rustygraham/brainage-decomp-web) (USA-release, `ANDE`) aan te passen.
+Onderzoek, gereedschap en een speelbare browserbuild voor de Europese Nintendo DS-release van *Dr Kawashima's Brain Training: How Old Is Your Brain?* (PAL, gamecode `ANDP`).
 
-**Status: alleen onderzoek en gereedschap. Er is nog geen speelbare EU-build.**
+## In de browser spelen
+
+**https://meneerkrabs.github.io/brainage-eu-web/**
+
+Laad je eigen Europese `.nds`-dump (gamecode `ANDP`) en speel. De pagina draait de ROM in een EmulatorJS-/DeSmuME-WebAssembly-core ([`web/index.html`](web/index.html)); je bestand blijft in de browser en alle zes talen van de Europese release werken. Druk na het kiezen van een taal op **Rotate 90°** voor de boekweergave van het spel.
+
+Deze speler gebruikt een emulator, niet de native decompilatiepoort waar dit project mee begon. De native route is niet af: de gedecodeerde Amerikaanse (`ANDE`) gamecode start de Europese (`ANDP`)-ROM wel tot het Amerikaanse titelscherm en reageert op aanraking, maar loopt vast zodra een modus start, en de EU-taal keuzecode bestaat niet in de ANDE-decomp. Zie [`docs/port-plan.md`](docs/port-plan.md) voor wat er geprobeerd is en [`docs/analysis.md`](docs/analysis.md) voor de metingen aan de ROM. De secties hieronder beschrijven dat onderzoek.
 
 ## Waarom de EU-ROM niet zomaar in de US-WASM past
 
@@ -44,7 +50,8 @@ Dit is geen kleine patch; de ANDE-decompilatie kwam uit een eigen AI-agentpijpli
 
 - `tools/analyze_rom.py` - leest een `.nds`, toont de header, hashes, ARM-groottes en de NitroFS-inventaris, vergelijkt met het upstream ANDE-manifest en de ANDE-functiehashes, en schrijft JSON.
 - `docs/analysis.md` - de metingen achter de tabel hierboven.
-- `docs/port-plan.md` - routes, blokkades en vervolgstappen.
+- `web/index.html` - de speelbare browserbuild (EmulatorJS-/DeSmuME-core van cdn.emulatorjs.org).
+- `docs/port-plan.md` - routes, blokkades en vervolgstappen, inclusief wat er gebeurde toen de ANDE-WASM op de ANDP-ROM werd gezet.
 - `reports/andp-analysis.json` - machinaal rapport van de hier onderzochte ROM (alleen hashes, namen en aantallen).
 
 ## Uitvoeren
