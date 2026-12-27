@@ -131,6 +131,7 @@ async function eCanvas(page) {
 }
 async function eClickRaw(page, rx, ry) {
   await page.bringToFront();
+  await page.evaluate(() => { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} });
   const rect = await page.locator("canvas.ejs_canvas").boundingBox();
   const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
@@ -372,6 +373,11 @@ async function seedEjs(page, bytes) {
 
       // ---------- EmulatorJS DeSmuME reference boot ----------
       const ectx = await eBrowser.newContext({ viewport: { width: 480, height: 720 } });
+      // EmulatorJS may grab pointer lock on the first canvas click, after which
+      // real browser mouse events report clientX/Y as 0 under headless Chromium.
+      await ectx.addInitScript(() => {
+        if (window.HTMLCanvasElement) HTMLCanvasElement.prototype.requestPointerLock = function () { return Promise.resolve(); };
+      });
       const epage = await ectx.newPage();
       await epage.goto(`${base}/emulator/`, { waitUntil: "load" });
       await epage.waitForSelector("#rom-input", { state: "attached" });
