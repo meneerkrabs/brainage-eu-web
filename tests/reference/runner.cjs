@@ -442,6 +442,11 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
+      if (process.env.REFERENCE_FAST) {
+        try {
+          await epage.evaluate(() => { window.EJS_emulator.gameManager.toggleFastForward(0); });
+        } catch (e) {}
+      }
       await epage.bringToFront();
       await settleEjs(epage, 20000);
       let lastE = await eCanvas(epage);
@@ -492,9 +497,9 @@ async function seedEjs(page, bytes) {
           if (step.capture) {
             const cap = typeof step.capture === "string" ? { id: step.capture } : step.capture;
             await npage.bringToFront();
-            const native = await nativeCanvas(npage);
+            const native = await settleNative(npage, 5000);
             await epage.bringToFront();
-            const ref = await eCanvas(epage);
+            const ref = await settleEjs(epage, 5000);
             let nt = maskPng(native.top, cap.mask && cap.mask.top), nb = maskPng(native.touch, cap.mask && cap.mask.touch);
             let rt = maskPng(ref.top, cap.mask && cap.mask.top), rb = maskPng(ref.touch, cap.mask && cap.mask.touch);
             const th = cap.thresholds || { top: { badPct: 15, mae: 18 }, touch: { badPct: 15, mae: 18 } };
