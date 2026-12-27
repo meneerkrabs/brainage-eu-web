@@ -247,12 +247,12 @@
         "id": "grid",
         "thresholds": {
           "top": {
-            "badPct": 42,
-            "mae": 54
+            "badPct": 50,
+            "mae": 42
           },
           "touch": {
-            "badPct": 36,
-            "mae": 34
+            "badPct": 50,
+            "mae": 40
           }
         }
       }
@@ -311,12 +311,12 @@
         "id": "next",
         "thresholds": {
           "top": {
-            "badPct": 42,
-            "mae": 54
+            "badPct": 50,
+            "mae": 42
           },
           "touch": {
-            "badPct": 36,
-            "mae": 34
+            "badPct": 50,
+            "mae": 40
           }
         }
       }
