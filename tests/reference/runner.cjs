@@ -145,7 +145,7 @@ async function eClickRaw(page, rx, ry) {
       }
     });
   }
-  await page.mouse.move(px, py); await page.mouse.down(); await sleep(450); await page.mouse.up();
+  await page.mouse.move(px, py); await page.mouse.down(); await sleep(90); await page.mouse.up();
   if (process.env.REFERENCE_DEBUG) {
     await sleep(200);
     console.log("EJS events", JSON.stringify(await page.evaluate(() => window.__ev.splice(0))));
