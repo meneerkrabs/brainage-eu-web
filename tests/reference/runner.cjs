@@ -134,7 +134,21 @@ async function eClickRaw(page, rx, ry) {
   const rect = await page.locator("canvas.ejs_canvas").boundingBox();
   const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
+  if (process.env.REFERENCE_DEBUG) {
+    console.log(`EJS click raw(${rx},${ry}) box=${JSON.stringify(rect)} -> (${px.toFixed(1)},${py.toFixed(1)})`);
+    await page.evaluate(() => {
+      if (window.__evh) { window.__ev = []; return; }
+      window.__evh = 1; window.__ev = [];
+      for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+        document.addEventListener(t, (e) => window.__ev.push([t, e.target && e.target.tagName, e.target && e.target.className, Math.round(e.clientX), Math.round(e.clientY)]), true);
+      }
+    });
+  }
   await page.mouse.move(px, py); await page.mouse.down(); await sleep(450); await page.mouse.up();
+  if (process.env.REFERENCE_DEBUG) {
+    await sleep(200);
+    console.log("EJS events", JSON.stringify(await page.evaluate(() => window.__ev.splice(0))));
+  }
 }
 async function eTapRaw(page, rx, ry) { await eClickRaw(page, rx, ry); }
 async function settleNative(page, maxMs = 18000) {
