@@ -10,6 +10,10 @@ on:
         description: "Single tour manifest path (optional)"
         required: false
         type: string
+      debug:
+        description: "Verbose EJS tap debug logging"
+        required: false
+        type: boolean
 
 permissions:
   contents: read
@@ -85,6 +89,7 @@ jobs:
           REFERENCE_OUT: ${{ github.workspace }}/tests/reference/out
           REFERENCE_TOURS: ${{ matrix.tour }}
           REFERENCE_FAST: "1"
+          REFERENCE_DEBUG: ${{ inputs.debug && '1' || '' }}
         run: |
           unset CHROME_PATH
           node reference/runner.cjs

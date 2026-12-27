@@ -269,7 +269,7 @@ async function seedEjs(page, bytes) {
   const launchOptions = {
     headless: true,
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-    args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"],
+    args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-features=CalculateNativeWinOcclusion"],
   };
   const nBrowser = await chromium.launch(launchOptions);
   const eBrowser = await chromium.launch(launchOptions);
@@ -420,6 +420,13 @@ async function seedEjs(page, bytes) {
             const [rx, ry] = step.tap;
             const beforeE = lastE;
             const t0 = Date.now();
+            if (process.env.REFERENCE_DEBUG) {
+              const info = await epage.evaluate(() => {
+                const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+                return { frame: gm && gm.getFrameNum ? gm.getFrameNum() : null, vis: document.visibilityState, focus: document.hasFocus() };
+              });
+              console.log("DEBUG before tap", rx, ry, JSON.stringify(info));
+            }
             await nativeTapRaw(npage, rx, ry);
             await eTapRaw(epage, rx, ry);
             if (step.settle !== false) {
@@ -430,6 +437,13 @@ async function seedEjs(page, bytes) {
               }
               await Promise.all([settleNative(npage, step.settleMs || 18000), settleEjs(epage, step.settleMs || 18000)]);
               lastE = await eCanvas(epage);
+              if (process.env.REFERENCE_DEBUG) {
+                const info2 = await epage.evaluate(() => {
+                  const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+                  return { frame: gm && gm.getFrameNum ? gm.getFrameNum() : null, vis: document.visibilityState, focus: document.hasFocus() };
+                });
+                console.log("DEBUG after tap", rx, ry, JSON.stringify(info2));
+              }
             } else {
               const wait = step.waitMs || 0;
               let ch = await waitEjsChange(epage, beforeE, Math.min(20000, Math.max(8000, wait + 4000)));
