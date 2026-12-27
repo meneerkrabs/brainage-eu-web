@@ -3599,6 +3599,59 @@ function render() {
   if (state.view === "dev") updateInspector(true);
 }
 
+
+/* ======================================================================
+   URL Parameters (?rom=...&lang=...) for Direct Start
+   ====================================================================== */
+function parseEuLanguageParam(raw) {
+  if (raw == null) return null;
+  const k = String(raw).trim().toLowerCase();
+  if (!k) return null;
+  const numeric = { "1": 1, "2": 2, "4": 4, "5": 5, "6": 6, "7": 7 };
+  if (numeric[k]) return numeric[k];
+  const names = {
+    en: 2, eng: 2, english: 2, uk: 2, "en-gb": 2, "en-us": 2,
+    nl: 1, dut: 1, dutch: 1, nederlands: 1,
+    fr: 4, fra: 4, french: 4, francais: 4, "français": 4,
+    de: 6, ger: 6, german: 6, deutsch: 6,
+    es: 5, spa: 5, spanish: 5, espanol: 5, "español": 5,
+    it: 7, ita: 7, italian: 7, italiano: 7,
+    d: 1, e: 2, f: 4, g: 6, s: 5, i: 7,
+  };
+  return Object.prototype.hasOwnProperty.call(names, k) ? names[k] : null;
+}
+
+async function handleRomUrl(rawUrl) {
+  const absolute = new URL(rawUrl, location.href).href;
+  let name = "Dr Kawashima's Brain Training (Europe).nds";
+  try {
+    const u = new URL(absolute);
+    const base = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || "");
+    if (/\.nds$/i.test(base)) name = base;
+  } catch {
+    /* keep default name */
+  }
+  state.gate = "verifying";
+  state.gateOpen = true;
+  el.verifyingTitle.textContent = "Downloading ROM from URL…";
+  el.gateFile.textContent = absolute;
+  render();
+  try {
+    ensureAudioStarted();
+    const res = await fetch(absolute, { mode: "cors", credentials: "omit" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    if (!blob.size) throw new Error("empty response");
+    await handleRomFile(new File([blob], name, { type: "application/octet-stream" }));
+  } catch (err) {
+    showMismatchCard({
+      displayName: "Could not fetch ROM from URL",
+      cartridgeId: rawUrl,
+      detail: `Download failed (${err?.message || "network or CORS error"}). The URL must be reachable from this page and allow cross-origin requests (CORS).`,
+    });
+  }
+}
+
 /* ======================================================================
    Startup: Initialize UI, Register SW, & Auto-Boot Cached ROM from IDB
    ====================================================================== */
@@ -3618,8 +3671,29 @@ refreshStorageStatus();
 registerServiceWorker();
 
 (async function init() {
+  const query = new URLSearchParams(window.location.search);
+
+  // ?lang=nl (or en/fr/de/es/it, full names, or numeric EU ids) preselects the game language.
+  const queryLang = parseEuLanguageParam(query.get("lang") ?? query.get("language"));
+  if (queryLang) {
+    const langSel = document.getElementById("eu-language");
+    if (langSel) langSel.value = String(queryLang);
+    try {
+      localStorage.setItem("eu-language", String(queryLang));
+    } catch {
+      /* storage may be unavailable */
+    }
+  }
+
   await loadManifest();
   await loadBackupsMeta();
+
+  // ?rom=<url> fetches a CORS-enabled .nds URL and starts it directly (after the same SHA-256 gate).
+  const queryRom = (query.get("rom") || query.get("romurl") || query.get("rom_url") || "").trim();
+  if (queryRom) {
+    await handleRomUrl(queryRom);
+    return;
+  }
 
   try {
     const cached = saved.rememberRom === false ? null : await dbGet(KEY_ROM);

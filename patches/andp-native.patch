@@ -1,8 +1,8 @@
 diff --git a/src/decomp/game/kawashima_scene_init.c b/src/decomp/game/kawashima_scene_init.c
-index b8b6d54..28b70a1 100644
+index b8b6d54..dc2406e 100644
 --- a/src/decomp/game/kawashima_scene_init.c
 +++ b/src/decomp/game/kawashima_scene_init.c
-@@ -249,8 +249,12 @@ void KawashimaScene_InitScene(GameScene5AFEC *self, s32 mode) {
+@@ -249,9 +249,14 @@ void KawashimaScene_InitScene(GameScene5AFEC *self, s32 mode) {
          REG_DISPCNT_SUB &= ~0x00300010;
          REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x104;
  
@@ -12,10 +12,26 @@ index b8b6d54..28b70a1 100644
 +        FileLoader_LoadWithCallback((const signed char *)"/data/Title/Title_bg_noe_ch.cmp", (void *)GX_LoadBG1Char, 0, 0, 0);
 +        FileLoader_LoadWithCallback(data_020ce014, (void *)GX_LoadBG1Char, 0, 0x800, 0);
          FileLoader_LoadWithCallback(data_020ce030, (void *)GX_LoadBGPltt, 0, 0, 0);
+-        FileLoader_LoadWithCallback(data_020ce04c, (void *)Gfx_LoadMainBg1Scr, 0, 0, 0);
 +        HW_BG_PLTT_VU16[0] = 0x7fff; /* EU ANDP: main backdrop is white, not palette slot 0 (green) */
-         FileLoader_LoadWithCallback(data_020ce04c, (void *)Gfx_LoadMainBg1Scr, 0, 0, 0);
++        /* EU ANDP uses the Nintendo of Europe title map, which carries both copyright lines. */
++        FileLoader_LoadWithCallback((const signed char *)"/data/Title/Title_bg_noe_sc.bin", (void *)Gfx_LoadMainBg1Scr, 0, 0, 0);
          FileLoader_LoadWithCallback(Locale_FormatAssetPath(data_020ce068, -1), (void *)GXS_LoadBG0Char, 0, 0, 0);
          FileLoader_LoadWithCallback(data_020ce094, (void *)GXS_LoadBGPltt, 0, 0, 0);
+         FileLoader_LoadWithCallback(data_020ce0b0, (void *)Gfx_LoadSubBg0Scr, 0, 0, 0);
+diff --git a/src/decomp/game/kawashima_scene_update.cpp b/src/decomp/game/kawashima_scene_update.cpp
+index 0b43526..e12d33b 100644
+--- a/src/decomp/game/kawashima_scene_update.cpp
++++ b/src/decomp/game/kawashima_scene_update.cpp
+@@ -351,7 +351,7 @@ extern "C" void KawashimaScene_Update(GameScene5AFEC *self) {
+         ang = Math_Remap(FX_SinCosTable_[(ang >> 4) * 2] + 0x1000, 0, 0x2000, 0, 0x3c000) / 0x1000 - 0x1e;
+         Kawashima3D_SetAnimGroup(self->f6e4, self->f6dc);
+         Kawashima3D_SetTalkingAnim(self->f6e4, 0);
+-        self->f6e4->SetPos(0x44, 0);
++        self->f6e4->SetPos(0x44, 18); /* EU: lift the title head above the two copyright lines */
+         self->f6e4->SetRot(0, (u16)((ang * 0xffff) / 360), 0);
+         self->f6e4->SetScale(0x1400, 0x1400, 0x1400);
+         Kawashima3D_UpdateAndRender(self->f6e4);
 diff --git a/src/decomp/game/locale_format_asset_path.c b/src/decomp/game/locale_format_asset_path.c
 index c6d5006..5144303 100644
 --- a/src/decomp/game/locale_format_asset_path.c

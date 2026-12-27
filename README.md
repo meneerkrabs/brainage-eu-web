@@ -12,6 +12,17 @@ A **native browser port** of the European Nintendo DS release of *Dr Kawashima's
 2. Load your own European `.nds` dump (game code `ANDP`, SHA-1 `a4c8b20886cbfc44311658b97aeb23b407f7aba2`). The ROM stays in this browser tab and is never uploaded.
 3. Play. The title screen is the European menu (Quick Play / Demoversie, Daily Training / Dagelijkse training, Sudoku, Download).
 
+### Direct start via URL parameters
+
+The player accepts two optional query parameters:
+
+- `lang` - `en`, `nl`, `fr`, `de`, `es`, `it` (or the numeric EU language ids `2, 1, 4, 6, 5, 7`). It preselects the language, stores it like a picker choice, and works with both `?rom=` and a previously remembered ROM.
+- `rom` - a URL to an `.nds` file. It is fetched with CORS, then goes through the same SHA-256 verification as a local file before booting; a failed fetch or wrong dump shows the normal error card.
+
+Example: `https://meneerkrabs.github.io/brainage-eu-web/?lang=nl&rom=https%3A%2F%2Fexample.com%2Fbrain-training-eu.nds`
+
+The ROM is never uploaded; the browser still has to fetch it from wherever your URL points, so the host must allow cross-origin requests (CORS).
+
 This is not an emulator: there is no DS CPU or cartridge-bus emulation. The game code is the decompiled C compiled to WebAssembly, the same native-port architecture as the upstream USA `brainage-decomp-web`, with the platform HLE layer supplying 2D/3D video, SDAT audio, input, mic/ASR and a NitroFS file reader that mounts your own ROM.
 
 **Controls:** the mouse or a finger acts as the stylus on the touch page. Keyboard: arrows = D-pad, `Z` = A, `X` = B, `Q`/`W` = L/R, `Enter` = Start, `Shift` = Select, `S`/`A` = X/Y. Brain Training is played holding the DS like a book; the shell renders the two screens side by side (book-right by default; switch layout in Settings).
@@ -25,13 +36,13 @@ The upstream `brainage-decomp-web` (24 December 2026) hardcodes the USA `ANDE` r
 - **Locale hooks:** in the ANDE decomp `Locale_GetLanguage()` was a stub returning 0 and `Locale_FormatAssetPath()` always formatted the character `e`. They now use the EU language ids (1 Dutch, 2 English UK, 4 French, 5 Spanish, 6 German, 7 Italian) and format the matching `d/e/f/g/i/s` suffix.
 - **Language-aware file paths:** hardcoded English suffixes and names in the ANDE code (`_e_ch.cmp`, `_e.bmg`, `_e_sc.bin`, `_e.dat`, `_US_`, plain `_ch.cmp`/`_sc.bin`, `r_syllables_us.dat`) now resolve to the selected language variant in the ANDP NitroFS when it exists. Six ANDE-only paths are aliased to their `_e` equivalents.
 - **Front-end:** the gate accepts the ANDP header and SHA-256, the UI text names the European release, and a language picker on the cover screen calls the new `_web_set_language` export before boot.
-- **Title graphics:** the EU backdrop tiles are split over two files: `Title_bg_noe_ch.cmp` (64 language-neutral tiles, at BG char offset 0) and `Title_bg_<lang>_ch.cmp` (512 title tiles, at offset 0x800). ANDE loaded one combined `Title_bg_ch.cmp` at offset 0, which produced a garbled title (green blocks, broken logo, garbage strip) when fed the EU data. The title scene now loads both files at the right offsets and sets the main backdrop (palette entry 0) to white. Some ANDE-data string paths also get the EU language variant via the HLE.
+- **Title graphics:** the EU backdrop tiles are split over two files: `Title_bg_noe_ch.cmp` (64 language-neutral tiles, at BG char offset 0) and `Title_bg_<lang>_ch.cmp` (512 title tiles, at offset 0x800). ANDE loaded one combined `Title_bg_ch.cmp` at offset 0, which produced a garbled title (green blocks, broken logo, garbage strip) when fed the EU data. The title scene now loads both files at the right offsets, uses the Nintendo-of-Europe title map `Title_bg_noe_sc.bin` (both copyright lines), sets the main backdrop (palette entry 0) to white, and lifts the 3D head's title frustum (`SetPos(0x44, 18)` instead of `SetPos(0x44, 0)`) so the chin no longer covers the first copyright line. Some ANDE-data string paths also get the EU language variant via the HLE.
 
 ## Verified
 
 Tested on the clean build (headless Chrome via Playwright) on 26 December 2026:
 
-- **Title screen (all languages):** clean EU title: orange top bar, white background, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D Dr Kawashima head, copyright footer. One cosmetic detail remains: the "© 2005 - 2006 Nintendo" line is not shown (only the NIKOLI line); the EU title map expects it from a separate layer that the ANDE title code does not prepare.
+- **Title screen (all languages):** clean EU title: orange top bar, white background, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D Dr Kawashima head, and both copyright lines "© 2005 - 2006 Nintendo" and "© 2006 NIKOLI Co.,Ltd." with the head clear of the text.
 
 - **English:** boots to the European title screen *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" with the EU menu; Quick Play opens the EU text "This is Quick Play mode..."; Quick Play -> Quick Training -> handedness question ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
 - **Nederlands:** title screen "Hoe oud is uw brein?" with menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play intro shows the Dutch text "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (loaded from `msg_normal_d.bmg`), touch buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
