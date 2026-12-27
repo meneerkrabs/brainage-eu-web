@@ -76,6 +76,7 @@ jobs:
           REFERENCE_ROM: ${{ github.workspace }}/.cache/andp/andp.nds
           REFERENCE_OUT: ${{ github.workspace }}/tests/reference/out
           REFERENCE_TOURS: ${{ matrix.tour }}
+          REFERENCE_FAST: "1"
         run: |
           unset CHROME_PATH
           node reference/runner.cjs

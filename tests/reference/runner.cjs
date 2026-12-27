@@ -344,6 +344,15 @@ async function seedEjs(page, bytes) {
       if (save) await seedEjs(epage, save);
       await epage.setInputFiles("#rom-input", save ? { name: "andp.nds", mimeType: "application/octet-stream", buffer: fs.readFileSync(ROM) } : ROM);
       await waitEjsStarted(epage);
+      if (process.env.REFERENCE_FAST) {
+        await epage.evaluate(() => {
+          try {
+            const gm = window.EJS_emulator.gameManager;
+            gm.setFastForwardRatio(6);
+            gm.toggleFastForward(1);
+          } catch (e) {}
+        });
+      }
       if (save) {
         const digest = await epage.evaluate(async () => {
           const data = EJS_emulator.gameManager.getSaveFile(false);
@@ -369,10 +378,10 @@ async function seedEjs(page, bytes) {
         if (stillLanguage) unchanged++; else unchanged = 0;
         if (unchanged >= 4 && Date.now() - clickedAt > 2500) { await eClickRaw(epage, EJS_LANG_POINT[0], EJS_LANG_POINT[1]); clickedAt = Date.now(); unchanged = 0; }
         if (hasOrange(screens.touch) > 1000 || hasOrange(screens.top) > 1000) titleConfirmed++; else titleConfirmed = 0;
-        if (titleConfirmed >= 4 && best["boot-disclaimer"] && best["boot-splash"]) break;
+        if (titleConfirmed >= 4 && best["boot-disclaimer"] && best["boot-splash"]) { reachedTitle = true; break; }
         await sleep(180);
       }
-      if (!best["title-menu"] || best["title-menu"].score.top.badPct > 45) throw new Error("EJS title not reached / no match");
+      if (!reachedTitle || !best["title-menu"] || best["title-menu"].score.top.badPct > 45) throw new Error("EJS title not reached / no match after " + (process.env.REFERENCE_FAST ? "fast " : "") + "boot");
       for (const key of ["boot-disclaimer", "boot-splash", "title-menu"]) {
         const n = targets[key];
         const ref = best[key].screens;
