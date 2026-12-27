@@ -503,7 +503,11 @@ async function seedEjs(page, bytes) {
               await settleEjs(epage, step.settleMs || 18000);
               lastE = await eCanvas(epage);
               await npage.bringToFront();
-              await waitNativeChange(npage, beforeN, changeTimeout);
+              let nch = await waitNativeChange(npage, beforeN, changeTimeout);
+              if (!nch.changed) {
+                await nativeTapRaw(npage, rx, ry);
+                nch = await waitNativeChange(npage, beforeN, Math.max(changeTimeout, 12000));
+              }
               await settleNative(npage, step.settleMs || 18000);
               lastN = await nativeCanvas(npage);
             } else {
@@ -515,7 +519,11 @@ async function seedEjs(page, bytes) {
                 ch = await waitEjsChange(epage, beforeE, Math.min(25000, Math.max(12000, wait + 8000)));
               }
               await npage.bringToFront();
-              await waitNativeChange(npage, beforeN, changeTimeout);
+              let nch = await waitNativeChange(npage, beforeN, changeTimeout);
+              if (!nch.changed) {
+                await nativeTapRaw(npage, rx, ry);
+                nch = await waitNativeChange(npage, beforeN, Math.max(changeTimeout, 12000));
+              }
               if (wait > 0) await sleep(wait);
               lastN = await nativeCanvas(npage);
               await epage.bringToFront();
