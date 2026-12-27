@@ -1,0 +1,89 @@
+name: Reference pixels
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tours: ${{ steps.list.outputs.tours }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: List tour manifests
+        id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, json
+          files = sorted(glob.glob("tests/reference/tours/*.json"))
+          print("tours=" + json.dumps(files))
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: .cache/andp
+          key: andp-rom-6b7beaf0-v1
+      - name: Fetch and verify reference ROM
+        env:
+          ANDP_ROM_URL: ${{ secrets.ANDP_ROM_URL }}
+        run: tests/reference/fetch-rom.sh .cache/andp/andp.nds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: andp-rom
+          path: .cache/andp/andp.nds
+          retention-days: 1
+
+  reference-pixels:
+    needs: prepare
+    if: needs.prepare.outputs.tours != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        tour: ${{ fromJSON(needs.prepare.outputs.tours) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: andp-rom
+          path: .cache/andp
+
+      - name: Install Playwright Chromium
+        working-directory: tests
+        run: |
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+          npx playwright install --with-deps chromium
+
+      - name: Compare reference pixels
+        working-directory: tests
+        env:
+          REFERENCE_ROM: ${{ github.workspace }}/.cache/andp/andp.nds
+          REFERENCE_OUT: ${{ github.workspace }}/tests/reference/out
+          REFERENCE_TOURS: ${{ matrix.tour }}
+        run: |
+          unset CHROME_PATH
+          node reference/runner.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-pixels-${{ strategy.job-index }}
+          path: tests/reference/out
+          retention-days: 7
+          if-no-files-found: warn

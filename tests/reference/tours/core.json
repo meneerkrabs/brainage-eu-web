@@ -1,0 +1,26 @@
+{
+  "name": "core",
+  "steps": [
+    {
+      "tap": [
+        38,
+        97
+      ]
+    },
+    {
+      "capture": {
+        "id": "descarga-ds",
+        "thresholds": {
+          "top": {
+            "badPct": 25,
+            "mae": 28
+          },
+          "touch": {
+            "badPct": 10,
+            "mae": 10
+          }
+        }
+      }
+    }
+  ]
+}

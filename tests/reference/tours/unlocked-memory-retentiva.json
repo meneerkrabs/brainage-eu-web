@@ -1,0 +1,325 @@
+{
+  "name": "unlocked-memory-retentiva",
+  "save": "unlocked.sav",
+  "steps": [
+    {
+      "waitMs": 2200
+    },
+    {
+      "tap": [
+        135,
+        96
+      ],
+      "settle": false,
+      "waitMs": 4600
+    },
+    {
+      "tap": [
+        193,
+        99
+      ],
+      "settle": false,
+      "waitMs": 5000
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3300
+    },
+    {
+      "tap": [
+        139,
+        97
+      ],
+      "settle": false,
+      "waitMs": 4700
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1400,
+      "capture": {
+        "id": "selector",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 4500,
+      "tap": [
+        55,
+        160
+      ],
+      "settle": false,
+      "capture": {
+        "id": "explanation",
+        "thresholds": {
+          "top": {
+            "badPct": 17,
+            "mae": 23
+          },
+          "touch": {
+            "badPct": 11,
+            "mae": 18
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              0,
+              152,
+              192,
+              104
+            ]
+          ],
+          "touch": []
+        }
+      }
+    },
+    {
+      "waitMs": 3300,
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "capture": {
+        "id": "advance",
+        "thresholds": {
+          "top": {
+            "badPct": 17,
+            "mae": 23
+          },
+          "touch": {
+            "badPct": 11,
+            "mae": 18
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              0,
+              152,
+              192,
+              104
+            ]
+          ],
+          "touch": []
+        }
+      }
+    },
+    {
+      "waitMs": 3400,
+      "tap": [
+        240,
+        30
+      ],
+      "settle": false,
+      "capture": {
+        "id": "return",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 4000,
+      "tap": [
+        55,
+        76
+      ],
+      "settle": false,
+      "capture": {
+        "id": "entry",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 1200,
+      "capture": {
+        "id": "countdown",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 220,
+      "capture": {
+        "id": "flash0",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 220,
+      "capture": {
+        "id": "flash1",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 220,
+      "capture": {
+        "id": "flash2",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 220,
+      "capture": {
+        "id": "flash3",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 220,
+      "capture": {
+        "id": "flash4",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 210,
+      "capture": {
+        "id": "flash5",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 210,
+      "capture": {
+        "id": "flash6",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 3000,
+      "capture": {
+        "id": "grid",
+        "thresholds": {
+          "top": {
+            "badPct": 2,
+            "mae": 3
+          },
+          "touch": {
+            "badPct": 2,
+            "mae": 3
+          }
+        }
+      }
+    },
+    {
+      "waitMs": 350,
+      "tap": [
+        118,
+        71
+      ],
+      "settle": false,
+      "capture": {
+        "id": "select",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 350,
+      "tap": [
+        118,
+        121
+      ],
+      "settle": false,
+      "capture": {
+        "id": "second",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 350,
+      "tap": [
+        168,
+        71
+      ],
+      "settle": false,
+      "capture": {
+        "id": "third",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 350,
+      "tap": [
+        168,
+        121
+      ],
+      "settle": false,
+      "capture": {
+        "id": "fourth",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 5800,
+      "capture": {
+        "id": "next",
+        "thresholds": {
+          "top": {
+            "badPct": 3,
+            "mae": 5
+          },
+          "touch": {
+            "badPct": 4,
+            "mae": 5
+          }
+        }
+      }
+    }
+  ]
+}

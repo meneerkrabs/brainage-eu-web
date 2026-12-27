@@ -1,0 +1,452 @@
+{
+  "name": "memory-daily",
+  "steps": [
+    {
+      "waitMs": 2800
+    },
+    {
+      "tap": [
+        140,
+        96
+      ],
+      "waitMs": 5500,
+      "settle": false,
+      "capture": {
+        "id": "daily-intro",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3200,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3200,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3200,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3200,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "clock",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ],
+          "touch": [
+            [
+              12,
+              36,
+              168,
+              166
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 8,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        24,
+        145
+      ],
+      "waitMs": 3900,
+      "settle": false,
+      "capture": {
+        "id": "stylus-hand",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        125,
+        142
+      ],
+      "waitMs": 4100,
+      "settle": false,
+      "capture": {
+        "id": "brain-age-intro",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "visual-comparison",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "thinking",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "television",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "activity-c",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "reading-d",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "regions",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3300,
+      "settle": false,
+      "capture": {
+        "id": "reading-and-arithmetic",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              99,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 12,
+            "mae": 16
+          },
+          "touch": {
+            "badPct": 5,
+            "mae": 6
+          }
+        }
+      }
+    }
+  ]
+}

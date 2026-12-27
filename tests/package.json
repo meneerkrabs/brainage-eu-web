@@ -3,9 +3,11 @@
   "private": true,
   "description": "ROM-free Playwright smoke tests for the native EU Brain Training web port",
   "scripts": {
-    "test": "node smoke.cjs"
+    "test": "node smoke.cjs",
+    "test:reference": "node reference/runner.cjs"
   },
   "devDependencies": {
-    "playwright": "1.65.0"
+    "playwright": "1.65.0",
+    "pngjs": "^7.0.0"
   }
 }

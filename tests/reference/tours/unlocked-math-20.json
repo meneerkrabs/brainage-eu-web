@@ -1,0 +1,24 @@
+{
+  "name": "unlocked-math-20",
+  "save": "unlocked.sav",
+  "steps": [
+    {"waitMs": 2200},
+    {"tap": [135, 96], "settle": false, "waitMs": 4600, "capture": {"id": "profiles", "saveOnly": true}},
+    {"tap": [193, 99], "settle": false, "waitMs": 5000, "capture": {"id": "greet", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog0", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog1", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog2", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog3", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog4", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog5", "saveOnly": true}},
+    {"tap": [240, 155], "settle": false, "waitMs": 3300, "capture": {"id": "daily", "saveOnly": true}},
+    {"tap": [139, 97], "settle": false, "waitMs": 4700, "capture": {"id": "selector", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
+    {"tap": [167, 159], "settle": false, "waitMs": 3700, "capture": {"id": "20-info", "thresholds": {"top": {"badPct": 25, "mae": 35}, "touch": {"badPct": 10, "mae": 16}}}},
+    {"tap": [241, 30], "settle": false, "waitMs": 2700, "capture": {"id": "20-back", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
+    {"tap": [167, 71], "settle": false, "waitMs": 8500, "capture": {"id": "enter", "saveOnly": true}},
+    {"waitMs": 550, "capture": {"id": "raw", "saveOnly": true}},
+    {"waitMs": 550, "capture": {"id": "board", "thresholds": {"top": {"badPct": 6, "mae": 10}, "touch": {"badPct": 1.2, "mae": 2}}, "mask": {"top": [[3, 104, 96, 48], [3, 194, 96, 48], [119, 103, 67, 50], [3, 13, 96, 50], [119, 3, 67, 72]]}}},
+    {"tap": [150, 95], "settle": false, "waitMs": 1050, "capture": {"id": "ink", "thresholds": {"top": {"badPct": 6, "mae": 10}, "touch": {"badPct": 1.2, "mae": 2}}, "mask": {"top": [[3, 104, 96, 48], [3, 194, 96, 48], [119, 103, 67, 50], [3, 13, 96, 50], [119, 3, 67, 72]]}}},
+    {"tap": [24, 96], "settle": false, "waitMs": 1250, "capture": {"id": "correct", "thresholds": {"top": {"badPct": 6, "mae": 10}, "touch": {"badPct": 1.2, "mae": 2}}, "mask": {"top": [[3, 104, 96, 48], [3, 194, 96, 48], [119, 103, 67, 50], [3, 13, 96, 50], [119, 3, 67, 72]]}}}
+  ]
+}

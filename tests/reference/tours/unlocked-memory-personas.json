@@ -1,0 +1,314 @@
+{
+  "name": "unlocked-memory-personas",
+  "save": "unlocked.sav",
+  "steps": [
+    {
+      "waitMs": 2200
+    },
+    {
+      "tap": [
+        135,
+        96
+      ],
+      "settle": false,
+      "waitMs": 4600
+    },
+    {
+      "tap": [
+        193,
+        99
+      ],
+      "settle": false,
+      "waitMs": 5000
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3300
+    },
+    {
+      "tap": [
+        139,
+        97
+      ],
+      "settle": false,
+      "waitMs": 4700
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1400
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1400
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1400,
+      "capture": {
+        "id": "selector",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 4500,
+      "tap": [
+        55,
+        160
+      ],
+      "settle": false,
+      "capture": {
+        "id": "explanation",
+        "thresholds": {
+          "top": {
+            "badPct": 17,
+            "mae": 23
+          },
+          "touch": {
+            "badPct": 11,
+            "mae": 18
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              0,
+              152,
+              192,
+              104
+            ]
+          ],
+          "touch": []
+        }
+      }
+    },
+    {
+      "waitMs": 3300,
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "capture": {
+        "id": "advance",
+        "thresholds": {
+          "top": {
+            "badPct": 17,
+            "mae": 23
+          },
+          "touch": {
+            "badPct": 11,
+            "mae": 18
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              0,
+              152,
+              192,
+              104
+            ]
+          ],
+          "touch": []
+        }
+      }
+    },
+    {
+      "waitMs": 3400,
+      "tap": [
+        240,
+        30
+      ],
+      "settle": false,
+      "capture": {
+        "id": "return",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 4000,
+      "tap": [
+        55,
+        76
+      ],
+      "settle": false,
+      "capture": {
+        "id": "entry",
+        "thresholds": {
+          "top": {
+            "badPct": 16,
+            "mae": 22
+          },
+          "touch": {
+            "badPct": 11,
+            "mae": 19
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              0,
+              140,
+              192,
+              116
+            ]
+          ],
+          "touch": []
+        }
+      }
+    },
+    {
+      "waitMs": 1900,
+      "tap": [
+        142,
+        96
+      ],
+      "settle": false,
+      "capture": {
+        "id": "normal",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 1400,
+      "capture": {
+        "id": "count",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 3000,
+      "capture": {
+        "id": "moving",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 3500,
+      "capture": {
+        "id": "house",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 8500,
+      "capture": {
+        "id": "answer",
+        "thresholds": {
+          "top": {
+            "badPct": 9,
+            "mae": 14
+          },
+          "touch": {
+            "badPct": 2,
+            "mae": 4
+          }
+        }
+      }
+    },
+    {
+      "waitMs": 350,
+      "tap": [
+        142,
+        96
+      ],
+      "settle": false,
+      "capture": {
+        "id": "ink",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 2300,
+      "capture": {
+        "id": "recount",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 1800,
+      "capture": {
+        "id": "feedback",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 3400,
+      "capture": {
+        "id": "next",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 3300,
+      "capture": {
+        "id": "next-house",
+        "saveOnly": true
+      }
+    }
+  ]
+}

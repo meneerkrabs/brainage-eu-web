@@ -105,7 +105,9 @@ Elke push, pull request en handmatige dispatch start twee jobs op de publieke-re
 - **wasm-repro**: checkt upstream `brainage-decomp-web` uit op commit `297fe8d`, past `patches/andp-native.patch` toe, installeert Emscripten 7.0.1 en herbouwt de WASM. De job faalt tenzij de verse `brainage.wasm` byte-identiek is aan `wasm/brainage.wasm` in deze repo, en uploadt het gebouwde bestand als artifact.
 - **web-smoke**: installeert Playwright Chromium en draait `tests/smoke.cjs` tegen een lokale server. Het controleert de `?lang=...`-voorselectie, de zes taalkeuzes, levering van de WASM-assets, afwijzing van een ongeldige ROM en de foutkaart bij een mislukte `?rom=`-fetch. Er is geen game-ROM nodig.
 
-De browsersmoketest lokaal draaien: `cd tests && npm install && npx playwright install chromium && node smoke.cjs`.
+Er is ook een **reference-pixels**-workflow (`.github/workflows/reference-pixels.yml`): elke tour in `tests/reference/tours/*.json` draait als eigen job, haalt de ROM via `fetch-rom.sh` op (PlanetEmu of `ANDP_ROM_URL`, SHA-256-controle, Actions-cache) en vergelijkt de native build pixel voor pixel met EmulatorJS DeSmuME (`desmume2015`). De tours dekken boot, titel, menu's, Descarga DS, profiel, Sudoku, opties, Stroop, de negen dagtrainingen via de gegenereerde unlocked-save (`fixtures/generate.cjs`) en de Quick Play/Brain Age Check-paden. Elke job uploadt native/DeSmuME/diff-PNG's en `report.json`; bekende afwijkingen in de native weergave staan per tour in `tests/reference/REPORT-*.md` en `tests/reference/tours/REPORT-*.md`.
+
+De browsersmoketest lokaal draaien: `cd tests && npm install && npx playwright install chromium && node smoke.cjs`. Een reference-tour lokaal draaien staat in `tests/reference/README.md`.
 
 ## ROM-identiteit
 

@@ -1,0 +1,25 @@
+{
+  "name": "misc-sudoku",
+  "steps": [
+    {"tap": [192, 97], "waitMs": 4700, "settle": false, "capture": {"id": "quick", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
+    {"tap": [40, 96], "waitMs": 4800, "settle": false, "capture": {"id": "hand", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
+    {"tap": [123, 144], "waitMs": 7500, "settle": false, "capture": {"id": "guide", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "digits", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "column", "mask": {"top": [[0, 144, 192, 112]], "touch": [[126, 0, 64, 32]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 16}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "row", "mask": {"top": [[0, 144, 192, 112]], "touch": [[126, 0, 64, 32]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 16}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "block", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "solution", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 7500, "settle": false, "capture": {"id": "example", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 7500, "settle": false, "capture": {"id": "zoom", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 7500, "settle": false, "capture": {"id": "large", "mask": {"top": [[0, 144, 192, 112]], "touch": [[126, 0, 64, 32]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 16}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "notes", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "erase", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "back-tip", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "quit-tip", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 5200, "settle": false, "capture": {"id": "finish-guide", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 9, "mae": 14}}}},
+    {"tap": [241, 154], "waitMs": 7500, "settle": false, "capture": {"id": "play", "thresholds": {"top": {"badPct": 3, "mae": 5}, "touch": {"badPct": 5, "mae": 6}}}},
+    {"tap": [208, 52], "waitMs": 3600, "settle": false, "capture": {"id": "zoom-cell", "thresholds": {"top": {"badPct": 3, "mae": 5}, "touch": {"badPct": 5, "mae": 6}}}},
+    {"tap": [14, 44], "waitMs": 3600, "settle": false, "capture": {"id": "zoom-out", "thresholds": {"top": {"badPct": 3, "mae": 5}, "touch": {"badPct": 5, "mae": 6}}}},
+    {"tap": [241, 36], "waitMs": 5400, "settle": false, "capture": {"id": "quit-return", "saveOnly": true}}
+  ]
+}

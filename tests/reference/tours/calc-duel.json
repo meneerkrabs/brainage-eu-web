@@ -1,0 +1,8 @@
+{"name":"calc-duel",
+ "steps":[
+  {"waitMs": 2500},
+  {"tap": [38, 97], "settle": false, "waitMs": 5500, "capture": {"id": "descarga", "thresholds": {"top": {"badPct": 13, "mae": 17}, "touch": {"badPct": 5, "mae": 7}}, "mask": {"top": [[4, 142, 95, 114]]}}},
+  {"tap": [188, 96], "settle": false, "waitMs": 5500, "capture": {"id": "duel", "saveOnly": true}},
+  {"tap": [240, 155], "settle": false, "waitMs": 4200, "capture": {"id": "read", "saveOnly": true}},
+  {"tap": [240, 35], "settle": false, "waitMs": 4600, "capture": {"id": "back", "saveOnly": true}}
+ ]}

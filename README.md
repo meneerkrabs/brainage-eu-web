@@ -105,7 +105,9 @@ Every push, pull request and manual dispatch runs two jobs on GitHub's public-re
 - **wasm-repro**: checks out upstream `brainage-decomp-web` at commit `297fe8d`, applies `patches/andp-native.patch`, installs Emscripten 7.0.1 and rebuilds the WASM. The job fails unless the fresh `brainage.wasm` is byte-identical to `wasm/brainage.wasm` in this repo, and uploads the built file as an artifact.
 - **web-smoke**: installs Playwright Chromium and runs `tests/smoke.cjs` against a local server. It checks the `?lang=...` preselect, six language options, WASM asset delivery, rejection of an invalid ROM, and the error card for a failed `?rom=` URL fetch. No game ROM is needed.
 
-Run the browser smoke test locally with `cd tests && npm install && npx playwright install chromium && node smoke.cjs`.
+There is also a **reference-pixels** workflow (`.github/workflows/reference-pixels.yml`): each tour in `tests/reference/tours/*.json` runs as its own job, fetches the ROM via `fetch-rom.sh` (PlanetEmu or `ANDP_ROM_URL`, SHA-256 check, Actions cache) and compares the native build pixel by pixel against EmulatorJS DeSmuME (`desmume2015`). The tours cover boot, title, menus, Descarga DS, profile, Sudoku, options, Stroop, the nine daily trainings via the generated unlocked save (`fixtures/generate.cjs`) and the Quick Play/Brain Age Check paths. Every job uploads native/DeSmuME/diff PNGs and `report.json`; known native rendering differences are documented per tour in `tests/reference/REPORT-*.md` and `tests/reference/tours/REPORT-*.md`.
+
+Run the browser smoke test locally with `cd tests && npm install && npx playwright install chromium && node smoke.cjs`. Local reference-tour instructions are in `tests/reference/README.md`.
 
 ## ROM identity
 

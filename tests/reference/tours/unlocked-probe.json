@@ -1,0 +1,201 @@
+{
+  "name": "unlocked-probe",
+  "save": "unlocked.sav",
+  "steps": [
+    {
+      "waitMs": 2200
+    },
+    {
+      "tap": [
+        135,
+        96
+      ],
+      "settle": false,
+      "waitMs": 4600,
+      "capture": {
+        "id": "profiles",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        193,
+        99
+      ],
+      "settle": false,
+      "waitMs": 5000,
+      "capture": {
+        "id": "greet",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog0",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog1",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog2",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog3",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog4",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog5",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3300,
+      "capture": {
+        "id": "daily",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        139,
+        97
+      ],
+      "settle": false,
+      "waitMs": 4700,
+      "capture": {
+        "id": "selector",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll1",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll2",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll3",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll4",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll5",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1300,
+      "capture": {
+        "id": "scroll6",
+        "saveOnly": true
+      }
+    }
+  ]
+}
