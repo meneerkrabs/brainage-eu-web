@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 20
       matrix:
         tour: ${{ fromJSON(needs.prepare.outputs.tours) }}
     steps:
