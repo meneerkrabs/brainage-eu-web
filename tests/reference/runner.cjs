@@ -134,7 +134,7 @@ async function eClickRaw(page, rx, ry) {
   const rect = await page.locator("canvas.ejs_canvas").boundingBox();
   const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
-  await page.mouse.move(px, py); await page.mouse.down(); await sleep(80); await page.mouse.up();
+  await page.mouse.move(px, py); await page.mouse.down(); await sleep(450); await page.mouse.up();
 }
 async function eTapRaw(page, rx, ry) { await eClickRaw(page, rx, ry); }
 async function settleNative(page, maxMs = 18000) {
