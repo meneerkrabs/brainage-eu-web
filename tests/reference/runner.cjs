@@ -178,6 +178,40 @@ async function settleEjs(page, maxMs = 18000) {
   }
   return last;
 }
+async function settleMaskedNative(page, mask, maxMs = 10000) {
+  let prev = null, last = null, stableSince = 0; const deadline = Date.now() + maxMs;
+  while (Date.now() < deadline) {
+    await sleep(260); last = await nativeCanvas(page);
+    const ct = maskPng(last.top, mask && mask.top), cb = maskPng(last.touch, mask && mask.touch);
+    if (prev) {
+      const pt = maskPng(prev.top, mask && mask.top), pb = maskPng(prev.touch, mask && mask.touch);
+      const dt = compare(ct, pt, null), db = compare(cb, pb, null);
+      if (dt.badPct <= 0.5 && db.badPct <= 0.5) {
+        if (!stableSince) stableSince = Date.now();
+        if (Date.now() - stableSince >= 1500) break;
+      } else stableSince = 0;
+    }
+    prev = last;
+  }
+  return last;
+}
+async function settleMaskedEjs(page, mask, maxMs = 10000) {
+  let prev = null, last = null, stableSince = 0; const deadline = Date.now() + maxMs;
+  while (Date.now() < deadline) {
+    await sleep(260); last = await eCanvas(page);
+    const ct = maskPng(last.top, mask && mask.top), cb = maskPng(last.touch, mask && mask.touch);
+    if (prev) {
+      const pt = maskPng(prev.top, mask && mask.top), pb = maskPng(prev.touch, mask && mask.touch);
+      const dt = compare(ct, pt, null), db = compare(cb, pb, null);
+      if (dt.badPct <= 0.5 && db.badPct <= 0.5) {
+        if (!stableSince) stableSince = Date.now();
+        if (Date.now() - stableSince >= 1500) break;
+      } else stableSince = 0;
+    }
+    prev = last;
+  }
+  return last;
+}
 async function waitEjsStarted(page) { await page.waitForFunction(() => window.EJS_emulator && window.EJS_emulator.started, null, { timeout: 120000 }); }
 async function waitEjsLanguageScreen(page) {
   const white = (p) => { let n = 0; for (let i = 0; i < p.data.length; i += 4) if (p.data[i] > 220 && p.data[i + 1] > 220 && p.data[i + 2] > 220) n++; return n / (p.width * p.height); };
@@ -492,9 +526,9 @@ async function seedEjs(page, bytes) {
           if (step.capture) {
             const cap = typeof step.capture === "string" ? { id: step.capture } : step.capture;
             await npage.bringToFront();
-            const native = await settleNative(npage, 5000);
+            const native = await settleMaskedNative(npage, cap.mask, 10000);
             await epage.bringToFront();
-            const ref = await settleEjs(epage, 5000);
+            const ref = await settleMaskedEjs(epage, cap.mask, 10000);
             let nt = maskPng(native.top, cap.mask && cap.mask.top), nb = maskPng(native.touch, cap.mask && cap.mask.touch);
             let rt = maskPng(ref.top, cap.mask && cap.mask.top), rb = maskPng(ref.touch, cap.mask && cap.mask.touch);
             const th = cap.thresholds || { top: { badPct: 15, mae: 18 }, touch: { badPct: 15, mae: 18 } };
