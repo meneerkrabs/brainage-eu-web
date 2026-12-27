@@ -136,7 +136,18 @@ async function eClickRaw(page, rx, ry) {
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
   await page.mouse.move(px, py); await page.mouse.down(); await sleep(80); await page.mouse.up();
 }
-async function eTapRaw(page, rx, ry) { await eClickRaw(page, rx, ry); }
+async function eTapRaw(page, rx, ry) {
+  await page.bringToFront();
+  const rect = await page.locator("canvas.ejs_canvas").boundingBox();
+  const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
+  const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
+  const dbg = await page.evaluate(([x, y]) => {
+    const el = document.elementFromPoint(x, y);
+    return { tag: el && el.tagName, cls: el && el.className, vis: document.visibilityState, focus: document.hasFocus(), scrollY: window.scrollY, inner: [window.innerWidth, window.innerHeight] };
+  }, [px, py]);
+  console.log(`EJS tap raw(${rx},${ry}) box=${JSON.stringify(rect)} -> (${px.toFixed(1)},${py.toFixed(1)}) at=${JSON.stringify(dbg)}`);
+  await page.mouse.move(px, py); await page.mouse.down(); await sleep(100); await page.mouse.up();
+}
 
 function screenDiffMetric(a, b) { const s = compare(a, b, null); return s.badPct + s.mae * 0.2; }
 async function settleNative(page, maxMs = 18000) {
