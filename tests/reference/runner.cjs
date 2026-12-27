@@ -121,7 +121,13 @@ async function nativeClick(page, x, y) {
   await page.mouse.move(pt.x, pt.y); await page.mouse.down(); await sleep(70); await page.mouse.up();
 }
 async function nativeTapRaw(page, rx, ry) { await nativeClick(page, ry, 255 - rx); }
-async function eCanvas(page) { return extractEjsScreens(decodePng(await page.locator("canvas.ejs_canvas").screenshot())); }
+async function eCanvas(page) {
+  const box = await page.locator("canvas.ejs_canvas").boundingBox();
+  if (!box) throw new Error("EJS canvas missing");
+  const clip = { x: Math.max(0, Math.floor(box.x)), y: Math.max(0, Math.floor(box.y)), width: Math.floor(box.width), height: Math.floor(box.height) };
+  const buf = await page.screenshot({ clip });
+  return extractEjsScreens(decodePng(buf));
+}
 async function eClickRaw(page, rx, ry) {
   const rect = await page.locator("canvas.ejs_canvas").boundingBox();
   const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
@@ -348,7 +354,7 @@ async function seedEjs(page, bytes) {
         await epage.evaluate(() => {
           try {
             const gm = window.EJS_emulator.gameManager;
-            gm.setFastForwardRatio(6);
+            gm.setFastForwardRatio(3);
             gm.toggleFastForward(1);
           } catch (e) {}
         });
@@ -391,6 +397,15 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
+      if (process.env.REFERENCE_FAST) {
+        try {
+          await epage.evaluate(() => {
+            const gm = window.EJS_emulator.gameManager;
+            gm.setFastForwardRatio(0);
+            gm.toggleFastForward(1);
+          });
+        } catch (e) {}
+      }
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
         for (const step of data.steps || []) {
