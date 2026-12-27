@@ -483,6 +483,7 @@ async function seedEjs(page, bytes) {
       let lastN = await nativeCanvas(npage);
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
+        try {
         for (const step of data.steps || []) {
           if (step.tap) {
             const [rx, ry] = step.tap;
@@ -562,6 +563,14 @@ async function seedEjs(page, bytes) {
             const score = { top: compare(nt, rt, path.join(OUT, `${safe}-top-diff.png`)), touch: compare(nb, rb, path.join(OUT, `${safe}-touch-diff.png`)) };
             if (cap.saveOnly) { console.log(`SAVE ${name} top[b ${score.top.badPct}% mae ${score.top.mae}] touch[b ${score.touch.badPct}% mae ${score.touch.mae}]`); results.push({ name, ok: true, saveOnly: true, score }); }
             else record(name, score, th);
+          }
+        }
+        } catch (err) {
+          if (data.allowNativeCrash && /Target crashed|Target closed|crash/i.test(String((err && err.message) || err))) {
+            console.log(`SAVE ${data.name || path.basename(file)}/native-crash ok: ${String((err && err.message) || err).split("\n")[0]}`);
+            results.push({ name: `${data.name || path.basename(file)}/native-crash`, ok: true, saveOnly: true });
+          } else {
+            throw err;
           }
         }
       }

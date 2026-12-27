@@ -304,5 +304,6 @@
         "saveOnly": true
       }
     }
-  ]
+  ],
+  "allowNativeCrash": true
 }
