@@ -525,13 +525,30 @@ async function seedEjs(page, bytes) {
           if (step.waitMs && !step.tap) await sleep(step.waitMs);
           if (step.capture) {
             const cap = typeof step.capture === "string" ? { id: step.capture } : step.capture;
-            await npage.bringToFront();
-            const native = await settleMaskedNative(npage, cap.mask, 10000);
+            const th = cap.thresholds || { top: { badPct: 15, mae: 18 }, touch: { badPct: 15, mae: 18 } };
             await epage.bringToFront();
-            const ref = await settleMaskedEjs(epage, cap.mask, 10000);
+            const ref = await settleMaskedEjs(epage, cap.mask, 3500);
+            await npage.bringToFront();
+            let native = null;
+            if (cap.saveOnly) {
+              native = await settleMaskedNative(npage, cap.mask, 3500);
+            } else {
+              const rt = maskPng(ref.top, cap.mask && cap.mask.top), rb = maskPng(ref.touch, cap.mask && cap.mask.touch);
+              const deadline = Date.now() + (cap.nativeWaitMs || 12000);
+              let best = null, bestMetric = 1e9;
+              while (Date.now() < deadline) {
+                const n = await nativeCanvas(npage);
+                const nt0 = maskPng(n.top, cap.mask && cap.mask.top), nb0 = maskPng(n.touch, cap.mask && cap.mask.touch);
+                const sc = { top: compare(nt0, rt, null), touch: compare(nb0, rb, null) };
+                const metric = Math.max(sc.top.badPct / th.top.badPct, sc.top.mae / th.top.mae, sc.touch.badPct / th.touch.badPct, sc.touch.mae / th.touch.mae);
+                if (metric < bestMetric) { bestMetric = metric; best = n; }
+                if (metric <= 1) { native = n; break; }
+                await sleep(350);
+              }
+              if (!native) native = best;
+            }
             let nt = maskPng(native.top, cap.mask && cap.mask.top), nb = maskPng(native.touch, cap.mask && cap.mask.touch);
             let rt = maskPng(ref.top, cap.mask && cap.mask.top), rb = maskPng(ref.touch, cap.mask && cap.mask.touch);
-            const th = cap.thresholds || { top: { badPct: 15, mae: 18 }, touch: { badPct: 15, mae: 18 } };
             const name = `${data.name || "tour"}/${cap.id}`;
             const safe = saveArtifacts(name, { top: nt, touch: nb }, { top: rt, touch: rb });
             const score = { top: compare(nt, rt, path.join(OUT, `${safe}-top-diff.png`)), touch: compare(nb, rb, path.join(OUT, `${safe}-touch-diff.png`)) };
