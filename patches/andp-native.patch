@@ -267,256 +267,6 @@ index a40be86..c32411a 100644
          while (s->strTbl[i] != 0) {
              p += sprintf(p, data_020cc824, i + 1, s->strTbl[i]) + 1;
              s->f2e++;
-diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
-index deb1dc5..dfe41f0 100644
---- a/src/platform/hle/hle_fs.c
-+++ b/src/platform/hle/hle_fs.c
-@@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
-     return 1;
- }
- 
-+/* ANDP (European) compatibility aliases.
-+ * The ANDE game code opens some paths that the European NitroFS stores under
-+ * a language-suffixed name (_e) or skips entirely. Aliasing lets the ANDE code
-+ * run against the ANDP assets. Filled in as needed. */
-+typedef struct { const char *from; const char *to; } FsAlias;
-+static const FsAlias g_fs_aliases[] = {
-+    { "/Menu/Guide/Guide4_US_ch.cmp", "/Menu/Guide/Guide4_e_ch.cmp" },
-+    { "/Menu/File/File_Nou_ch.cmp",   "/Menu/File/File_Nou_e_ch.cmp" },
-+    { "/Menu/File/Save_Data_ch.cmp",  "/Menu/File/Save_Data_e_ch.cmp" },
-+    { "/Menu/File/Save_Data_sc.bin",  "/Menu/File/Save_Data_e_sc.bin" },
-+    { "/Text/r_syllables_us.dat",     "/Text/r_syllables_e.dat" },
-+    { "/Title/Notes_US_ch.cmp",       "/Title/Notes_e_ch.cmp" },
-+    /* ANDP ships British English ASR instead of the ANDE "English" model set. */
-+    { "/ASR/English/dtb.bin",         "/ASR/British/dtb.bin" },
-+    { "/ASR/English/hmm.bin",         "/ASR/British/hmm.bin" },
-+    { "/ASR/English/mdc.bin",         "/ASR/British/mdc.bin" },
-+    { "/ASR/English/phn.bin",         "/ASR/British/phn.bin" },
-+    { "/ASR/English/str.bin",         "/ASR/British/str.bin" },
-+    { "/ASR/English/tree.bin",        "/ASR/British/tree.bin" },
-+};
-+static char     g_fs_fail_ring[FS_LOG_RING][96];
-+static uint32_t g_fs_fail_count = 0;
-+
-+static int try_anp_alias(const char *rel, char *out, size_t out_sz) {
-+    size_t i;
-+    size_t lr = strlen(rel);
-+    for (i = 0; i < sizeof(g_fs_aliases) / sizeof(g_fs_aliases[0]); i++) {
-+        size_t lf = strlen(g_fs_aliases[i].from);
-+        if (lr >= lf && ascii_eq_nocase(rel + lr - lf, g_fs_aliases[i].from, lf)) {
-+            size_t pre = lr - lf;
-+            size_t lt = strlen(g_fs_aliases[i].to);
-+            if (pre + lt < out_sz) {
-+                memcpy(out, rel, pre);
-+                memcpy(out + pre, g_fs_aliases[i].to, lt + 1);
-+                return 1;
-+            }
-+        }
-+    }
-+    return 0;
-+}
-+
-+static void record_fs_fail(const char *path) {
-+    uint32_t slot = g_fs_fail_count % FS_LOG_RING;
-+    size_t n = strlen(path);
-+    if (n >= sizeof(g_fs_fail_ring[0])) n = sizeof(g_fs_fail_ring[0]) - 1;
-+    memcpy(g_fs_fail_ring[slot], path, n);
-+    g_fs_fail_ring[slot][n] = '\0';
-+    g_fs_fail_count++;
-+}
-+
- static void record_fs_open(const char *path) {
-     uint32_t slot = g_fs_open_count % FS_LOG_RING;
-     size_t n = strlen(path);
-@@ -224,6 +274,16 @@ uint32_t hle_fs_get_recent_count(void) {
-     return (g_fs_open_count < FS_LOG_RING) ? g_fs_open_count : FS_LOG_RING;
- }
- 
-+uint32_t hle_fs_get_fail_count(void) {
-+    return g_fs_fail_count;
-+}
-+
-+const char *hle_fs_get_fail_path(uint32_t idx) {
-+    uint32_t slot = idx % FS_LOG_RING;
-+    if (idx >= g_fs_fail_count) return "";
-+    return g_fs_fail_ring[slot];
-+}
-+
- const char *hle_fs_get_recent_path(uint32_t idx) {
-     uint32_t total = hle_fs_get_recent_count();
-     if (idx >= total) {
-@@ -326,6 +386,133 @@ void FS_InitFile(void *file_ctx) {
-     }
- }
- 
-+
-+/* EU/ANDP locale-aware path remapping (see locale_get_language.c). */
-+extern int g_eu_language;
-+extern int sprintf(char *, const char *, ...);
-+extern int strcmp(const char *, const char *);
-+
-+static int eu_locale_char(void) {
-+    switch (g_eu_language) {
-+    case 1: return 'd';
-+    case 4: return 'f';
-+    case 5: return 's';
-+    case 6: return 'g';
-+    case 7: return 'i';
-+    default: return 'e';
-+    }
-+}
-+
-+static const char *eu_asr_dir(void) {
-+    switch (g_eu_language) {
-+    case 4: return "French";
-+    case 5: return "Spanish";
-+    case 6: return "German";
-+    case 7: return "Italian";
-+    default: return "British";
-+    }
-+}
-+
-+/* Build the language-specific variant of a path. Returns 1 when the result
-+ * differs from rel. Handles the hardcoded English paths in the ANDE code and
-+ * the British English ASR directory name. */
-+static int try_eu_lang_path(const char *rel, char *out, size_t out_sz) {
-+    static const char asr_from[] = "/ASR/English/";
-+    static const char syll_from[] = "r_syllables_us.dat";
-+    const char *dir = eu_asr_dir();
-+    const char c = (char)eu_locale_char();
-+    size_t o = 0, i = 0;
-+    int changed = 0;
-+    size_t lr = strlen(rel);
-+
-+    /* The EU Stroop scene loads the language-neutral CalculationR background
-+     * (clean white board); the _<lang>_ch variants belong to the calculation game. */
-+    if (lr == sizeof("/data/Calculation/CalculationR_ch.cmp") - 1 &&
-+        memcmp(rel, "/data/Calculation/CalculationR_ch.cmp", lr) == 0) {
-+        return 0;
-+    }
-+
-+    /* The logo/copyright splash loads Logo_ch.cmp as the shared base bank at
-+     * offset 0 and Logo_<lang>_ch.cmp separately at offset 0x5000. */
-+    if (lr == sizeof("/data/Title/Logo_ch.cmp") - 1 &&
-+        memcmp(rel, "/data/Title/Logo_ch.cmp", lr) == 0) {
-+        return 0;
-+    }
-+
-+    while (i < lr) {
-+        if (i + sizeof(asr_from) - 1 <= lr && memcmp(rel + i, asr_from, sizeof(asr_from) - 1) == 0) {
-+            if (o + 6 + strlen(dir) + 1 >= out_sz) return 0;
-+            memcpy(out + o, "/ASR/", 5); o += 5;
-+            memcpy(out + o, dir, strlen(dir)); o += strlen(dir);
-+            out[o++] = '/'; i += sizeof(asr_from) - 1; changed = 1;
-+            continue;
-+        }
-+        if (i + sizeof(syll_from) - 1 <= lr && memcmp(rel + i, syll_from, sizeof(syll_from) - 1) == 0) {
-+            if (o + 18 >= out_sz) return 0;
-+            o += (size_t)sprintf(out + o, "r_syllables_%c.dat", c);
-+            i += sizeof(syll_from) - 1; changed = 1;
-+            continue;
-+        }
-+        /* Hardcoded English suffix: _e_ch, _e_sc, _e.bmg, _e.dat */
-+        if (rel[i] == '_' && i + 1 < lr && rel[i + 1] == 'e' && c != 'e') {
-+            if (i + 5 <= lr && memcmp(rel + i + 2, "_ch", 3) == 0) {
-+                if (o + 5 >= out_sz) return 0;
-+                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_ch", 3); o += 3;
-+                i += 5; changed = 1; continue;
-+            }
-+            if (i + 5 <= lr && memcmp(rel + i + 2, "_sc", 3) == 0) {
-+                if (o + 5 >= out_sz) return 0;
-+                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_sc", 3); o += 3;
-+                i += 5; changed = 1; continue;
-+            }
-+            if (i + 6 <= lr && memcmp(rel + i + 2, ".bmg", 4) == 0) {
-+                if (o + 6 >= out_sz) return 0;
-+                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".bmg", 4); o += 4;
-+                i += 6; changed = 1; continue;
-+            }
-+            if (i + 6 <= lr && memcmp(rel + i + 2, ".dat", 4) == 0) {
-+                if (o + 6 >= out_sz) return 0;
-+                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".dat", 4); o += 4;
-+                i += 6; changed = 1; continue;
-+            }
-+        }
-+        /* Hardcoded _US_ marker (Com_HomeR_US_ch.cmp etc.) */
-+        if (rel[i] == '_' && i + 4 <= lr && memcmp(rel + i, "_US_", 4) == 0) {
-+            if (o + 3 >= out_sz) return 0;
-+            out[o++] = '_'; out[o++] = c; out[o++] = '_';
-+            i += 4; changed = 1; continue;
-+        }
-+        /* Plain _ch. / _sc. without a language letter: insert _<c>. Only for
-+         * names already containing '_' before the extension-ish token. */
-+        if (rel[i] == '_' && i + 4 <= lr &&
-+            (memcmp(rel + i, "_ch.", 4) == 0 || memcmp(rel + i, "_sc.", 4) == 0)) {
-+            int prev_ok = (i > 0);
-+            /* Skip if previous char is the language letter already placed. */
-+            if (prev_ok && rel[i - 1] != '_' && !(rel[i - 1] >= 'a' && rel[i - 1] <= 'z' && rel[i - 1] != 'e')) {
-+                prev_ok = (i == 0);
-+            }
-+            (void)prev_ok;
-+            /* Only insert when the token is not already part of _<lang>_ch,
-+             * and leave explicit base assets such as Com_HomeR_EU_ch.cmp alone. */
-+            int upper_tag = (i >= 3 && rel[i - 3] == '_' &&
-+                             rel[i - 2] >= 'A' && rel[i - 2] <= 'Z' &&
-+                             rel[i - 1] >= 'A' && rel[i - 1] <= 'Z');
-+            if (!upper_tag && !(i >= 2 && rel[i - 2] == '_' && (rel[i - 1] == 'd' || rel[i - 1] == 'e' || rel[i - 1] == 'f' ||
-+                  rel[i - 1] == 'g' || rel[i - 1] == 'i' || rel[i - 1] == 's'))) {
-+                if (o + 6 >= out_sz) return 0;
-+                out[o++] = '_'; out[o++] = c;
-+                memcpy(out + o, rel + i, 4); o += 4;
-+                i += 4; changed = 1; continue;
-+            }
-+        }
-+        if (o + 1 >= out_sz) return 0;
-+        out[o++] = rel[i++];
-+    }
-+    if (o >= out_sz) return 0;
-+    out[o] = '\0';
-+    return changed;
-+}
-+
- int32_t FS_OpenFile(void *file_ctx, const char *path) {
-     uint32_t *words = (uint32_t *)file_ctx;
-     const NitroFsArchive *arc = &g_rom_arc;
-@@ -367,15 +554,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
-         return 0;
-     }
- 
--    if (!lookup_path_in_archive(arc, rel, &top, &bottom)) {
--        return 0;
-+    {
-+        char alias_buf[160];
-+        char lang_buf[160];
-+        int found = 0;
-+        if (try_eu_lang_path(rel, lang_buf, sizeof(lang_buf)) &&
-+            lookup_path_in_archive(arc, lang_buf, &top, &bottom)) {
-+            rel = lang_buf;
-+            found = 1;
-+        }
-+        if (!found && lookup_path_in_archive(arc, rel, &top, &bottom)) {
-+            found = 1;
-+        }
-+        if (!found && try_anp_alias(rel, alias_buf, sizeof(alias_buf)) &&
-+            lookup_path_in_archive(arc, alias_buf, &top, &bottom)) {
-+            rel = alias_buf;
-+            found = 1;
-+        }
-+        if (!found) {
-+            record_fs_fail(path);
-+            return 0;
-+        }
-     }
- 
-     words[0] = arc_id;
-     words[8] = top;    /* +0x20: prop.file.top */
-     words[9] = bottom; /* +0x24: prop.file.bottom */
-     words[10] = top;   /* +0x28: prop.file.pos */
--    record_fs_open(path);
-+    record_fs_open(rel);
-     return 1;
- }
- 
 diff --git a/src/platform/web_main.c b/src/platform/web_main.c
 index 16eb4ef..de97af9 100644
 --- a/src/platform/web_main.c
@@ -913,3 +663,360 @@ index 5f97f58..8dce7fc 100644
  
  const SHELL_PATHS = [
    "./",
+diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
+index deb1dc5..55ae510 100644
+--- a/src/platform/hle/hle_fs.c
++++ b/src/platform/hle/hle_fs.c
+@@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
+     return 1;
+ }
+ 
++/* ANDP (European) compatibility aliases.
++ * The ANDE game code opens some paths that the European NitroFS stores under
++ * a language-suffixed name (_e) or skips entirely. Aliasing lets the ANDE code
++ * run against the ANDP assets. Filled in as needed. */
++typedef struct { const char *from; const char *to; } FsAlias;
++static const FsAlias g_fs_aliases[] = {
++    { "/Menu/Guide/Guide4_US_ch.cmp", "/Menu/Guide/Guide4_e_ch.cmp" },
++    { "/Menu/File/File_Nou_ch.cmp",   "/Menu/File/File_Nou_e_ch.cmp" },
++    { "/Menu/File/Save_Data_ch.cmp",  "/Menu/File/Save_Data_e_ch.cmp" },
++    { "/Menu/File/Save_Data_sc.bin",  "/Menu/File/Save_Data_e_sc.bin" },
++    { "/Text/r_syllables_us.dat",     "/Text/r_syllables_e.dat" },
++    { "/Title/Notes_US_ch.cmp",       "/Title/Notes_e_ch.cmp" },
++    /* ANDP ships British English ASR instead of the ANDE "English" model set. */
++    { "/ASR/English/dtb.bin",         "/ASR/British/dtb.bin" },
++    { "/ASR/English/hmm.bin",         "/ASR/British/hmm.bin" },
++    { "/ASR/English/mdc.bin",         "/ASR/British/mdc.bin" },
++    { "/ASR/English/phn.bin",         "/ASR/British/phn.bin" },
++    { "/ASR/English/str.bin",         "/ASR/British/str.bin" },
++    { "/ASR/English/tree.bin",        "/ASR/British/tree.bin" },
++};
++static char     g_fs_fail_ring[FS_LOG_RING][96];
++static uint32_t g_fs_fail_count = 0;
++
++static int try_anp_alias(const char *rel, char *out, size_t out_sz) {
++    size_t i;
++    size_t lr = strlen(rel);
++    for (i = 0; i < sizeof(g_fs_aliases) / sizeof(g_fs_aliases[0]); i++) {
++        size_t lf = strlen(g_fs_aliases[i].from);
++        if (lr >= lf && ascii_eq_nocase(rel + lr - lf, g_fs_aliases[i].from, lf)) {
++            size_t pre = lr - lf;
++            size_t lt = strlen(g_fs_aliases[i].to);
++            if (pre + lt < out_sz) {
++                memcpy(out, rel, pre);
++                memcpy(out + pre, g_fs_aliases[i].to, lt + 1);
++                return 1;
++            }
++        }
++    }
++    return 0;
++}
++
++static void record_fs_fail(const char *path) {
++    uint32_t slot = g_fs_fail_count % FS_LOG_RING;
++    size_t n = strlen(path);
++    if (n >= sizeof(g_fs_fail_ring[0])) n = sizeof(g_fs_fail_ring[0]) - 1;
++    memcpy(g_fs_fail_ring[slot], path, n);
++    g_fs_fail_ring[slot][n] = '\0';
++    g_fs_fail_count++;
++}
++
+ static void record_fs_open(const char *path) {
+     uint32_t slot = g_fs_open_count % FS_LOG_RING;
+     size_t n = strlen(path);
+@@ -224,6 +274,16 @@ uint32_t hle_fs_get_recent_count(void) {
+     return (g_fs_open_count < FS_LOG_RING) ? g_fs_open_count : FS_LOG_RING;
+ }
+ 
++uint32_t hle_fs_get_fail_count(void) {
++    return g_fs_fail_count;
++}
++
++const char *hle_fs_get_fail_path(uint32_t idx) {
++    uint32_t slot = idx % FS_LOG_RING;
++    if (idx >= g_fs_fail_count) return "";
++    return g_fs_fail_ring[slot];
++}
++
+ const char *hle_fs_get_recent_path(uint32_t idx) {
+     uint32_t total = hle_fs_get_recent_count();
+     if (idx >= total) {
+@@ -326,6 +386,132 @@ void FS_InitFile(void *file_ctx) {
+     }
+ }
+ 
++
++/* EU/ANDP locale-aware path remapping (see locale_get_language.c). */
++extern int g_eu_language;
++extern int sprintf(char *, const char *, ...);
++extern int strcmp(const char *, const char *);
++
++static int eu_locale_char(void) {
++    switch (g_eu_language) {
++    case 1: return 'd';
++    case 4: return 'f';
++    case 5: return 's';
++    case 6: return 'g';
++    case 7: return 'i';
++    default: return 'e';
++    }
++}
++
++static const char *eu_asr_dir(void) {
++    switch (g_eu_language) {
++    case 4: return "French";
++    case 5: return "Spanish";
++    case 6: return "German";
++    case 7: return "Italian";
++    default: return "British";
++    }
++}
++
++/* Build the language-specific variant of a path. Returns 1 when the result
++ * differs from rel. Handles the hardcoded English paths in the ANDE code and
++ * the British English ASR directory name. */
++static int try_eu_lang_path(const char *rel, char *out, size_t out_sz) {
++    static const char asr_from[] = "/ASR/English/";
++    static const char syll_from[] = "r_syllables_us.dat";
++    const char *dir = eu_asr_dir();
++    const char c = (char)eu_locale_char();
++    size_t o = 0, i = 0;
++    int changed = 0;
++    size_t lr = strlen(rel);
++
++    /* The EU Stroop scene loads the language-neutral CalculationR background
++     * (clean white board); the _<lang>_ch variants belong to the calculation game. */
++    if (lr == sizeof("/data/Calculation/CalculationR_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Calculation/CalculationR_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* The logo/copyright splash loads Logo_ch.cmp as the shared base bank at
++     * offset 0 and Logo_<lang>_ch.cmp separately at offset 0x5000. */
++    if (lr == sizeof("/data/Title/Logo_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Title/Logo_ch.cmp", lr) == 0) {
++        return 0;
++    }
++    /* EU DocDialog loads Stay_ch.cmp as the shared base char bank for the
++     * guide bubble and frame art. The localized Stay_<lang>_ch.cmp is the
++     * small button sheet used by later scenes and must not replace it here. */
++    if (lr == sizeof("/data/Menu/Stay/Stay_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/Stay/Stay_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    while (i < lr) {
++        if (i + sizeof(asr_from) - 1 <= lr && memcmp(rel + i, asr_from, sizeof(asr_from) - 1) == 0) {
++            if (o + 6 + strlen(dir) + 1 >= out_sz) return 0;
++            memcpy(out + o, "/ASR/", 5); o += 5;
++            memcpy(out + o, dir, strlen(dir)); o += strlen(dir);
++            out[o++] = '/'; i += sizeof(asr_from) - 1; changed = 1;
++            continue;
++        }
++        if (i + sizeof(syll_from) - 1 <= lr && memcmp(rel + i, syll_from, sizeof(syll_from) - 1) == 0) {
++            if (o + 18 >= out_sz) return 0;
++            o += (size_t)sprintf(out + o, "r_syllables_%c.dat", c);
++            i += sizeof(syll_from) - 1; changed = 1;
++            continue;
++        }
++        /* Hardcoded English suffix: _e_ch, _e_sc, _e.bmg, _e.dat */
++        if (rel[i] == '_' && i + 1 < lr && rel[i + 1] == 'e' && c != 'e') {
++            if (i + 5 <= lr && memcmp(rel + i + 2, "_ch", 3) == 0) {
++                if (o + 5 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_ch", 3); o += 3;
++                i += 5; changed = 1; continue;
++            }
++            if (i + 5 <= lr && memcmp(rel + i + 2, "_sc", 3) == 0) {
++                if (o + 5 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_sc", 3); o += 3;
++                i += 5; changed = 1; continue;
++            }
++            if (i + 6 <= lr && memcmp(rel + i + 2, ".bmg", 4) == 0) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".bmg", 4); o += 4;
++                i += 6; changed = 1; continue;
++            }
++            if (i + 6 <= lr && memcmp(rel + i + 2, ".dat", 4) == 0) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".dat", 4); o += 4;
++                i += 6; changed = 1; continue;
++            }
++        }
++        /* Hardcoded _US_ marker (Com_HomeR_US_ch.cmp etc.) */
++        if (rel[i] == '_' && i + 4 <= lr && memcmp(rel + i, "_US_", 4) == 0) {
++            if (o + 3 >= out_sz) return 0;
++            out[o++] = '_'; out[o++] = c; out[o++] = '_';
++            i += 4; changed = 1; continue;
++        }
++        /* Plain _ch. / _sc. without a language letter: insert _<c>. Only for
++         * names already containing '_' before the extension-ish token. */
++        if (rel[i] == '_' && i + 4 <= lr &&
++            (memcmp(rel + i, "_ch.", 4) == 0 || memcmp(rel + i, "_sc.", 4) == 0)) {
++            int upper_tag = (i >= 3 && rel[i - 3] == '_' &&
++                             rel[i - 2] >= 'A' && rel[i - 2] <= 'Z' &&
++                             rel[i - 1] >= 'A' && rel[i - 1] <= 'Z');
++            if (!upper_tag && !(i >= 2 && rel[i - 2] == '_' && (rel[i - 1] == 'd' || rel[i - 1] == 'e' || rel[i - 1] == 'f' ||
++                  rel[i - 1] == 'g' || rel[i - 1] == 'i' || rel[i - 1] == 's'))) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c;
++                memcpy(out + o, rel + i, 4); o += 4;
++                i += 4; changed = 1; continue;
++            }
++        }
++        if (o + 1 >= out_sz) return 0;
++        out[o++] = rel[i++];
++    }
++    if (o >= out_sz) return 0;
++    out[o] = '\0';
++    return changed;
++}
++
+ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+     uint32_t *words = (uint32_t *)file_ctx;
+     const NitroFsArchive *arc = &g_rom_arc;
+@@ -367,15 +553,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+         return 0;
+     }
+ 
+-    if (!lookup_path_in_archive(arc, rel, &top, &bottom)) {
+-        return 0;
++    {
++        char alias_buf[160];
++        char lang_buf[160];
++        int found = 0;
++        if (try_eu_lang_path(rel, lang_buf, sizeof(lang_buf)) &&
++            lookup_path_in_archive(arc, lang_buf, &top, &bottom)) {
++            rel = lang_buf;
++            found = 1;
++        }
++        if (!found && lookup_path_in_archive(arc, rel, &top, &bottom)) {
++            found = 1;
++        }
++        if (!found && try_anp_alias(rel, alias_buf, sizeof(alias_buf)) &&
++            lookup_path_in_archive(arc, alias_buf, &top, &bottom)) {
++            rel = alias_buf;
++            found = 1;
++        }
++        if (!found) {
++            record_fs_fail(path);
++            return 0;
++        }
+     }
+ 
+     words[0] = arc_id;
+     words[8] = top;    /* +0x20: prop.file.top */
+     words[9] = bottom; /* +0x24: prop.file.bottom */
+     words[10] = top;   /* +0x28: prop.file.pos */
+-    record_fs_open(path);
++    record_fs_open(rel);
+     return 1;
+ }
+ 
+diff --git a/src/platform/ppu2d.c b/src/platform/ppu2d.c
+index a2d650d..ce0ded5 100644
+--- a/src/platform/ppu2d.c
++++ b/src/platform/ppu2d.c
+@@ -650,8 +650,9 @@ static void render_obj_line(const EngineState *e, int y, ObjPixel *obj_line, uin
+                 continue;
+             }
+ 
+-            /* Earlier OAM index wins on equal priority; lower priority number wins */
+-            if (prio < obj_line[screen_x].prio) {
++            /* NDS OBJ-vs-OBJ order is strictly OAM index (lower index in front);
++             * the attr2 priority bits only place the winning OBJ against BG layers. */
++            if (!obj_line[screen_x].valid) {
+                 obj_line[screen_x].color = color;
+                 obj_line[screen_x].prio = prio;
+                 obj_line[screen_x].valid = 1u;
+diff --git a/src/platform/hle/hle_nns_g2d.c b/src/platform/hle/hle_nns_g2d.c
+index 13601ba..d5a5142 100644
+--- a/src/platform/hle/hle_nns_g2d.c
++++ b/src/platform/hle/hle_nns_g2d.c
+@@ -696,6 +696,7 @@ typedef struct {
+     int      oam_count;
+     int      affine_count;
+     uint16_t oam_buf[128 * 4];
++    uint16_t aff_buf[32 * 4];
+ } OamMgrState;
+ 
+ #define MAX_OAM_MGRS 64
+@@ -757,6 +758,7 @@ void NNS_G2dResetOamManagerBuffer(void *mgr_ptr) {
+     }
+     m->oam_count = 0;
+     m->affine_count = 0;
++    memset(m->aff_buf, 0, sizeof(m->aff_buf));
+     for (i = 0; i < 128; i++) {
+         m->oam_buf[i * 4 + 0] = 0x0200u; /* OBJ disabled */
+         m->oam_buf[i * 4 + 1] = 0;
+@@ -771,10 +773,10 @@ RenderInt NNS_G2dEntryOamManagerAffine(PanelManager *mgr_ptr, RenderMatrix *mtx)
+         return -1;
+     }
+     idx = m->affine_count++;
+-    m->oam_buf[(idx * 4 + 0) * 4 + 3] = (uint16_t)(mtx->m00 >> 4);
+-    m->oam_buf[(idx * 4 + 1) * 4 + 3] = (uint16_t)(mtx->m01 >> 4);
+-    m->oam_buf[(idx * 4 + 2) * 4 + 3] = (uint16_t)(mtx->m10 >> 4);
+-    m->oam_buf[(idx * 4 + 3) * 4 + 3] = (uint16_t)(mtx->m11 >> 4);
++    m->aff_buf[idx * 4 + 0] = (uint16_t)(mtx->m00 >> 4);
++    m->aff_buf[idx * 4 + 1] = (uint16_t)(mtx->m01 >> 4);
++    m->aff_buf[idx * 4 + 2] = (uint16_t)(mtx->m10 >> 4);
++    m->aff_buf[idx * 4 + 3] = (uint16_t)(mtx->m11 >> 4);
+     return idx;
+ }
+ 
+@@ -789,10 +791,10 @@ void NNS_G2dSetOamManagerAffine(int mgr_ptr, RenderMatrix *mtx, uint32_t idx) {
+     if (mgr_ptr == 0 || mgr_ptr == 1) {
+         for (i = 0; i < MAX_OAM_MGRS; i++) {
+             if (g_oam_mgrs[i].in_use && g_oam_mgrs[i].engine == (uint32_t)mgr_ptr) {
+-                g_oam_mgrs[i].oam_buf[(idx * 4u + 0u) * 4u + 3u] = (uint16_t)(mtx->m00 >> 4);
+-                g_oam_mgrs[i].oam_buf[(idx * 4u + 1u) * 4u + 3u] = (uint16_t)(mtx->m01 >> 4);
+-                g_oam_mgrs[i].oam_buf[(idx * 4u + 2u) * 4u + 3u] = (uint16_t)(mtx->m10 >> 4);
+-                g_oam_mgrs[i].oam_buf[(idx * 4u + 3u) * 4u + 3u] = (uint16_t)(mtx->m11 >> 4);
++                g_oam_mgrs[i].aff_buf[idx * 4u + 0u] = (uint16_t)(mtx->m00 >> 4);
++                g_oam_mgrs[i].aff_buf[idx * 4u + 1u] = (uint16_t)(mtx->m01 >> 4);
++                g_oam_mgrs[i].aff_buf[idx * 4u + 2u] = (uint16_t)(mtx->m10 >> 4);
++                g_oam_mgrs[i].aff_buf[idx * 4u + 3u] = (uint16_t)(mtx->m11 >> 4);
+             }
+         }
+         return;
+@@ -802,10 +804,10 @@ void NNS_G2dSetOamManagerAffine(int mgr_ptr, RenderMatrix *mtx, uint32_t idx) {
+         if (!m) {
+             return;
+         }
+-        m->oam_buf[(idx * 4u + 0u) * 4u + 3u] = (uint16_t)(mtx->m00 >> 4);
+-        m->oam_buf[(idx * 4u + 1u) * 4u + 3u] = (uint16_t)(mtx->m01 >> 4);
+-        m->oam_buf[(idx * 4u + 2u) * 4u + 3u] = (uint16_t)(mtx->m10 >> 4);
+-        m->oam_buf[(idx * 4u + 3u) * 4u + 3u] = (uint16_t)(mtx->m11 >> 4);
++        m->aff_buf[idx * 4u + 0u] = (uint16_t)(mtx->m00 >> 4);
++        m->aff_buf[idx * 4u + 1u] = (uint16_t)(mtx->m01 >> 4);
++        m->aff_buf[idx * 4u + 2u] = (uint16_t)(mtx->m10 >> 4);
++        m->aff_buf[idx * 4u + 3u] = (uint16_t)(mtx->m11 >> 4);
+     }
+ }
+ 
+@@ -841,10 +843,22 @@ void NNS_G2dApplyOamManagerToHW(void *mgr_ptr) {
+     if (!m) {
+         return;
+     }
+-    if (m->engine == 0u) {
+-        NNSi_G2dLoadOamMain(m->oam_buf, 0, sizeof(m->oam_buf));
+-    } else if (m->engine == 1u) {
+-        NNSi_G2dLoadOamSub(m->oam_buf, 0, sizeof(m->oam_buf));
++    {
++        int j;
++        if (m->engine == 0u) {
++            NNSi_G2dLoadOamMain(m->oam_buf, 0, sizeof(m->oam_buf));
++        } else if (m->engine == 1u) {
++            NNSi_G2dLoadOamSub(m->oam_buf, 0, sizeof(m->oam_buf));
++        }
++        if (m->engine == 0u || m->engine == 1u) {
++            uint16_t *hw = (uint16_t *)&g_nds_oam[m->engine * 0x400u];
++            int k;
++            for (k = 0; k < m->affine_count && k < 32; k++) {
++                for (j = 0; j < 4; j++) {
++                    hw[(k * 4 + j) * 4 + 3] = m->aff_buf[k * 4 + j];
++                }
++            }
++        }
+     }
+ }
+ 

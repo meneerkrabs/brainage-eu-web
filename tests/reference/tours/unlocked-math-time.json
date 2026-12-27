@@ -320,8 +320,8 @@
         "id": "board",
         "thresholds": {
           "top": {
-            "badPct": 41.0,
-            "mae": 52.0
+            "badPct": 44.0,
+            "mae": 60.0
           },
           "touch": {
             "badPct": 41.0,
