@@ -183,13 +183,13 @@ async function waitEjsLanguageScreen(page) {
 
 async function waitEjsChange(page, before, maxMs = 8000) {
   const deadline = Date.now() + maxMs;
-  let last = null;
+  let last = await eCanvas(page);
   while (Date.now() < deadline) {
     await sleep(280);
     last = await eCanvas(page);
-    if (compare(before.top, last.top, null).badPct > 2 || compare(before.touch, last.touch, null).badPct > 2) return last;
+    if (compare(before.top, last.top, null).badPct > 2 || compare(before.touch, last.touch, null).badPct > 2) return { changed: true, screens: last };
   }
-  return last;
+  return { changed: false, screens: last };
 }
 
 const results = [];
@@ -409,6 +409,7 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
+      await settleEjs(epage, 20000);
       let lastE = await eCanvas(epage);
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
@@ -420,12 +421,20 @@ async function seedEjs(page, bytes) {
             await nativeTapRaw(npage, rx, ry);
             await eTapRaw(epage, rx, ry);
             if (step.settle !== false) {
-              await waitEjsChange(epage, beforeE, step.changeMs || 10000);
+              let ch = await waitEjsChange(epage, beforeE, step.changeMs || 8000);
+              if (!ch.changed) {
+                await eTapRaw(epage, rx, ry);
+                ch = await waitEjsChange(epage, beforeE, Math.max(step.changeMs || 8000, 10000));
+              }
               await Promise.all([settleNative(npage, step.settleMs || 18000), settleEjs(epage, step.settleMs || 18000)]);
               lastE = await eCanvas(epage);
             } else {
               const wait = step.waitMs || 0;
-              await waitEjsChange(epage, beforeE, Math.min(20000, Math.max(8000, wait + 4000)));
+              let ch = await waitEjsChange(epage, beforeE, Math.min(20000, Math.max(8000, wait + 4000)));
+              if (!ch.changed) {
+                await eTapRaw(epage, rx, ry);
+                ch = await waitEjsChange(epage, beforeE, Math.min(25000, Math.max(12000, wait + 8000)));
+              }
               const rem = wait - (Date.now() - t0);
               if (rem > 0) await sleep(rem);
               lastE = await eCanvas(epage);
