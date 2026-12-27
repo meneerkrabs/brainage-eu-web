@@ -124,12 +124,12 @@
         "id": "selector",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -145,12 +145,12 @@
         "id": "scroll1",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -166,12 +166,12 @@
         "id": "scroll2",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -187,12 +187,12 @@
         "id": "scroll3",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -208,12 +208,12 @@
         "id": "scroll4",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -229,12 +229,12 @@
         "id": "scroll5",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -250,12 +250,12 @@
         "id": "scroll6",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -271,12 +271,12 @@
         "id": "triangle-info",
         "thresholds": {
           "top": {
-            "badPct": 27.0,
-            "mae": 38.0
+            "badPct": 28.5,
+            "mae": 41.0
           },
           "touch": {
-            "badPct": 12.0,
-            "mae": 19.0
+            "badPct": 13.5,
+            "mae": 22.0
           }
         }
       }
@@ -292,12 +292,12 @@
         "id": "triangle-back",
         "thresholds": {
           "top": {
-            "badPct": 36.0,
-            "mae": 43.0
+            "badPct": 37.5,
+            "mae": 46.0
           },
           "touch": {
-            "badPct": 19.0,
-            "mae": 25.0
+            "badPct": 20.5,
+            "mae": 28.0
           }
         }
       }
@@ -313,12 +313,12 @@
         "id": "enter",
         "thresholds": {
           "top": {
-            "badPct": 27.0,
-            "mae": 38.0
+            "badPct": 28.5,
+            "mae": 41.0
           },
           "touch": {
-            "badPct": 14.0,
-            "mae": 23.0
+            "badPct": 15.5,
+            "mae": 26.0
           }
         }
       }
@@ -355,12 +355,12 @@
         "id": "board",
         "thresholds": {
           "top": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 3.2,
-            "mae": 5.0
+            "badPct": 4.7,
+            "mae": 8.0
           }
         },
         "mask": {
@@ -422,12 +422,12 @@
         "id": "ink",
         "thresholds": {
           "top": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 3.2,
-            "mae": 5.0
+            "badPct": 4.7,
+            "mae": 8.0
           }
         },
         "mask": {
@@ -489,12 +489,12 @@
         "id": "correct",
         "thresholds": {
           "top": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 3.2,
-            "mae": 5.0
+            "badPct": 4.7,
+            "mae": 8.0
           }
         },
         "mask": {

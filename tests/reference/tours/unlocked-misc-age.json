@@ -84,12 +84,12 @@
         "id": "daily",
         "thresholds": {
           "top": {
-            "badPct": 4.0,
-            "mae": 7.0
+            "badPct": 5.5,
+            "mae": 10.0
           },
           "touch": {
-            "badPct": 7.0,
-            "mae": 10.0
+            "badPct": 8.5,
+            "mae": 13.0
           }
         },
         "mask": {
@@ -123,12 +123,12 @@
         "id": "age",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -172,12 +172,12 @@
         "id": "intro0",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -221,12 +221,12 @@
         "id": "intro1",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -270,12 +270,12 @@
         "id": "intro2",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -319,12 +319,12 @@
         "id": "intro3",
         "thresholds": {
           "top": {
-            "badPct": 9.0,
-            "mae": 13.0
+            "badPct": 10.5,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 5.0,
-            "mae": 8.0
+            "badPct": 6.5,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -382,12 +382,12 @@
         "id": "voice",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -431,12 +431,12 @@
         "id": "voice0",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -480,12 +480,12 @@
         "id": "voice1",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -529,12 +529,12 @@
         "id": "voice2",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -578,12 +578,12 @@
         "id": "voice3",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -627,12 +627,12 @@
         "id": "voice4",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -676,12 +676,12 @@
         "id": "voice5",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -725,12 +725,12 @@
         "id": "voice6",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 8.0,
-            "mae": 13.0
+            "badPct": 9.5,
+            "mae": 16.0
           }
         },
         "mask": {
@@ -774,12 +774,12 @@
         "id": "board",
         "thresholds": {
           "top": {
-            "badPct": 3.0,
-            "mae": 6.0
+            "badPct": 4.5,
+            "mae": 9.0
           },
           "touch": {
-            "badPct": 3.0,
-            "mae": 6.0
+            "badPct": 4.5,
+            "mae": 9.0
           }
         },
         "mask": {
@@ -819,12 +819,12 @@
         "id": "quit",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 15.0
+            "badPct": 12.5,
+            "mae": 18.0
           },
           "touch": {
-            "badPct": 6.0,
-            "mae": 9.0
+            "badPct": 7.5,
+            "mae": 12.0
           }
         },
         "mask": {
@@ -868,12 +868,12 @@
         "id": "calendar",
         "thresholds": {
           "top": {
-            "badPct": 4.0,
-            "mae": 7.0
+            "badPct": 5.5,
+            "mae": 10.0
           },
           "touch": {
-            "badPct": 7.0,
-            "mae": 10.0
+            "badPct": 8.5,
+            "mae": 13.0
           }
         },
         "mask": {

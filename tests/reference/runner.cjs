@@ -482,8 +482,7 @@ async function seedEjs(page, bytes) {
               }
               await npage.bringToFront();
               await waitNativeChange(npage, beforeN, changeTimeout);
-              const rem = wait - (Date.now() - t0);
-              if (rem > 0) await sleep(rem);
+              if (wait > 0) await sleep(wait);
               lastN = await nativeCanvas(npage);
               await epage.bringToFront();
               lastE = await eCanvas(epage);

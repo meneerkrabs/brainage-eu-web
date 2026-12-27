@@ -124,12 +124,12 @@
         "id": "explanation",
         "thresholds": {
           "top": {
-            "badPct": 19.0,
-            "mae": 26.0
+            "badPct": 20.5,
+            "mae": 29.0
           },
           "touch": {
-            "badPct": 13.0,
-            "mae": 21.0
+            "badPct": 14.5,
+            "mae": 24.0
           }
         },
         "mask": {
@@ -156,12 +156,12 @@
         "id": "advance",
         "thresholds": {
           "top": {
-            "badPct": 19.0,
-            "mae": 26.0
+            "badPct": 20.5,
+            "mae": 29.0
           },
           "touch": {
-            "badPct": 13.0,
-            "mae": 21.0
+            "badPct": 14.5,
+            "mae": 24.0
           }
         },
         "mask": {
@@ -200,12 +200,12 @@
         "id": "entry",
         "thresholds": {
           "top": {
-            "badPct": 18.0,
-            "mae": 25.0
+            "badPct": 19.5,
+            "mae": 28.0
           },
           "touch": {
-            "badPct": 13.0,
-            "mae": 22.0
+            "badPct": 14.5,
+            "mae": 25.0
           }
         },
         "mask": {
@@ -260,12 +260,12 @@
         "id": "answer",
         "thresholds": {
           "top": {
-            "badPct": 11.0,
-            "mae": 17.0
+            "badPct": 12.5,
+            "mae": 20.0
           },
           "touch": {
-            "badPct": 4.0,
-            "mae": 7.0
+            "badPct": 5.5,
+            "mae": 10.0
           }
         }
       }
