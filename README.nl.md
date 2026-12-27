@@ -38,18 +38,24 @@ Upstream `brainage-decomp-web` (24 december 2026) is vastgezet op de Amerikaanse
 - **Front-end:** de poort accepteert de ANDP-header en SHA-256, de UI-teksten noemen de Europese release, en een taalkeuzelijst op het omslagscherm roept vóór de boot de nieuwe `_web_set_language`-export aan.
 - **Titelgraphics:** de EU-achtergrondtegels zijn gesplitst over twee bestanden: `Title_bg_noe_ch.cmp` (64 taalonafhankelijke tegels, op BG-charoffset 0) en `Title_bg_<taal>_ch.cmp` (512 titeltegels, op offset 0x800). ANDE laadde één gecombineerd `Title_bg_ch.cmp` op offset 0, wat met de EU-data een verminkte titel gaf (groene blokken, kapot logo, vuile band). De titelscène laadt nu beide bestanden op de juiste offsets, gebruikt de Nintendo-of-Europe-titelmap `Title_bg_noe_sc.bin` (beide copyrightregels), zet de hoofd-backdrop (paletentry 0) op wit en tilt de 3D-kop in de titel op (`SetPos(0x44, 18)` i.p.v. `SetPos(0x44, 0)`) zodat de kin de eerste copyrightregel niet meer bedekt. Enkele in ANDE hardgecodeerde tekstpaden krijgen via de HLE de EU-taalvariant.
 
+- **Spraakherkenning per taal:** de ANDE-code gebruikt Amerikaanse grammatica's (kleuren, getallen, begroetingen) die niet passen bij de Britse/EU-modellen; mode 0 (Word Colour) faalde daardoor op het compileren van de grammatica, waarna `MicRec_Stop` oneindig op `cbDone` wachtte bij het verlaten van het uitlegscherm. De poort gebruikt nu de EU-grammaticalijsten per taal (kleuren, getallen 0-10 en begroetingen; Nederlands fonetisch via het Britse model) en `MicRec_Stop` wacht niet meer op een callback die nooit komt.
+- **Word Colour (Stroop):** de scène laadt de taalonafhankelijke `CalculationR_ch.cmp`-achtergrond in plaats van de `_<taal>_ch`-variant van de rekenoefening; dat herstelt de witte achtergrond en de gekleurde woorden.
+- **Download Play (Descarga DS):** de titel zet `g_KawashimaHostSpecialFlag` op 1, zodat scène 8 de EU-assetgroep `Com_HomeR_EU_*.cmp` + `Com_HomeR_EU.NCER/NANR` gebruikt. De taaltag-regel laat `Com_HomeR_EU_ch.cmp` (de basistilebank met de grijze schaduwtegels) ongemoeid. Zonder deze twee punten passen spritecellen en tilebanken niet bij elkaar en verschijnen zwarte fragmenten onder de kaarten.
+
 ## Geverifieerd
 
-Getest op de schone build (headless Chrome via Playwright) op 26 december 2026:
+Getest op de schone build (headless Chrome via Playwright) op 27 december 2026:
 
 - **Titelscherm (alle talen):** schone EU-titel: oranje bovenbalk, witte achtergrond, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D-hoofd van Dr Kawashima, en beide copyrightregels "© 2005 - 2006 Nintendo" en "© 2006 NIKOLI Co.,Ltd." met de kop vrij van de tekst.
 
 - **Directe start:** `?lang=nl&rom=<CORS-URL>` startte de Nederlandse titel met beide copyrightregels en de kop vrij van de tekst, zonder klikken; `?lang=fr` kiest Frans vooraf in de gewone bestandskiezer-flow.
 - **English:** start naar het Europese titelscherm *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" met het EU-menu; Quick Play toont de EU-tekst "This is Quick Play mode..."; Quick Play -> Quick Training -> vraag naar schrijfhand ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
+- **English (Word Colour):** Quick Play -> Quick Brain Age Check -> zeven uitlegpagina's -> "Press here to start": de test start zonder freeze; het gekleurde woord ("Blue" in zwart, eerder "Black" in rood) staat schoon op wit en het touchscherm toont alleen de "Quit"-knop.
+- **Español (Descarga DS):** titel en menu in het Spaans; Descarga DS toont de drie kaarten "Cálculo 30: Duelo", "Demo" en "Descargar sudoku" met iconen, groene randen en gladde grijze schaduwen, zonder zwarte banden of afgesneden tekst.
 - **Nederlands:** titelscherm "Hoe oud is uw brein?" met menu "Demoversie / Dagelijkse training / Sudoku / Download"; de Quick Play-intro toont de Nederlandse tekst "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (uit `msg_normal_d.bmg`), touchknoppen "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
 - **Français:** het "Version Démo"-scherm en de knoppen "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
 
-Nog niet volledig doorlopen: elke trainingsoefening, de hersenleeftijdstest, save-/profielgegevens, Sudoku, Download/draadloos en microfoonherkenning per taal. Bekende onschuldige missers: drie animatiebestanden die tijdens de boot bij naam worden gevraagd (`MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`) bestaan niet op de EU-schijf; het spel loopt verder.
+Nog niet volledig doorlopen: de overige onderdelen van de hersenleeftijdstest, alle trainingsoefeningen, save-/profielgegevens, Sudoku, draadloos spelen en echte microfooninvoer per taal. Bekende onschuldige missers: drie animatiebestanden die tijdens de boot bij naam worden gevraagd (`MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`) bestaan niet op de EU-schijf; het spel loopt verder.
 
 ## Waarom de EU-ROM niet zomaar in de US-WASM past
 

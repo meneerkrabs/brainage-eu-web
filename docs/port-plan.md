@@ -54,7 +54,7 @@ CI: `.github/workflows/ci.yml` runs `wasm-repro` (fresh build from upstream + pa
 
 URL parameters: `index.html?lang=<nl|en|fr|de|es|it|id>&rom=<CORS URL to .nds>` preselects the locale and fetches/boots the ROM through the normal SHA-256 gate (`main.js` `parseEuLanguageParam`, `handleRomUrl`, run before the cached-ROM auto-boot).
 
-## Verified on the clean build (26 Dec 2026)
+## Verified on the clean build (27 Dec 2026)
 
 - English (id 2): EU title logo "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", EU menu Quick Play / Daily Training / Sudoku / Download; Quick Play shows "This is Quick Play mode..."; Quick Training -> "Which hand do you use to write?" (Left/Right) -> explanation pages.
 - Nederlands (id 1): title "Hoe oud is uw brein?", menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play page "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." with buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
@@ -62,6 +62,28 @@ URL parameters: `index.html?lang=<nl|en|fr|de|es|it|id>&rom=<CORS URL to .nds>` 
 - Three missing file requests during boot remain: `MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`. They are rejected gracefully; no scene load failed and the 3D head still renders from the loaded model NARC. The EU disc apparently lacks those transition animations.
 
 Not exercised end to end: every exercise, brain-age check flow, save/profile creation, Sudoku, Download/wireless, microphone recognition in each language, long sessions. The native port is the ANDE code base plus the patches above; any ANDP ARM9-only gameplay differences outside the tested paths could still surface.
+
+## EU ASR grammars and Word Colour
+
+`Asr_StartRecognition` builds its grammar from a per-mode string table. The ANDE build's tables are US English phoneme spellings; fed to the EU British model, mode 0 (Word Colour colours) fails to compile (`Asri_CompileWordGraph` returns 0 for a word such as `#blu`), `Asr_StartRecognition` returns -6, `MicRec_Start` still sets `running = 1`, and `MicRec_Stop` later spins forever on `cbDone`. That was the freeze after "Press here to start" in Quick Brain Age Check.
+
+The port adds the EU grammar string tables and per-entry ids (extracted from ANDP ARM9 pointer tables) to `mic_rec_engine.c` for all six languages. Mode 0 = colours (blue/red/yellow/black answer ids 1..4), mode 1 = numbers 0-10, mode 2 = greetings (4 ids). Dutch has no ASR model; its tables use British phoneme spellings (`#blaU`, `#OUt`, ... and phonetic number spellings). `MicRec_SetMode` picks the table for `g_eu_language`. In addition `MicRec_Stop` no longer spins on `cbDone` because the HLE stop path is synchronous: when a session is active the callback already fired inside `Asr_StopRecognition`, otherwise there is nothing to wait for.
+
+Two visual fixes belong to Word Colour:
+
+- `CalculationR_ch.cmp` is the language-neutral white board for the Stroop scene; the `_<lang>_ch` variants are the calculation exercise art. `try_eu_lang_path` keeps `CalculationR_ch.cmp` unremapped.
+- The scene's palette slot 0 is a dark colour in the EU palette; the title code (and this scene through the shared reset) sets the white backdrop.
+
+After these changes Quick Brain Age Check reaches the actual Word Colour test: top screen shows a single large coloured word on white (e.g. "Blue" in black), touch shows only "Quit". Verified 27 Dec 2026.
+
+## Download Play (Descarga DS) asset branch
+
+Scene 8 (`SCENE_WIRELESS_MENU`) has two asset branches in the decompiled code, selected by `g_KawashimaHostSpecialFlag`:
+
+- 0: US pack, `Com_HomeR_US_ch.cmp` + `Com_HomeR_US.NCER/.NANR`, two buttons.
+- 1: EU pack, `Com_HomeR_EU_ch.cmp` + `Com_HomeR_EU_<lang>_ch.cmp` + `Com_HomeR_EU.NCER/.NANR`, three buttons.
+
+The title scene originally reset the flag to 0, so the ANDE code loaded US assets against EU files. The EU build sets it to 1 in title init. `Com_HomeR_EU_ch.cmp` is a base tile bank (160 tiles) holding the flat grey shadow tiles (tile 44 is colour index 11 throughout; rows at +32 update in 2D OBJ mapping) and must not be locale-remapped. The generic `_ch.` insertion rule used to rewrite it to `Com_HomeR_EU_<lang>_ch.cmp`, overwriting the base bank with the localised card art; that is what produced the black dashed strips under the three cards. `try_eu_lang_path` now skips insertion when the tag before `_ch.` is an uppercase token such as `_EU` (`upper_tag`). Result: three rounded cards, Cálculo 30: Duelo / Demo / Descargar sudoku, with flat grey shadows; top screen message stays clean. Verified in Spanish on 27 Dec 2026.
 
 ## Build
 

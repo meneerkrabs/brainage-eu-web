@@ -1,7 +1,32 @@
+diff --git a/src/decomp/game/hwr_mgr_and_mic_rec.c b/src/decomp/game/hwr_mgr_and_mic_rec.c
+index 2c0d769..f0b9017 100644
+--- a/src/decomp/game/hwr_mgr_and_mic_rec.c
++++ b/src/decomp/game/hwr_mgr_and_mic_rec.c
+@@ -52,8 +52,9 @@ s32 MicRec_Stop(MicRec *r) {
+     if (r->running) {
+         r->running = 0;
+         Asr_StopRecognition();
+-        while (r->cbDone == 0) {
+-        }
++        /* HLE stops recognition synchronously (and calls the callback when a
++         * session was active). Do not spin if recognition never started because
++         * a grammar failed to compile. */
+         ret = 1;
+     }
+     return ret;
 diff --git a/src/decomp/game/kawashima_scene_init.c b/src/decomp/game/kawashima_scene_init.c
-index b8b6d54..dc2406e 100644
+index b8b6d54..03e15d0 100644
 --- a/src/decomp/game/kawashima_scene_init.c
 +++ b/src/decomp/game/kawashima_scene_init.c
+@@ -226,7 +226,7 @@ void KawashimaScene_InitScene(GameScene5AFEC *self, s32 mode) {
+     switch (self->fea0) {
+     case 3: {
+         void *p;
+-        g_KawashimaHostSpecialFlag = 0;
++        g_KawashimaHostSpecialFlag = 1; /* EU release: Download Play uses the EU asset pack */
+         g_AppMode = APP_MODE_TITLE;
+         g_PlayMode = PLAY_MODE_NONE;
+         Gfx_ResetDisplayMode(3);
 @@ -249,9 +249,14 @@ void KawashimaScene_InitScene(GameScene5AFEC *self, s32 mode) {
          REG_DISPCNT_SUB &= ~0x00300010;
          REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x104;
@@ -88,7 +113,7 @@ index 189fd1e..c639cdf 100644
 +    return g_eu_language;
  }
 diff --git a/src/decomp/game/mic_rec_engine.c b/src/decomp/game/mic_rec_engine.c
-index a40be86..7d2f609 100644
+index a40be86..c32411a 100644
 --- a/src/decomp/game/mic_rec_engine.c
 +++ b/src/decomp/game/mic_rec_engine.c
 @@ -41,6 +41,17 @@ extern int Asr_FinalizeEngine(void *p);
@@ -118,8 +143,132 @@ index a40be86..7d2f609 100644
      }
      return s;
  }
+@@ -105,6 +116,75 @@ MicRec *MicRec_Destroy(MicRec *s) {
+     return s;
+ }
+ 
++static const char *const eu_col_en_s[] = { "blue", "#blU", "#blUU", "bloo", "red", "yellow", "black", "bla", 0 };
++static const s32 eu_col_en_id[] = { 1, 1, 1, 1, 2, 3, 4, 4 };
++static const char *const eu_col_nl_s[] = { "#blaU", "#OUt", "#ROU", "#Ro:t", "#RaUt", "#hEl", "#he:l", "#hEUl", "#zvat", "#svat", 0 };
++static const s32 eu_col_nl_id[] = { 1, 2, 2, 2, 2, 3, 3, 3, 4, 4 };
++static const char *const eu_col_fr_s[] = { "bleu", "#bl@", "#b@l@", "#b@l9", "#b9l@", "#b9l9", "rouge", "jaune", "noir", 0 };
++static const s32 eu_col_fr_id[] = { 1, 1, 1, 1, 1, 1, 2, 3, 4 };
++static const char *const eu_col_es_s[] = { "azul", "rojo", "amarillo", "negro", "#suegro", "#alegro", "#megro", "#migro", "#nekro", "#nigro", "#nikro", 0 };
++static const s32 eu_col_es_id[] = { 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4 };
++static const char *const eu_col_de_s[] = { "blau", "rot", "#Ro:t", "#ROt", "#Ro:@t", "#xo:t", "gelb", "schwarz", "#Sva:ts", "#Svats", 0 };
++static const s32 eu_col_de_id[] = { 1, 2, 2, 2, 2, 2, 3, 4, 4, 4 };
++static const char *const eu_col_it_s[] = { "blu", "rosso", "#rosso", "#rOsso", "#roSSo", "#rOSSo", "#rrosso", "#rrOsso", "#rroSSo", "#losso", "#lOsso", "#loSSo", "#lOSSo", "#llosso", "#llOsso", "#lloSSo", "#vosso", "#vOsso", "#voSSo", "#vOSSo", "#vvosso", "#vvOsso", "#vvoSSo", "giallo", "nero", 0 };
++static const s32 eu_col_it_id[] = { 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4 };
++static const char *const eu_num_en_s[] = { "zero", "one", "two", "#tju:", "#t@U", "#du:", "#d@U", "three", "four", "five", "six", "seven", "eight", "nine", "ten", 0 };
++static const s32 eu_num_en_id[] = { 0, 1, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++static const char *const eu_num_nl_s[] = { "#n@l", "#nU", "#nUl", "#nu:l", "#n2:Ul", "#EIn", "#tUe:", "#tve:", "#tve:I", "#tvE", "#dRi:", "#dRI", "#dI", "#dRRi:", "#dRe:", "#dIRi:", "#dURI", "#dIlI", "#dRe:I", "#vi:R", "#fi:R", "#fi:", "#vi:R@", "#vi:@", "#fi:R@", "#fi:@", "#vaIf", "#faIf", "#va:If", "#fa:If", "#ve:If", "#fe:If", "#zEs", "#z9s", "#ze:s", "#ze:vYn", "#se:vYn", "#ze:fYn", "#se:fYn", "#z2:v@n", "#z2:v@", "#s2:v@n", "#s2:v@", "#ze:vY", "#se:vY", "#ze:fY", "#se:fY", "#axt", "#a:xt", "#ne:h@", "#ti:n", 0 };
++static const s32 eu_num_nl_id[] = { 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 9, 10 };
++static const char *const eu_num_fr_s[] = { "z\xe9ro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", 0 };
++static const s32 eu_num_fr_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++static const char *const eu_num_es_s[] = { "cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", 0 };
++static const s32 eu_num_es_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++static const char *const eu_num_de_s[] = { "null", "eins", "zwei", "drei", "vier", "funf", "sechs", "sieben", "acht", "neun", "zehn", 0 };
++static const s32 eu_num_de_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++static const char *const eu_num_it_s[] = { "zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", 0 };
++static const s32 eu_num_it_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++static const char *const eu_greet_en_s[] = { "doctor kawashima", "doctor", "kawashima", "glasses glasses", 0 };
++static const s32 eu_greet_en_id[] = { 1, 2, 3, 4 };
++static const char *const eu_greet_nl_s[] = { "#dOktORka:Ua:si:ma:", "#dOktOR", "#ka:Ua:si:ma:", "#bRIli:", 0 };
++static const s32 eu_greet_nl_id[] = { 1, 2, 3, 4 };
++static const char *const eu_greet_fr_s[] = { "docteur kawashima", "docteur", "kawashima", "Lunettes lunettes", 0 };
++static const s32 eu_greet_fr_id[] = { 1, 2, 3, 4 };
++static const char *const eu_greet_es_s[] = { "doctor kawashima", "doctor", "kawashima", "gafotas", 0 };
++static const s32 eu_greet_es_id[] = { 1, 2, 3, 4 };
++static const char *const eu_greet_de_s[] = { "doktor kawashima", "herr doktor", "kawashima", "Brillenschlange", 0 };
++static const s32 eu_greet_de_id[] = { 1, 2, 3, 4 };
++static const char *const eu_greet_it_s[] = { "dottor kawashima", "dottore", "kawashima", "Occhiali occhiali", 0 };
++static const s32 eu_greet_it_id[] = { 1, 2, 3, 4 };
++
++static const char *const *eu_grammar_str(s32 lang, s32 mode, const s32 **ids) {
++    switch (mode) {
++    case 0:
++        switch (lang) {
++        case 1: *ids = eu_col_nl_id; return eu_col_nl_s;
++        case 4: *ids = eu_col_fr_id; return eu_col_fr_s;
++        case 5: *ids = eu_col_es_id; return eu_col_es_s;
++        case 6: *ids = eu_col_de_id; return eu_col_de_s;
++        case 7: *ids = eu_col_it_id; return eu_col_it_s;
++        default: *ids = eu_col_en_id; return eu_col_en_s;
++        }
++    case 1:
++        switch (lang) {
++        case 1: *ids = eu_num_nl_id; return eu_num_nl_s;
++        case 4: *ids = eu_num_fr_id; return eu_num_fr_s;
++        case 5: *ids = eu_num_es_id; return eu_num_es_s;
++        case 6: *ids = eu_num_de_id; return eu_num_de_s;
++        case 7: *ids = eu_num_it_id; return eu_num_it_s;
++        default: *ids = eu_num_en_id; return eu_num_en_s;
++        }
++    default:
++        switch (lang) {
++        case 1: *ids = eu_greet_nl_id; return eu_greet_nl_s;
++        case 4: *ids = eu_greet_fr_id; return eu_greet_fr_s;
++        case 5: *ids = eu_greet_es_id; return eu_greet_es_s;
++        case 6: *ids = eu_greet_de_id; return eu_greet_de_s;
++        case 7: *ids = eu_greet_it_id; return eu_greet_it_s;
++        default: *ids = eu_greet_en_id; return eu_greet_en_s;
++        }
++    }
++}
++
+ void MicRec_SetMode(MicRec *s, s32 mode) {
+     s->mode = mode;
+     s->target = -1;
+@@ -121,10 +201,11 @@ void MicRec_SetMode(MicRec *s, s32 mode) {
+     case 0: {
+         char *p = s->grammar;
+         s32 i = 0;
+-        s->strTbl = 0;
+-        s->idTbl = 0;
+-        s->strTbl = data_020cc798;
+-        s->idTbl = data_020c6990;
++        {
++            const s32 *eu_ids = 0;
++            s->strTbl = eu_grammar_str(g_eu_language, 0, &eu_ids);
++            s->idTbl = eu_ids;
++        }
+         while (s->strTbl[i] != 0) {
+             p += sprintf(p, data_020cc80c, i + 1, s->strTbl[i]) + 1;
+             s->f2e++;
+@@ -141,10 +222,11 @@ void MicRec_SetMode(MicRec *s, s32 mode) {
+     case 1: {
+         char *p = s->grammar;
+         s32 i = 0;
+-        s->strTbl = 0;
+-        s->idTbl = 0;
+-        s->strTbl = data_020cc768;
+-        s->idTbl = data_020c6964;
++        {
++            const s32 *eu_ids = 0;
++            s->strTbl = eu_grammar_str(g_eu_language, 1, &eu_ids);
++            s->idTbl = eu_ids;
++        }
+         while (s->strTbl[i] != 0) {
+             p += sprintf(p, data_020cc818, i + 1, s->strTbl[i]) + 1;
+             s->f2e++;
+@@ -161,9 +243,12 @@ void MicRec_SetMode(MicRec *s, s32 mode) {
+     case 2: {
+         char *p = s->grammar;
+         s32 i = 0;
+-        s->strTbl = 0;
+-        s->strTbl = data_020cc73c;
+-        s->idTbl = data_020c693c;
++        {
++            const s32 *eu_ids = 0;
++            s->strTbl = 0;
++            s->strTbl = eu_grammar_str(g_eu_language, 2, &eu_ids);
++            s->idTbl = eu_ids;
++        }
+         while (s->strTbl[i] != 0) {
+             p += sprintf(p, data_020cc824, i + 1, s->strTbl[i]) + 1;
+             s->f2e++;
 diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
-index deb1dc5..40e5843 100644
+index deb1dc5..9d1d638 100644
 --- a/src/platform/hle/hle_fs.c
 +++ b/src/platform/hle/hle_fs.c
 @@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
@@ -196,7 +345,7 @@ index deb1dc5..40e5843 100644
  const char *hle_fs_get_recent_path(uint32_t idx) {
      uint32_t total = hle_fs_get_recent_count();
      if (idx >= total) {
-@@ -326,6 +386,114 @@ void FS_InitFile(void *file_ctx) {
+@@ -326,6 +386,126 @@ void FS_InitFile(void *file_ctx) {
      }
  }
  
@@ -204,6 +353,7 @@ index deb1dc5..40e5843 100644
 +/* EU/ANDP locale-aware path remapping (see locale_get_language.c). */
 +extern int g_eu_language;
 +extern int sprintf(char *, const char *, ...);
++extern int strcmp(const char *, const char *);
 +
 +static int eu_locale_char(void) {
 +    switch (g_eu_language) {
@@ -237,6 +387,13 @@ index deb1dc5..40e5843 100644
 +    size_t o = 0, i = 0;
 +    int changed = 0;
 +    size_t lr = strlen(rel);
++
++    /* The EU Stroop scene loads the language-neutral CalculationR background
++     * (clean white board); the _<lang>_ch variants belong to the calculation game. */
++    if (lr == sizeof("/data/Calculation/CalculationR_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Calculation/CalculationR_ch.cmp", lr) == 0) {
++        return 0;
++    }
 +
 +    while (i < lr) {
 +        if (i + sizeof(asr_from) - 1 <= lr && memcmp(rel + i, asr_from, sizeof(asr_from) - 1) == 0) {
@@ -291,8 +448,12 @@ index deb1dc5..40e5843 100644
 +                prev_ok = (i == 0);
 +            }
 +            (void)prev_ok;
-+            /* Only insert when the token is not already part of _<lang>_ch. */
-+            if (!(i >= 2 && rel[i - 2] == '_' && (rel[i - 1] == 'd' || rel[i - 1] == 'e' || rel[i - 1] == 'f' ||
++            /* Only insert when the token is not already part of _<lang>_ch,
++             * and leave explicit base assets such as Com_HomeR_EU_ch.cmp alone. */
++            int upper_tag = (i >= 3 && rel[i - 3] == '_' &&
++                             rel[i - 2] >= 'A' && rel[i - 2] <= 'Z' &&
++                             rel[i - 1] >= 'A' && rel[i - 1] <= 'Z');
++            if (!upper_tag && !(i >= 2 && rel[i - 2] == '_' && (rel[i - 1] == 'd' || rel[i - 1] == 'e' || rel[i - 1] == 'f' ||
 +                  rel[i - 1] == 'g' || rel[i - 1] == 'i' || rel[i - 1] == 's'))) {
 +                if (o + 6 >= out_sz) return 0;
 +                out[o++] = '_'; out[o++] = c;
@@ -311,7 +472,7 @@ index deb1dc5..40e5843 100644
  int32_t FS_OpenFile(void *file_ctx, const char *path) {
      uint32_t *words = (uint32_t *)file_ctx;
      const NitroFsArchive *arc = &g_rom_arc;
-@@ -367,15 +535,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+@@ -367,15 +547,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
          return 0;
      }
  
@@ -350,26 +511,27 @@ index deb1dc5..40e5843 100644
  }
  
 diff --git a/src/platform/web_main.c b/src/platform/web_main.c
-index 16eb4ef..6610a43 100644
+index 16eb4ef..de97af9 100644
 --- a/src/platform/web_main.c
 +++ b/src/platform/web_main.c
-@@ -118,6 +118,17 @@ WEB_EXPORT int web_audio_count_playing_seqarc(int arc_no, int idx) {
-     return audio_sdat_count_playing_seqarc(arc_no, idx);
- }
+@@ -202,6 +202,18 @@ WEB_EXPORT uint8_t *web_get_fb_main_ptr(void) { return g_fb_main; }
+ WEB_EXPORT uint8_t *web_get_fb_sub_ptr(void)  { return g_fb_sub; }
+ WEB_EXPORT uint32_t web_get_fb_size(void)     { return NDS_FB_BYTES; }
  
 +extern int g_eu_language;
++
++/* EU/ANDP: called by the web shell before boot to select one of the six
++ * European languages: 1 NL, 2 EN (UK), 4 FR, 5 ES, 6 DE, 7 IT. */
 +WEB_EXPORT void web_set_language(int lang) {
-+    /* European release language ids: 1 Dutch, 2 English (UK), 4 French,
-+     * 5 Spanish, 6 German, 7 Italian. */
-+    if (lang == 1 || lang == 2 || lang == 4 || lang == 5 || lang == 6 || lang == 7) {
-+        g_eu_language = lang;
-+    } else {
-+        g_eu_language = 2;
-+    }
++    g_eu_language = lang;
 +}
 +
- WEB_EXPORT void web_set_mic_enabled(int enabled) {
-     hle_mic_set_enabled(enabled);
++
++
++
++
+ WEB_EXPORT uint32_t web_get_fs_file_count(void) {
+     return hle_fs_get_file_count();
  }
 diff --git a/web/index.html b/web/index.html
 index 58c61c5..00a5d13 100644

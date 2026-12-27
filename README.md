@@ -38,18 +38,24 @@ The upstream `brainage-decomp-web` (24 December 2026) hardcodes the USA `ANDE` r
 - **Front-end:** the gate accepts the ANDP header and SHA-256, the UI text names the European release, and a language picker on the cover screen calls the new `_web_set_language` export before boot.
 - **Title graphics:** the EU backdrop tiles are split over two files: `Title_bg_noe_ch.cmp` (64 language-neutral tiles, at BG char offset 0) and `Title_bg_<lang>_ch.cmp` (512 title tiles, at offset 0x800). ANDE loaded one combined `Title_bg_ch.cmp` at offset 0, which produced a garbled title (green blocks, broken logo, garbage strip) when fed the EU data. The title scene now loads both files at the right offsets, uses the Nintendo-of-Europe title map `Title_bg_noe_sc.bin` (both copyright lines), sets the main backdrop (palette entry 0) to white, and lifts the 3D head's title frustum (`SetPos(0x44, 18)` instead of `SetPos(0x44, 0)`) so the chin no longer covers the first copyright line. Some ANDE-data string paths also get the EU language variant via the HLE.
 
+- **Per-language speech recognition:** the ANDE code ships US English grammars (colours, numbers, greetings) that do not compile against the British/EU ASR models. Mode 0 (Word Colour) failed grammar compilation, after which `MicRec_Stop` waited forever on `cbDone` when leaving the explanation scene. The port now uses the EU grammar lists per language (colours, numbers 0-10 and greetings; Dutch via phonetic spellings for the British model) and `MicRec_Stop` no longer waits for a callback that never arrives.
+- **Word Colour (Stroop):** the scene loads the language-neutral `CalculationR_ch.cmp` background (not the calculation exercise's `_<lang>_ch` variant), restoring the white board and coloured words.
+- **Download Play (Descarga DS):** the title now sets `g_KawashimaHostSpecialFlag` to 1, so scene 8 uses the EU asset pack `Com_HomeR_EU_*.cmp` plus `Com_HomeR_EU.NCER/NANR`. The language-tag rule leaves the base `Com_HomeR_EU_ch.cmp` tile bank (the grey shadow tiles) untouched. Without these two changes the sprite cells and tile banks do not match and black fragments appear under the cards.
+
 ## Verified
 
-Tested on the clean build (headless Chrome via Playwright) on 26 December 2026:
+Tested on the clean build (headless Chrome via Playwright) on 27 December 2026:
 
 - **Title screen (all languages):** clean EU title: orange top bar, white background, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D Dr Kawashima head, and both copyright lines "© 2005 - 2006 Nintendo" and "© 2006 NIKOLI Co.,Ltd." with the head clear of the text.
 
 - **Direct start:** `?lang=nl&rom=<CORS URL>` booted the Dutch title with both copyright lines and the head clear of the text, without any clicks; `?lang=fr` preselects French on the normal file-picker flow.
 - **English:** boots to the European title screen *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" with the EU menu; Quick Play opens the EU text "This is Quick Play mode..."; Quick Play -> Quick Training -> handedness question ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
+- **English (Word Colour):** Quick Play -> Quick Brain Age Check -> seven explanation pages -> "Press here to start": the test starts without freezing; the coloured word ("Blue" in black, earlier "Black" in red) renders cleanly on white, and the touch screen shows only the "Quit" button.
+- **Español (Descarga DS):** Spanish title and menu; Descarga DS shows the three cards "Cálculo 30: Duelo", "Demo" and "Descargar sudoku" with icons, green borders and smooth grey drop shadows, with no black bands or clipped text.
 - **Nederlands:** title screen "Hoe oud is uw brein?" with menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play intro shows the Dutch text "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (loaded from `msg_normal_d.bmg`), touch buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
 - **Français:** "Version Démo" screen and buttons "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
 
-Not yet exercised end to end: every training exercise, brain-age check flow, save/profile data, Sudoku, Download/wireless, and microphone recognition on each language. Known harmless misses: three animation files requested by name during boot (`MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`) do not exist on the EU disc; the game continues.
+Not yet exercised end to end: the remaining brain-age check tests, every training exercise, save/profile data, Sudoku, actual wireless play, and live microphone input on each language. Known harmless misses: three animation files requested by name during boot (`MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`) do not exist on the EU disc; the game continues.
 
 ## Why the EU ROM cannot simply be dropped into the US WASM
 
