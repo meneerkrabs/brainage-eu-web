@@ -2,28 +2,41 @@
 
 **English** · [Nederlands](README.nl.md)
 
-Research, tooling and a playable browser build for the European Nintendo DS release of *Dr Kawashima's Brain Training: How Old Is Your Brain?* (PAL, game code `ANDP`).
+A **native browser port** of the European Nintendo DS release of *Dr Kawashima's Brain Training: How Old Is Your Brain?* (PAL, game code `ANDP`), built from the decompiled C of the USA `ANDE` release and adapted to the European ROM.
 
 ## Play in the browser
 
 **https://meneerkrabs.github.io/brainage-eu-web/**
 
-Load your own European `.nds` dump (game code `ANDP`) and play. The page runs the ROM in an EmulatorJS / DeSmuME WebAssembly core ([`index.html`](index.html)); your file stays in the browser and all six languages of the European release work. After picking a language, press **Rotate 90°** for the game's book layout.
+1. Choose the game language: **English, Nederlands, Français, Deutsch, Español, Italiano**.
+2. Load your own European `.nds` dump (game code `ANDP`, SHA-1 `a4c8b20886cbfc44311658b97aeb23b407f7aba2`). The ROM stays in this browser tab and is never uploaded.
+3. Play. The title screen is the European menu (Quick Play / Demoversie, Daily Training / Dagelijkse training, Sudoku, Download).
 
-Verified on the live page: the European language picker shows all six languages; choosing **English** reaches the European title screen and its menu (Quick Play, Daily Training, Sudoku, Download); choosing **Nederlands** reaches the Dutch health-and-safety warning and its touch prompt.
+This is not an emulator: there is no DS CPU or cartridge-bus emulation. The game code is the decompiled C compiled to WebAssembly, the same native-port architecture as the upstream USA `brainage-decomp-web`, with the platform HLE layer supplying 2D/3D video, SDAT audio, input, mic/ASR and a NitroFS file reader that mounts your own ROM.
 
-This player is emulator-based, not the native decompilation port this repo started on. The native route is unfinished: the USA (`ANDE`) decompiled game code boots the European (`ANDP`) ROM to the US title screen and reacts to touch, but hangs when a mode starts, and the EU language-select code has no equivalent in the ANDE decomp. See [`docs/port-plan.md`](docs/port-plan.md) for what was tried and [`docs/analysis.md`](docs/analysis.md) for the ROM measurements. The sections below describe that research.
+**Controls:** the mouse or a finger acts as the stylus on the touch page. Keyboard: arrows = D-pad, `Z` = A, `X` = B, `Q`/`W` = L/R, `Enter` = Start, `Shift` = Select, `S`/`A` = X/Y. Brain Training is played holding the DS like a book; the shell renders the two screens side by side (book-right by default; switch layout in Settings).
+
+## What the native ANDP build changes
+
+The upstream `brainage-decomp-web` (24 December 2026) hardcodes the USA `ANDE` release: its ARM9 C, `.data`/`.rodata`, relocations, ASR language and front-end gates. The European `ANDP` ROM is a different ARM9 build with six language packs. The port in this repo is the upstream engine plus these changes (source diff in [`patches/andp-native.patch`](patches/andp-native.patch), details in [`docs/port-plan.md`](docs/port-plan.md)):
+
+- **ARM7:** the ANDP ARM7 stored binary is byte-identical to ANDE (`abef0964...`), so all 846 ARM7 functions carry over unchanged.
+- **ASR language model:** the ANDE code asks for `data/ASR/English` with engine mode 3 (US English). ANDP ships British, French, German, Italian and Spanish models; that mismatch made `Asr_InitEngine` fail, which made leaving the title screen hang in `MicRec_Stop` (its `cbDone` wait never got a callback). The port passes the selected EU language id to `Asr_InitEngine` (British = 2, French = 4, Spanish = 5, German = 6, Italian = 7; Dutch has no ASR model and uses British), and remaps the hardcoded `data/ASR/English/` requests to the right language folder.
+- **Locale hooks:** in the ANDE decomp `Locale_GetLanguage()` was a stub returning 0 and `Locale_FormatAssetPath()` always formatted the character `e`. They now use the EU language ids (1 Dutch, 2 English UK, 4 French, 5 Spanish, 6 German, 7 Italian) and format the matching `d/e/f/g/i/s` suffix.
+- **Language-aware file paths:** hardcoded English suffixes and names in the ANDE code (`_e_ch.cmp`, `_e.bmg`, `_e_sc.bin`, `_e.dat`, `_US_`, plain `_ch.cmp`/`_sc.bin`, `r_syllables_us.dat`) now resolve to the selected language variant in the ANDP NitroFS when it exists. Six ANDE-only paths are aliased to their `_e` equivalents.
+- **Front-end:** the gate accepts the ANDP header and SHA-256, the UI text names the European release, and a language picker on the cover screen calls the new `_web_set_language` export before boot.
+
+## Verified
+
+Tested on the clean build (headless Chrome via Playwright) on 26 December 2026:
+
+- **English:** boots to the European title screen *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" with the EU menu; Quick Play opens the EU text "This is Quick Play mode..."; Quick Play -> Quick Training -> handedness question ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
+- **Nederlands:** title screen "Hoe oud is uw brein?" with menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play intro shows the Dutch text "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (loaded from `msg_normal_d.bmg`), touch buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
+- **Français:** "Version Démo" screen and buttons "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
+
+Not yet exercised end to end: every training exercise, brain-age check flow, save/profile data, Sudoku, Download/wireless, and microphone recognition on each language. Known harmless misses: three animation files requested by name during boot (`MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`) do not exist on the EU disc; the game continues.
 
 ## Why the EU ROM cannot simply be dropped into the US WASM
-
-Upstream (24-25 December 2026) publishes:
-
-- [`brainage-decomp`](https://github.com/rustygraham/brainage-decomp): a matching decompilation of *Brain Age: Train Your Brain in Minutes a Day!* (USA Rev 1, game code `ANDE`), 2,988 ARM9 + 846 ARM7 functions.
-- [`brainage-decomp-web`](https://github.com/rustygraham/brainage-decomp-web) and [`brainage-decomp-multiplayer`](https://github.com/rustygraham/brainage-decomp-multiplayer): bring-your-own-ROM WebAssembly ports that compile that decompiled C and the ANDE data sections to wasm32. Your own ANDE USA Rev 1 `.nds` supplies the NitroFS assets and the 256 KiB SRAM; the HLE NitroFS reader parses FNT/FAT from the mounted ROM at runtime.
-
-So the WASM does not execute ARM machine code from the cartridge. It executes C compiled from the ANDE decompilation, plus `.data`/`.rodata` and pointer relocations generated from the ANDE build. The platform layer (2D/3D PPU, SDAT audio, HLE OS/CARD/input/mic/ASR and the generic NitroFS reader) is game-agnostic, but the game code and data are pinned to ANDE. The front-end additionally knows ANDP and rejects it (`web/nds-header.js`), and a SHA-256 gate accepts only the ANDE USA Rev 1 ROM (`web/main.js`).
-
-## Verified findings on the European ANDP ROM
 
 Measured with [`tools/analyze_rom.py`](tools/analyze_rom.py); details in [`docs/analysis.md`](docs/analysis.md) and [`reports/andp-analysis.json`](reports/andp-analysis.json). No ROM is included in this repository.
 
@@ -35,36 +48,31 @@ Measured with [`tools/analyze_rom.py`](tools/analyze_rom.py); details in [`docs/
 | NitroFS files | 572 | 998 |
 | NitroFS payload | 6,976,591 B | 12,083,731 B |
 
-- **ARM7 is byte-identical.** The ANDP ARM7 stored binary has SHA-256 `abef0964e4dde0ad115b814ff5b31a3e748c48691bed8cd4e910bb709069b931`, the same hash that upstream `BUILDING.md` lists for the ANDE ARM7. All 846 ARM7 functions carry over unchanged.
-- **ARM9 differs.** The ANDP ARM9 has SHA-256 `d765014178b3a7df65ad17dfa39c3958ec2b7d5b4266d90a1d4c5ed5eca4eb16` and is 13,792 bytes larger. Of the 2,977 main-RAM ANDE ARM9 functions that can be compared, **582 are byte-identical at the same address** (72,814 bytes; 567 library functions and 15 runtime/exception functions that live in game source files). The identical region ends at `0x0202583c`; above that address no ANDE function matches at its old address. A whole-image 4-byte-aligned scan for the sampled `Calc_*` functions found no identical copy elsewhere either. Caveat: ANDE code embeds absolute data addresses in literal pools, so bytes can differ even when the source is the same. 582 is a lower bound on unchanged code, not a function-level diff.
-- **NitroFS grew by 426 files.** 558 paths are shared: 474 identical, 84 changed. 440 files exist only in ANDP, 14 only in ANDE. ANDP adds the language packs: per-language assets with suffixes `_d` (Dutch), `_e` (English), `_f` (French), `_g` (German), `_i` (Italian) and `_s` (Spanish), a language-select screen under `data/Title/` (`LanguageA_*`, `LanguageB.*`), and ASR models for British English, French, German, Italian and Spanish (ANDE ships English only; ANDP has no Dutch ASR model).
-
-## What an EU port needs
-
-1. A decompilation of the ANDP ARM9 binary (the ARM7 half is already identical). The ANDE decompilation is the baseline: its C sources, symbol map and `NDS_DECOMP_PLAYBOOK.md` (mwccarm, 6-gate builds, ROM-level negative controls).
-2. Regenerated data tables and relocations for ANDP. Upstream `tools/gen_web_data.py` reads the ANDE `.s` data sections.
-3. An ANDP NitroFS manifest, plus removal of the ANDE-only checks in `web/nds-header.js` and `web/main.js`.
-4. Testing all six languages and the microphone/ASR paths.
-
-This is not a small patch; the ANDE decompilation came out of a dedicated AI-agent pipeline. For immediate EU play, a DS emulator in WASM is the alternative, but that is emulation and not what this port is about. See [`docs/port-plan.md`](docs/port-plan.md).
+- **ARM7 is byte-identical** (`abef0964e4dde0ad115b814ff5b31a3e748c48691bed8cd4e910bb709069b931`).
+- **ARM9 differs.** The ANDP ARM9 has SHA-256 `d765014178b3a7df65ad17dfa39c3958ec2b7d5b4266d90a1d4c5ed5eca4eb16` and is 13,792 bytes larger. Of the 2,977 main-RAM ANDE ARM9 functions that can be compared, **582 are byte-identical at the same address** (72,814 bytes). The identical region ends at `0x0202583c`; above that address no ANDE function matches at its old address (AND-relative addresses in literal pools make raw-byte matching undercount shared code anyway).
+- **NitroFS grew by 426 files.** 558 paths are shared (474 identical, 84 changed); 440 files exist only in ANDP, 14 only in ANDE. ANDP adds the six language packs (`_d`, `_e`, `_f`, `_g`, `_i`, `_s`), language-select assets under `data/Title/`, and ASR models for British English, French, German, Italian and Spanish (no Dutch model).
 
 ## Repository layout
 
-- `tools/analyze_rom.py` - parses an `.nds`, prints the header, hashes, ARM sizes, NitroFS inventory, compares it with the upstream ANDE manifest and the ANDE per-function reference hashes, and writes JSON.
-- `docs/analysis.md` - the measurements behind the table above.
-- `index.html` - the playable browser build (EmulatorJS / DeSmuME core loaded from cdn.emulatorjs.org).
-- `docs/port-plan.md` - routes, blockers and next steps, including what happened when the ANDE WASM was pointed at the ANDP ROM.
-- `reports/andp-analysis.json` - machine-readable report from the ROM analysed here (hashes, names and counts only, no ROM data).
+- `index.html`, `main.js`, `style.css`, `sw.js`, `nds-header.js`, `manifest.webmanifest`, worklets, `wasm/` - the native browser player served by GitHub Pages.
+- `emulator/index.html` - earlier emulator-based page (EmulatorJS), kept as a fallback; the root page is the native build.
+- `patches/andp-native.patch` - source diff against upstream `brainage-decomp-web` at commit `297fe8d`.
+- `tools/analyze_rom.py` - ROM header, hashes, NitroFS inventory and ANDE comparison.
+- `docs/analysis.md` - the measurements above; `docs/port-plan.md` - native-port notes, verified limits and build steps.
+- `reports/andp-analysis.json` - machine-readable report (hashes, names and counts only).
 
-## Run
+## Rebuild the WASM
 
 ```sh
-python3 tools/analyze_rom.py \
-  --rom "/path/to/Dr Kawashima's Brain Training - How Old Is Your Brain (Europe) (En,Fr,De,Es,It,Nl).nds" \
-  --json reports/andp-analysis.json
+git clone https://github.com/rustygraham/brainage-decomp-web upstream
+cd upstream && git checkout 297fe8d
+git apply --ignore-whitespace ../patches/andp-native.patch
+# Emscripten 7.0.1 installed via emsdk at ~/emsdk
+python3 tools/build_wasm.py --emsdk ~/emsdk --jobs 8 --copy-web
+# the built files are in web/: index.html, main.js, style.css, nds-header.js, wasm/
 ```
 
-The script downloads the pinned upstream reference files into `local/upstream/` on first run (or pass `--manifest` and `--sources`). Python 3 standard library only.
+The patched `web/` output is what this repository serves at the root. The diff was generated from a clean clone at the same commit.
 
 ## ROM identity
 
@@ -74,8 +82,8 @@ The script downloads the pinned upstream reference files into `local/upstream/` 
 - SHA-256 `6b7beaf059af57c6b53717f851554aa83996d43b9d455dcc176a44fa55f75b43`
 - ANDE reference: `Brain Age: Train Your Brain in Minutes a Day! (USA) (Rev 1)`, SHA-256 `ac83193346fdca6ea449a6cb60bbe44d327eeb66f2d619d9b1bf8f73600faf5e`
 
-**No game files, ROMs, BIOS dumps or upstream source code are in this repository.** Supply your own legal dump.
+**No game files, ROMs or BIOS dumps are in this repository.** Supply your own dump.
 
 ## Credits
 
-Upstream projects by [rustygraham](https://github.com/rustygraham): `brainage-decomp`, `brainage-decomp-web`, `brainage-decomp-multiplayer`. Not affiliated with Nintendo or the upstream author. The upstream repositories ship no licence file; this repository links to them and contains only its own tooling, measurements and text.
+Upstream projects by [rustygraham](https://github.com/rustygraham): `brainage-decomp`, `brainage-decomp-web`, `brainage-decomp-multiplayer`. This port builds on the `brainage-decomp-web` decompiled sources, HLE platform layer and web shell; their authors retain all rights, and the upstream repositories ship no licence file. Not affiliated with Nintendo. If you are the upstream author and want this adapted port taken down or reworked into a fork, open an issue.

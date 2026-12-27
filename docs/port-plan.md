@@ -1,59 +1,69 @@
-# Port plan
+# Native EU port: how the ANDP build works
 
-Goal: a browser build that runs the European ANDP release (*Dr Kawashima's Brain Training: How Old Is Your Brain?*).
+Status: **native EU build shipped** in `web/` (served at the repository root, <https://meneerkrabs.github.io/brainage-eu-web/>). Built from the upstream USA `brainage-decomp-web` at commit `297fe8d`; source diff in [`../patches/andp-native.patch`](../patches/andp-native.patch).
 
-Status (26 December 2026):
+## Why the ANDE WASM was not a simple ROM swap
 
-- **Playable build:** [`index.html`](../index.html) (live at <https://meneerkrabs.github.io/brainage-eu-web/>) runs the ANDP ROM in an EmulatorJS / DeSmuME WebAssembly core. This is emulation, not a native port. See "Alternative B" below.
-- **Native decompilation port:** not started. No ANDP decompilation exists (checked: no GitHub project for ANDP, none in recompsoftware.com / recompendium.com, nds-nx only has an untested ANDE entry). The ANDE WASM was tried against the ANDP ROM as a shortcut; it does not work (next section).
+The upstream player is the ANDE (USA) decompiled C compiled to wasm32. Pointed at the ANDP (Europe) ROM with only the header/SHA gate patched, it booted to the USA title screen and touch reached the game, then hung when leaving the title. Debugging with temporary markers showed:
 
-## What was tried: ANDE WASM with the ANDP ROM
+1. `KawashimaScene_Destroy` -> `MicRec_Destroy` -> `MicRec_Stop` waited forever on `while (r->cbDone == 0)`.
+2. `MicRec_Stop` called `Asr_StopRecognition`; the HLE ASR flush returned early because `g_asr_active` was 0.
+3. `Asr_StartRecognition` had returned early because `data_020e60e4` (ASR engine ready) was 0: `Asr_InitEngine` had failed in `MicRec_Create`.
+4. `Asri_InitCore` returned -2 because `Asri_LoadModelChunks` rejected the first model chunk: its header word 0 (2 for the British model) did not equal the mode argument 3 (US English) hardcoded by the ANDE code.
+5. The ANDE code also requested `data/ASR/English/*`; ANDP has `British`, `French`, `German`, `Italian`, `Spanish` folders only.
 
-The upstream `brainage-decomp-web` build (Emscripten 7.0.1, 434 TUs, 670 KB wasm) was rebuilt locally and patched to accept the European ROM: `nds-header.js` accepted `ANDP` and the SHA-256 gate was pointed at the ANDP ROM. Temporal debug exports were added to read a few game globals.
+The fix is to pass the selected EU language id to `Asr_InitEngine` (2 British, 4 French, 5 Spanish, 6 German, 7 Italian; Dutch falls back to British because there is no Dutch ASR model) and to remap `/ASR/English/` to the right folder in the HLE FS. With that, `Asri_InitCore` returns 0, the ASR worker becomes active, the stop callback fires, `MicRec_Stop` exits, and the title scene destroys cleanly. The next scenes (Quick Play intro, handedness question, Quick Training explanation) run.
 
-Result:
+## Language support
 
-- The game boots to the ANDE title screen ("Brain Age ... MENU" with Quick Play / Daily Training / Sudoku / Download). The NitroFS HLE reader parses the ANDP FNT/FAT fine.
-- Touch input works: `g_TouchState` becomes (200, 96) on a click on Quick Play, `TouchBtnMgr` hit-tests button 1, the scene requests `SCENE_QUICK_PLAY_INTRO` (4) and the manager advances to fade state 3.
-- The page then hangs (main thread unresponsive) at the scene 3 -> 4 transition.
-- Failed FS opens recorded before the hang:
-  - `MDL:/Model/t_kawa_think_w.nsbca`, `MDL:/Model/t_kawa_think.nsbca`, `MDL:/Model/t_kawa_sneeze.nsbca`
-  - `data/ASR/English/{dtb,hmm,tree,phn,mdc,str}.bin` (ANDP ships British / French / German / Italian / Spanish ASR only)
-- 14 ANDE NitroFS paths do not exist in ANDP: the six ASR files above, `data/Menu/Guide/Guide4_US_ch.cmp`, `data/Menu/File/File_Nou_ch.cmp`, `data/Menu/File/Save_Data_ch.cmp`, `data/Menu/File/Save_Data_sc.bin`, `data/Menu/File/File_Trial_pl.bin`, `data/Text/r_syllables_us.dat`, `data/Text/text20.NFTR`, `data/Title/Notes_US_ch.cmp`.
-- Six path aliases were added in `hle_fs.c` (`Guide4_US` -> `Guide4_e`, `File_Nou_ch` -> `File_Nou_e_ch`, `Save_Data_ch` -> `Save_Data_e_ch`, `Save_Data_sc` -> `Save_Data_e_sc`, `r_syllables_us` -> `r_syllables_e`, `Notes_US` -> `Notes_e`). The hang remained.
-- The EU language-select screen and per-language routing do not exist in the ANDE game code at all, so even a fixed shortcut would be an English-only, half-mismatched build.
+The ANDE decompilation had two locale stubs:
 
-Conclusion: the ANDE code is not a drop-in for the ANDP assets. A native EU build needs ANDP ARM9 code.
+- `Locale_GetLanguage()` -> always 0
+- `Locale_FormatAssetPath(format, x)` -> always formats with `0x65` (`e`)
 
-## What carries over from upstream for a native build
+Both are replaced with dynamic versions driven by `g_eu_language`, set from the web shell (`_web_set_language`) before `_web_boot()`:
 
-- The platform/HLE layer and web shell: PPU 2D, 3D GPU, SDAT audio, HLE for OS / CARD / input / mic / ASR, the generic NitroFS reader, the PWA UI. These do not depend on the game region.
-- The ARM7 half of the decompilation: byte-identical, so all 846 ARM7 functions and their C sources apply unchanged.
-- The build and data tooling structure: `tools/build_wasm.py`, `tools/gen_web_data.py`, the reloc generator, the manifest format.
-- The matching workflow: the upstream `NDS_DECOMP_PLAYBOOK.md` (CodeWarrior mwccarm toolchain, batch matching, 6-gate build, ROM-level negative controls) and the ANDE C sources as the baseline for every ANDP function that still matches.
+| id | language | suffix | ASR model |
+|---:|---|---|---|
+| 1 | Nederlands | `d` | British (fallback) |
+| 2 | English (UK) | `e` | British |
+| 4 | Français | `f` | French |
+| 5 | Español | `s` | Spanish |
+| 6 | Deutsch | `g` | German |
+| 7 | Italiano | `i` | Italian |
 
-## What a native port has to do
+These ids match the model chunk headers and the language branches already present in the ANDE C (e.g. `Locale_GetLanguage() == 4` special cases in `kawashima_scene_init.c` / `result_scene.c`). One extra subtlety: ANDE code also uses several hardcoded English paths and plain names that need a language letter in ANDP. The HLE FS layer builds a candidate path before opening:
 
-1. **ARM9 function map for ANDP.** Turn the ANDE symbol map into an ANDP map: identify identical functions (address-shifted or not), changed functions, added functions and removed functions. The 13,792 B growth and the 84 changed data files are the main deltas. A normalised diff (branch targets, literal pools) is required; the raw byte comparison in `tools/analyze_rom.py` undercounts shared code.
-2. **ARM9 matching decomp.** Reconstruct ANDP's ARM9 binary from C. Reuse ANDE C sources where the function still matches; write new C for language selection and the changed functions; prove a byte-identical rebuild of the ANDP ARM9 (upstream proof style). This needs the retail ANDP ROM as reference and the matching CodeWarrior mwccarm toolchain (plus the ARM7 BIOS only as a key input, as upstream does).
-3. **Data/relocations for ANDP.** Regenerate `web_data.c`, `web_rodata.c`, `web_relocs.c` from the ANDP data sections.
-4. **Manifest and gates.** Build an ANDP NitroFS manifest; accept ANDP and reject ANDE in `web/nds-header.js`; replace the ANDE SHA-256 with the ANDP SHA-256 in `web/main.js`; update the "expected cartridge" UI text.
-5. **Language and ASR testing.** Test all six languages (EN, FR, DE, ES, IT, NL) and the mic paths. Note: there is no Dutch ASR model in the ROM.
+- `_e_ch.cmp` / `_e_sc.bin` / `_e.bmg` / `_e.dat` -> `_<char>_ch.cmp` etc.
+- `_US_` -> `_<char>_`
+- `r_syllables_us.dat` -> `r_syllables_<char>.dat`
+- plain `_ch.` / `_sc.` -> `_<char>_ch.` / `_<char>_sc.` (needed for English too: e.g. `Title_bg_ch.cmp` -> `Title_bg_e_ch.cmp`, which is the "Dr Kawashima's Brain Training" title rather than the US "Brain Age" logo)
+- `/ASR/English/` -> `/ASR/<British|French|Spanish|German|Italian>/`
 
-## Work estimate and risks
+The candidate is used if it exists in the NitroFS; otherwise the original path is tried (so shared files still load). The six ANDE-only paths (`Guide4_US`, `File_Nou_ch`, `Save_Data_ch`, `Save_Data_sc`, `r_syllables_us`, `Notes_US`) have explicit aliases as a fallback in the same function.
 
-- The cheap part is the exact half: ARM7, platform layer, build tooling.
-- The expensive part is the ANDP ARM9 decompilation. Upstream reports doing the ANDE version with a multi-tier AI-agent pipeline and a large model/token budget.
-- Required inputs: the ANDP ROM, the matching mwccarm compiler build(s), ARM7 BIOS for packaging checks, and Emscripten for the final wasm build.
+The EU retail release's own language-select screen lives in its ANDP ARM9 code, which is not part of the ANDE decompilation; the web shell provides a small language picker on the cover screen instead and remembers it in `localStorage`.
 
-## Alternatives
+## Verified on the clean build (26 Dec 2026)
 
-- **A. Native decompilation port.** See above. Not finished.
-- **B. WASM DS emulator (implemented).** [`index.html`](../index.html) embeds EmulatorJS (CDN `cdn.emulatorjs.org`) with the DeSmuME 2015 core (`desmume2015`), which needs no BIOS files. The user picks their own ANDP `.nds`; the file stays local via a blob URL. The core option `desmume_pointer_type=touch` makes mouse clicks act as absolute stylus taps; `EJS_disableLocalStorage` is set so that default core option is honoured. The page offers **Rotate 90°** in the header: after picking a language the game switches to its sideways book layout, and a 90° video rotation gives the side-by-side upright view. All six languages work.
-- **C. Partial hack.** Tried and rejected; see the experiment above.
+- English (id 2): EU title logo "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", EU menu Quick Play / Daily Training / Sudoku / Download; Quick Play shows "This is Quick Play mode..."; Quick Training -> "Which hand do you use to write?" (Left/Right) -> explanation pages.
+- Nederlands (id 1): title "Hoe oud is uw brein?", menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play page "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." with buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
+- Français (id 4): "Version Démo" page and "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
+- Three missing file requests during boot remain: `MDL:/Model/t_kawa_think_w.nsbca`, `t_kawa_think.nsbca`, `t_kawa_sneeze.nsbca`. They are rejected gracefully; no scene load failed and the 3D head still renders from the loaded model NARC. The EU disc apparently lacks those transition animations.
 
-## Next steps for the native route
+Not exercised end to end: every exercise, brain-age check flow, save/profile creation, Sudoku, Download/wireless, microphone recognition in each language, long sessions. The native port is the ANDE code base plus the patches above; any ANDP ARM9-only gameplay differences outside the tested paths could still surface.
 
-1. Build the ANDP function map (normalised diff of ANDP ARM9 against ANDE reference functions; classify identical/shifted/changed/added).
-2. Decide scope for the first build: single language (English) before all six? Upstream's ANDE first build was English-only.
-3. Only then start matching C; keep `docs/analysis.md` and `reports/` updated.
+## Build
+
+```sh
+git clone https://github.com/rustygraham/brainage-decomp-web upstream
+cd upstream && git checkout 297fe8d
+git apply --ignore-whitespace ../patches/andp-native.patch
+python3 tools/build_wasm.py --emsdk ~/emsdk --jobs 8 --copy-web   # Emscripten 7.0.1
+```
+
+Copy `web/` (except its `README.md`) to the repository root, preserving `wasm/`.
+
+## Earlier emulator fallback
+
+`emulator/index.html` is the EmulatorJS / DeSmuME page from before the native routes worked. It runs the ANDP ROM in a WASM port of DeSmuME, needs no BIOS, and uses a 90 degree rotation for the book layout. Kept only as a fallback; the root page is the native build.

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Kawashima's Brain Training (Europe) in the browser</title>
+<meta name="description" content="Play the European Nintendo DS release of Dr Kawashima's Brain Training: How Old Is Your Brain? in your browser with your own ROM dump.">
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5a6578;
+    --paper: #f6f4ef;
+    --card: #ffffff;
+    --orange: #f97316;
+    --orange-dark: #d95f04;
+    --line: #e6e1d8;
+    --blue: #2f6f9f;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+  }
+  header.topbar {
+    background: linear-gradient(180deg, #fb923c 0%, var(--orange) 55%, var(--orange-dark) 100%);
+    color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    position: relative; z-index: 5;
+  }
+  header.topbar .mark {
+    width: 34px; height: 34px; border-radius: 9px; background: #fff; color: var(--orange-dark);
+    display: grid; place-items: center; font-weight: 800; font-size: 17px; letter-spacing: -.5px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
+  }
+  header.topbar b { font-size: 16px; letter-spacing: .2px; }
+  header.topbar span { font-size: 13px; opacity: .9; }
+  header.topbar .grow { flex: 1; }
+  header.topbar button {
+    background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.55);
+    border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  header.topbar button:hover { background: rgba(255,255,255,.28); }
+  header.topbar a { color: #fff; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.6); }
+
+  main.gate {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 18px 60px;
+  }
+  .card {
+    width: min(680px, 100%);
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: 0 18px 46px rgba(29,36,51,.10), 0 2px 6px rgba(29,36,51,.06);
+    padding: 34px 34px 28px;
+  }
+  .card .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-dark); font-weight: 700; }
+  .card h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 12px 0 6px; letter-spacing: -.5px; }
+  .card h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; color: var(--muted); font-size: clamp(18px, 2.6vw, 23px); margin: 0 0 22px; }
+  .drop {
+    border: 2px dashed #d8d1c4; border-radius: 16px; background: #fbfaf7;
+    padding: 24px 20px; text-align: center; transition: border-color .15s, background .15s;
+  }
+  .drop.over { border-color: var(--orange); background: #fff7ee; }
+  .drop p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .btn {
+    appearance: none; border: 0; cursor: pointer;
+    background: linear-gradient(180deg, #fb923c, var(--orange-dark));
+    color: #fff; font: inherit; font-weight: 700; font-size: 17px;
+    padding: 14px 26px; border-radius: 14px;
+    box-shadow: 0 3px 0 #a84803, 0 8px 18px rgba(217,95,4,.28);
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a84803, 0 4px 10px rgba(217,95,4,.25); }
+  .note { margin: 18px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .note code { background: #efece5; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .langs span { font-size: 12px; background: #eef3f7; color: var(--blue); padding: 4px 9px; border-radius: 999px; border: 1px solid #d8e4ee; }
+  .controls { margin-top: 18px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .controls b { color: var(--ink); }
+  .warn { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: #fff4e5; border: 1px solid #f6c58c; color: #8a4b06; font-size: 13px; }
+
+  main.play { flex: 1; display: none; min-height: 0; }
+  body.playing main.gate { display: none; }
+  body.playing main.play { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  main.play .emu { flex: 1; min-height: 0; background: #0f1116; }
+  main.play .emu > div { width: 100%; height: 100%; }
+  body.playing { overflow: hidden; height: 100vh; }
+  footer.small { padding: 10px 18px 16px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer.small a { color: var(--blue); }
+  body.playing footer.small { display: none; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="mark">BT</div>
+    <div>
+      <b>Dr Kawashima's Brain Training</b><br>
+      <span>How Old Is Your Brain? &middot; Europe (ANDP)</span>
+    </div>
+    <div class="grow"></div>
+    <button id="rotate-btn" type="button" hidden title="Rotate the picture 90 degrees (book mode)">Rotate 90&deg;</button>
+    <button id="change-rom" type="button" hidden>Change ROM</button>
+    <a href="https://github.com/meneerkrabs/brainage-eu-web" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main class="gate" id="gate">
+    <section class="card" aria-labelledby="title">
+      <div class="eyebrow">Nintendo DS &middot; European release</div>
+      <h1 id="title">Brain Training in your browser</h1>
+      <h2>Dr Kawashima's Brain Training: How Old Is Your Brain?</h2>
+
+      <div class="drop" id="drop">
+        <p>Load your own European dump (<code>.nds</code>, game code <code>ANDP</code>). The ROM is read locally in this tab and never uploaded.</p>
+        <button class="btn" id="choose-btn" type="button">Choose .nds file&hellip;</button>
+        <input id="rom-input" type="file" accept=".nds,.srl,application/octet-stream" hidden>
+      </div>
+
+      <div class="langs" aria-label="Languages in the European release">
+        <span>English</span><span>Fran&ccedil;ais</span><span>Deutsch</span><span>Espa&ntilde;ol</span><span>Italiano</span><span>Nederlands</span>
+      </div>
+
+      <div class="controls">
+        <b>Touch screen:</b> click or tap a button on the lower screen. &nbsp;<b>Keys:</b> arrows = D-pad, <code>Z</code> = A, <code>X</code> = B, <code>A</code>/<code>S</code> = L/R, <code>Enter</code> = Start, <code>Shift</code> = Select. Microphone exercises may ask for microphone permission.<br>
+        <b>Book mode:</b> Brain Training is played holding the DS sideways. Pick your language first, then press <b>Rotate 90&deg;</b> (or use the emulator menu: Graphics Options &rarr; Video Rotation &rarr; 90 deg) so both screens sit side by side and the text is upright.
+      </div>
+
+      <p class="note">
+        Runs on the EmulatorJS (DeSmuME) WebAssembly core, loaded from <code>cdn.emulatorjs.org</code>. No game files are stored in this website.
+        The research on a native decompilation-based port lives in the <a href="https://github.com/meneerkrabs/brainage-eu-web">repository</a>.
+      </p>
+      <div class="warn" id="warn">The emulator script could not be loaded. Check your internet connection (the EmulatorJS core comes from cdn.emulatorjs.org) and reload this page.</div>
+    </section>
+  </main>
+
+  <main class="play" id="play" aria-label="Emulator">
+    <div class="emu"><div id="game"></div></div>
+  </main>
+
+  <footer class="small">
+    Ungoverned side project, not affiliated with Nintendo. Use a dump from your own cartridge.
+  </footer>
+
+<script>
+(function () {
+  const input = document.getElementById('rom-input');
+  const drop = document.getElementById('drop');
+  const chooseBtn = document.getElementById('choose-btn');
+  const changeBtn = document.getElementById('change-rom');
+  const rotateBtn = document.getElementById('rotate-btn');
+  const warn = document.getElementById('warn');
+  let started = false;
+  let rotated = false;
+
+  function loadRom(file) {
+    if (!file || started) return;
+    if (!/\.(nds|srl)$/i.test(file.name || '')) {
+      alert('Please choose a Nintendo DS ROM (.nds).');
+      return;
+    }
+    started = true;
+    const url = URL.createObjectURL(file);
+
+    window.EJS_player = '#game';
+    window.EJS_core = 'desmume2015';
+    window.EJS_gameUrl = url;
+    window.EJS_gameName = file.name.replace(/\.(nds|srl)$/i, '');
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_startOnLoaded = true;
+    window.EJS_volume = 0.7;
+    window.EJS_language = 'en-US';
+    window.EJS_disableAutoLang = true;
+    window.EJS_backgroundColor = '#0f1116';
+    // Make the mouse act as an absolute stylus on the DS touch screen (the core default is relative mouse).
+    window.EJS_defaultOptions = { 'desmume_pointer_type': 'touch' };
+    window.EJS_disableLocalStorage = true;
+
+    document.body.classList.add('playing');
+    changeBtn.hidden = false;
+    rotateBtn.hidden = false;
+
+    const s = document.createElement('script');
+    s.src = window.EJS_pathtodata + 'loader.js';
+    s.async = false;
+    s.onerror = () => { warn.style.display = 'block'; started = false; };
+    document.body.appendChild(s);
+
+    setTimeout(() => {
+      if (!window.EJS_emulator) warn.style.display = 'block';
+    }, 20000);
+  }
+
+  chooseBtn.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => loadRom(input.files && input.files[0]));
+  changeBtn.addEventListener('click', () => location.reload());
+  rotateBtn.addEventListener('click', () => {
+    const e = window.EJS_emulator;
+    if (!e || !e.handleSpecialOptions) return;
+    rotated = !rotated;
+    // videoRotation 1 = 90 degrees: turns the stacked screens into side-by-side book pages.
+    e.handleSpecialOptions('videoRotation', rotated ? '1' : '0');
+    rotateBtn.textContent = rotated ? 'Rotate 0\u00b0' : 'Rotate 90\u00b0';
+  });
+
+  ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => {
+    if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files')) {
+      e.preventDefault();
+      drop.classList.add('over');
+    }
+  }));
+  ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => {
+    drop.classList.remove('over');
+    if (ev === 'drop' || !e.relatedTarget) e.preventDefault();
+  }));
+  document.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadRom(f);
+  });
+})();
+</script>
+</body>
+</html>

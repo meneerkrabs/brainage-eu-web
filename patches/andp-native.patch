@@ -1,0 +1,712 @@
+diff --git a/src/decomp/game/locale_format_asset_path.c b/src/decomp/game/locale_format_asset_path.c
+index c6d5006..5144303 100644
+--- a/src/decomp/game/locale_format_asset_path.c
++++ b/src/decomp/game/locale_format_asset_path.c
+@@ -1,10 +1,29 @@
+-/* Existing literal/global hypothesis, C89 standalone form. */
++/* EU/ANDP locale-aware asset path formatting.
++ * The USA ANDE decompilation always formatted with the character 'e'.
++ * The European release formats with its selected language character:
++ *   d Dutch, e English (UK), f French, g German, i Italian, s Spanish.
++ */
+ extern int sprintf(char *, const char *, ...);
+ extern char g_LocaleAssetPathBuf[];
++extern int g_eu_language;
++
++static int locale_char(int id)
++{
++    switch (id) {
++    case 1: return 'd';
++    case 2: return 'e';
++    case 4: return 'f';
++    case 5: return 's';
++    case 6: return 'g';
++    case 7: return 'i';
++    default: return 'e';
++    }
++}
++
+ char *Locale_FormatAssetPath(const char *format, int unused)
+ {
+     char *shared = g_LocaleAssetPathBuf;
+     (void)unused;
+-    (void)sprintf(shared, format, 0x65);
++    (void)sprintf(shared, format, locale_char(g_eu_language));
+     return shared;
+ }
+diff --git a/src/decomp/game/locale_get_language.c b/src/decomp/game/locale_get_language.c
+index 189fd1e..c639cdf 100644
+--- a/src/decomp/game/locale_get_language.c
++++ b/src/decomp/game/locale_get_language.c
+@@ -1,7 +1,12 @@
+-/* Previously known zero leaf; original prototype not established. */
++/* EU/ANDP locale state.
++ * The USA ANDE decompilation had a stub returning 0 (English, US).
++ * The European release numbers its languages:
++ *   1 Dutch, 2 English (UK), 4 French, 5 Spanish, 6 German, 7 Italian.
++ */
++int g_eu_language = 2;
+ 
+ int Locale_GetLanguage(int unused)
+ {
+     (void)unused;
+-    return 0;
++    return g_eu_language;
+ }
+diff --git a/src/decomp/game/mic_rec_engine.c b/src/decomp/game/mic_rec_engine.c
+index a40be86..7d2f609 100644
+--- a/src/decomp/game/mic_rec_engine.c
++++ b/src/decomp/game/mic_rec_engine.c
+@@ -41,6 +41,17 @@ extern int Asr_FinalizeEngine(void *p);
+ extern int Asr_InitEngine(s32 a0, MicModelEntry *models, s32 n, void *work, void *buf);
+ extern int Asr_CloseMic(void);
+ extern int Asr_OpenMic(void (*cb)(void), u16 *out);
++extern int g_eu_language;
++
++/* EU/ANDP: the ANDE code passed 3 (English, US). The European ASR model set
++ * checks its own language id in Asri_InitCore/Asri_LoadModelChunks:
++ * 2 = English (UK), 4 French, 5 Spanish, 6 German, 7 Italian. Dutch has no
++ * ASR model, so it reuses the British one. */
++static int asr_mode_for_language(int lang)
++{
++    if (lang == 4 || lang == 5 || lang == 6 || lang == 7) return lang;
++    return 2;
++}
+ 
+ MicRec *MicRec_Create(MicRec *s, s32 disabled) {
+     g_MicRecInstance = s;
+@@ -77,7 +88,7 @@ MicRec *MicRec_Create(MicRec *s, s32 disabled) {
+             FS_CloseFile(&f);
+         }
+         s->asrBuf = AppHeap_AllocArray((u32)(((Asr_GetRequiredWorkSize() >> 1) + 1) << 1));
+-        Asr_InitEngine(3, s->models, 6, s->work, s->asrBuf);
++        Asr_InitEngine(asr_mode_for_language(g_eu_language), s->models, 6, s->work, s->asrBuf);
+     }
+     return s;
+ }
+diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
+index deb1dc5..40e5843 100644
+--- a/src/platform/hle/hle_fs.c
++++ b/src/platform/hle/hle_fs.c
+@@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
+     return 1;
+ }
+ 
++/* ANDP (European) compatibility aliases.
++ * The ANDE game code opens some paths that the European NitroFS stores under
++ * a language-suffixed name (_e) or skips entirely. Aliasing lets the ANDE code
++ * run against the ANDP assets. Filled in as needed. */
++typedef struct { const char *from; const char *to; } FsAlias;
++static const FsAlias g_fs_aliases[] = {
++    { "/Menu/Guide/Guide4_US_ch.cmp", "/Menu/Guide/Guide4_e_ch.cmp" },
++    { "/Menu/File/File_Nou_ch.cmp",   "/Menu/File/File_Nou_e_ch.cmp" },
++    { "/Menu/File/Save_Data_ch.cmp",  "/Menu/File/Save_Data_e_ch.cmp" },
++    { "/Menu/File/Save_Data_sc.bin",  "/Menu/File/Save_Data_e_sc.bin" },
++    { "/Text/r_syllables_us.dat",     "/Text/r_syllables_e.dat" },
++    { "/Title/Notes_US_ch.cmp",       "/Title/Notes_e_ch.cmp" },
++    /* ANDP ships British English ASR instead of the ANDE "English" model set. */
++    { "/ASR/English/dtb.bin",         "/ASR/British/dtb.bin" },
++    { "/ASR/English/hmm.bin",         "/ASR/British/hmm.bin" },
++    { "/ASR/English/mdc.bin",         "/ASR/British/mdc.bin" },
++    { "/ASR/English/phn.bin",         "/ASR/British/phn.bin" },
++    { "/ASR/English/str.bin",         "/ASR/British/str.bin" },
++    { "/ASR/English/tree.bin",        "/ASR/British/tree.bin" },
++};
++static char     g_fs_fail_ring[FS_LOG_RING][96];
++static uint32_t g_fs_fail_count = 0;
++
++static int try_anp_alias(const char *rel, char *out, size_t out_sz) {
++    size_t i;
++    size_t lr = strlen(rel);
++    for (i = 0; i < sizeof(g_fs_aliases) / sizeof(g_fs_aliases[0]); i++) {
++        size_t lf = strlen(g_fs_aliases[i].from);
++        if (lr >= lf && ascii_eq_nocase(rel + lr - lf, g_fs_aliases[i].from, lf)) {
++            size_t pre = lr - lf;
++            size_t lt = strlen(g_fs_aliases[i].to);
++            if (pre + lt < out_sz) {
++                memcpy(out, rel, pre);
++                memcpy(out + pre, g_fs_aliases[i].to, lt + 1);
++                return 1;
++            }
++        }
++    }
++    return 0;
++}
++
++static void record_fs_fail(const char *path) {
++    uint32_t slot = g_fs_fail_count % FS_LOG_RING;
++    size_t n = strlen(path);
++    if (n >= sizeof(g_fs_fail_ring[0])) n = sizeof(g_fs_fail_ring[0]) - 1;
++    memcpy(g_fs_fail_ring[slot], path, n);
++    g_fs_fail_ring[slot][n] = '\0';
++    g_fs_fail_count++;
++}
++
+ static void record_fs_open(const char *path) {
+     uint32_t slot = g_fs_open_count % FS_LOG_RING;
+     size_t n = strlen(path);
+@@ -224,6 +274,16 @@ uint32_t hle_fs_get_recent_count(void) {
+     return (g_fs_open_count < FS_LOG_RING) ? g_fs_open_count : FS_LOG_RING;
+ }
+ 
++uint32_t hle_fs_get_fail_count(void) {
++    return g_fs_fail_count;
++}
++
++const char *hle_fs_get_fail_path(uint32_t idx) {
++    uint32_t slot = idx % FS_LOG_RING;
++    if (idx >= g_fs_fail_count) return "";
++    return g_fs_fail_ring[slot];
++}
++
+ const char *hle_fs_get_recent_path(uint32_t idx) {
+     uint32_t total = hle_fs_get_recent_count();
+     if (idx >= total) {
+@@ -326,6 +386,114 @@ void FS_InitFile(void *file_ctx) {
+     }
+ }
+ 
++
++/* EU/ANDP locale-aware path remapping (see locale_get_language.c). */
++extern int g_eu_language;
++extern int sprintf(char *, const char *, ...);
++
++static int eu_locale_char(void) {
++    switch (g_eu_language) {
++    case 1: return 'd';
++    case 4: return 'f';
++    case 5: return 's';
++    case 6: return 'g';
++    case 7: return 'i';
++    default: return 'e';
++    }
++}
++
++static const char *eu_asr_dir(void) {
++    switch (g_eu_language) {
++    case 4: return "French";
++    case 5: return "Spanish";
++    case 6: return "German";
++    case 7: return "Italian";
++    default: return "British";
++    }
++}
++
++/* Build the language-specific variant of a path. Returns 1 when the result
++ * differs from rel. Handles the hardcoded English paths in the ANDE code and
++ * the British English ASR directory name. */
++static int try_eu_lang_path(const char *rel, char *out, size_t out_sz) {
++    static const char asr_from[] = "/ASR/English/";
++    static const char syll_from[] = "r_syllables_us.dat";
++    const char *dir = eu_asr_dir();
++    const char c = (char)eu_locale_char();
++    size_t o = 0, i = 0;
++    int changed = 0;
++    size_t lr = strlen(rel);
++
++    while (i < lr) {
++        if (i + sizeof(asr_from) - 1 <= lr && memcmp(rel + i, asr_from, sizeof(asr_from) - 1) == 0) {
++            if (o + 6 + strlen(dir) + 1 >= out_sz) return 0;
++            memcpy(out + o, "/ASR/", 5); o += 5;
++            memcpy(out + o, dir, strlen(dir)); o += strlen(dir);
++            out[o++] = '/'; i += sizeof(asr_from) - 1; changed = 1;
++            continue;
++        }
++        if (i + sizeof(syll_from) - 1 <= lr && memcmp(rel + i, syll_from, sizeof(syll_from) - 1) == 0) {
++            if (o + 18 >= out_sz) return 0;
++            o += (size_t)sprintf(out + o, "r_syllables_%c.dat", c);
++            i += sizeof(syll_from) - 1; changed = 1;
++            continue;
++        }
++        /* Hardcoded English suffix: _e_ch, _e_sc, _e.bmg, _e.dat */
++        if (rel[i] == '_' && i + 1 < lr && rel[i + 1] == 'e' && c != 'e') {
++            if (i + 5 <= lr && memcmp(rel + i + 2, "_ch", 3) == 0) {
++                if (o + 5 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_ch", 3); o += 3;
++                i += 5; changed = 1; continue;
++            }
++            if (i + 5 <= lr && memcmp(rel + i + 2, "_sc", 3) == 0) {
++                if (o + 5 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, "_sc", 3); o += 3;
++                i += 5; changed = 1; continue;
++            }
++            if (i + 6 <= lr && memcmp(rel + i + 2, ".bmg", 4) == 0) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".bmg", 4); o += 4;
++                i += 6; changed = 1; continue;
++            }
++            if (i + 6 <= lr && memcmp(rel + i + 2, ".dat", 4) == 0) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c; memcpy(out + o, ".dat", 4); o += 4;
++                i += 6; changed = 1; continue;
++            }
++        }
++        /* Hardcoded _US_ marker (Com_HomeR_US_ch.cmp etc.) */
++        if (rel[i] == '_' && i + 4 <= lr && memcmp(rel + i, "_US_", 4) == 0) {
++            if (o + 3 >= out_sz) return 0;
++            out[o++] = '_'; out[o++] = c; out[o++] = '_';
++            i += 4; changed = 1; continue;
++        }
++        /* Plain _ch. / _sc. without a language letter: insert _<c>. Only for
++         * names already containing '_' before the extension-ish token. */
++        if (rel[i] == '_' && i + 4 <= lr &&
++            (memcmp(rel + i, "_ch.", 4) == 0 || memcmp(rel + i, "_sc.", 4) == 0)) {
++            int prev_ok = (i > 0);
++            /* Skip if previous char is the language letter already placed. */
++            if (prev_ok && rel[i - 1] != '_' && !(rel[i - 1] >= 'a' && rel[i - 1] <= 'z' && rel[i - 1] != 'e')) {
++                prev_ok = (i == 0);
++            }
++            (void)prev_ok;
++            /* Only insert when the token is not already part of _<lang>_ch. */
++            if (!(i >= 2 && rel[i - 2] == '_' && (rel[i - 1] == 'd' || rel[i - 1] == 'e' || rel[i - 1] == 'f' ||
++                  rel[i - 1] == 'g' || rel[i - 1] == 'i' || rel[i - 1] == 's'))) {
++                if (o + 6 >= out_sz) return 0;
++                out[o++] = '_'; out[o++] = c;
++                memcpy(out + o, rel + i, 4); o += 4;
++                i += 4; changed = 1; continue;
++            }
++        }
++        if (o + 1 >= out_sz) return 0;
++        out[o++] = rel[i++];
++    }
++    if (o >= out_sz) return 0;
++    out[o] = '\0';
++    return changed;
++}
++
+ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+     uint32_t *words = (uint32_t *)file_ctx;
+     const NitroFsArchive *arc = &g_rom_arc;
+@@ -367,15 +535,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+         return 0;
+     }
+ 
+-    if (!lookup_path_in_archive(arc, rel, &top, &bottom)) {
+-        return 0;
++    {
++        char alias_buf[160];
++        char lang_buf[160];
++        int found = 0;
++        if (try_eu_lang_path(rel, lang_buf, sizeof(lang_buf)) &&
++            lookup_path_in_archive(arc, lang_buf, &top, &bottom)) {
++            rel = lang_buf;
++            found = 1;
++        }
++        if (!found && lookup_path_in_archive(arc, rel, &top, &bottom)) {
++            found = 1;
++        }
++        if (!found && try_anp_alias(rel, alias_buf, sizeof(alias_buf)) &&
++            lookup_path_in_archive(arc, alias_buf, &top, &bottom)) {
++            rel = alias_buf;
++            found = 1;
++        }
++        if (!found) {
++            record_fs_fail(path);
++            return 0;
++        }
+     }
+ 
+     words[0] = arc_id;
+     words[8] = top;    /* +0x20: prop.file.top */
+     words[9] = bottom; /* +0x24: prop.file.bottom */
+     words[10] = top;   /* +0x28: prop.file.pos */
+-    record_fs_open(path);
++    record_fs_open(rel);
+     return 1;
+ }
+ 
+diff --git a/src/platform/web_main.c b/src/platform/web_main.c
+index 16eb4ef..6610a43 100644
+--- a/src/platform/web_main.c
++++ b/src/platform/web_main.c
+@@ -118,6 +118,17 @@ WEB_EXPORT int web_audio_count_playing_seqarc(int arc_no, int idx) {
+     return audio_sdat_count_playing_seqarc(arc_no, idx);
+ }
+ 
++extern int g_eu_language;
++WEB_EXPORT void web_set_language(int lang) {
++    /* European release language ids: 1 Dutch, 2 English (UK), 4 French,
++     * 5 Spanish, 6 German, 7 Italian. */
++    if (lang == 1 || lang == 2 || lang == 4 || lang == 5 || lang == 6 || lang == 7) {
++        g_eu_language = lang;
++    } else {
++        g_eu_language = 2;
++    }
++}
++
+ WEB_EXPORT void web_set_mic_enabled(int enabled) {
+     hle_mic_set_enabled(enabled);
+ }
+diff --git a/web/index.html b/web/index.html
+index 58c61c5..00a5d13 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -8,8 +8,8 @@
+   <meta name="apple-mobile-web-app-capable" content="yes">
+   <meta name="mobile-web-app-capable" content="yes">
+   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+-  <meta name="apple-mobile-web-app-title" content="Brain Age">
+-  <title>Brain Age · Web</title>
++  <meta name="apple-mobile-web-app-title" content="Brain Training">
++  <title>Dr Kawashima's Brain Training (Europe) · Web</title>
+   <link rel="manifest" href="./manifest.webmanifest">
+   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+   <link rel="apple-touch-icon" sizes="180x180" href="./wasm/apple-touch-icon.png">
+@@ -70,7 +70,7 @@
+   <!-- ===================================================================== -->
+   <!--  VIEW A · PLAYER                                                       -->
+   <!-- ===================================================================== -->
+-  <main id="player-view" class="player-view" aria-label="Brain Age">
++  <main id="player-view" class="player-view" aria-label="Dr Kawashima's Brain Training">
+     <div id="stage" class="stage">
+ 
+       <!-- The book is a single component. It is re-parented into #dev-book-slot in Developer View. -->
+@@ -142,7 +142,7 @@
+ 
+     <!-- Floating Quick Toolbar (4 balanced buttons) -->
+     <nav id="player-chrome" class="player-chrome" aria-label="Quick controls">
+-      <span class="chrome-mark" aria-hidden="true">Brain Age</span>
++      <span class="chrome-mark" aria-hidden="true">Brain Training</span>
+       <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound">
+         <svg class="icon icon--on"><use href="#i-sound"/></svg>
+         <svg class="icon icon--off"><use href="#i-sound-off"/></svg>
+@@ -190,10 +190,23 @@
+         <span class="cover-band" aria-hidden="true"></span>
+         <div class="cover-inner">
+           <header class="cover-head">
+-            <h1 id="gate-title" class="cover-title">Brain Age</h1>
+-            <p class="cover-sub">Train Your Brain in Minutes a Day!</p>
++            <h1 id="gate-title" class="cover-title">Dr Kawashima's Brain Training</h1>
++            <p class="cover-sub">How Old Is Your Brain? · Europe (ANDP)</p>
+           </header>
+ 
++          <div class="eu-language">
++            <label for="eu-language">Game language</label>
++            <select id="eu-language" aria-label="Game language">
++              <option value="2">English</option>
++              <option value="1">Nederlands</option>
++              <option value="4">Français</option>
++              <option value="6">Deutsch</option>
++              <option value="5">Español</option>
++              <option value="7">Italiano</option>
++            </select>
++            <span id="eu-language-hint" class="eu-language__hint" hidden>(applies when the ROM loads)</span>
++          </div>
++
+           <div id="rom-drop" class="drop" aria-live="polite">
+             <div class="drop-art" aria-hidden="true">
+               <svg class="icon icon--lg drop-icon drop-icon--cart"><use href="#i-cart"/></svg>
+@@ -202,7 +215,7 @@
+             </div>
+ 
+             <div class="drop-copy" data-for="ready">
+-              <p class="drop-title">Load your Brain Age ROM</p>
++              <p class="drop-title">Load your European Brain Training ROM</p>
+               <p class="drop-hint">Drop your <span class="mono">.nds</span> file anywhere here, or</p>
+               <button id="rom-choose" class="btn btn--ink" type="button">Choose .nds file…</button>
+             </div>
+@@ -218,7 +231,7 @@
+             </div>
+             <div class="drop-copy" data-for="mismatch">
+               <p class="drop-title">ROM verification failed</p>
+-              <p id="rom-gate-detail" class="drop-hint">This file’s header doesn’t match Brain Age (USA Rev 1). Nothing was saved.</p>
++              <p id="rom-gate-detail" class="drop-hint">This file’s header doesn’t match Dr Kawashima’s Brain Training (Europe). Nothing was saved.</p>
+               <dl class="mismatch">
+                 <div>
+                   <dt>Found</dt>
+@@ -230,8 +243,8 @@
+                 <div>
+                   <dt>Expected</dt>
+                   <dd>
+-                    <span class="mismatch__title">Brain Age (USA Rev 1)</span>
+-                    <span id="rom-expected" class="mismatch__code mono">NTR-ANDE-USA · Rev 1</span>
++                    <span class="mismatch__title">Dr Kawashima's Brain Training (Europe)</span>
++                    <span id="rom-expected" class="mismatch__code mono">NTR-ANDP-EUR · Rev 0</span>
+                   </dd>
+                 </div>
+               </dl>
+@@ -258,11 +271,11 @@
+ 
+           <p class="cover-privacy">
+             <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+-            <span><strong>100% local processing.</strong> Your ROM stays privately on this device. View source on <a class="inline-link" href="https://github.com/rustygraham/brainage-decomp-web" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a></span>
++            <span><strong>100% local processing.</strong> Your ROM stays privately on this device. View source on <a class="inline-link" href="https://github.com/meneerkrabs/brainage-eu-web" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a></span>
+           </p>
+           <div class="cover-foot">
+             <p>Use a backup dumped from your own cartridge.</p>
+-            <p class="cover-foot__rom mono">Brain Age (USA Rev 1) · ANDE</p>
++            <p class="cover-foot__rom mono">Dr Kawashima's Brain Training (Europe) · ANDP</p>
+           </div>
+         </div>
+       </div>
+@@ -498,7 +511,7 @@
+ 
+       <p class="settings-foot">
+         <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+-        <span>100% local processing. View source on <a class="inline-link" href="https://github.com/rustygraham/brainage-decomp-web" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a></span>
++        <span>100% local processing. View source on <a class="inline-link" href="https://github.com/meneerkrabs/brainage-eu-web" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a></span>
+       </p>
+     </div>
+   </aside>
+@@ -618,6 +631,23 @@
+     </button>
+   </div>
+ 
++  <script>
++    // EU language choice: remembered per browser; read by main.js before boot.
++    (function () {
++      var sel = document.getElementById("eu-language");
++      if (!sel) return;
++      try {
++        var saved = localStorage.getItem("eu-language");
++        if (saved && sel.querySelector('option[value="' + saved + '"]')) sel.value = saved;
++      } catch (e) {}
++      sel.addEventListener("change", function () {
++        try { localStorage.setItem("eu-language", sel.value); } catch (e) {}
++        var hint = document.getElementById("eu-language-hint");
++        if (hint) hint.hidden = false;
++      });
++    })();
++  </script>
++
+   <!-- Hidden file inputs (shared by Player + Developer views) -->
+   <input id="rom-input" class="sr-only" type="file" accept=".nds,.srl,application/octet-stream" tabindex="-1" aria-hidden="true">
+   <input id="sav-input" class="sr-only" type="file" accept=".sav,.bin,application/octet-stream" tabindex="-1" aria-hidden="true">
+diff --git a/web/main.js b/web/main.js
+index 515ec30..e27c94e 100644
+--- a/web/main.js
++++ b/web/main.js
+@@ -1,5 +1,5 @@
+ /**
+- * Brain Age · Web — Production Runtime & Ceramic Frost UI Shell (Milestone 4).
++ * Dr Kawashima's Brain Training (Europe) · Web — Production Runtime & Ceramic Frost UI Shell.
+  *
+  * - Faithful 1:1 production UI (Player View + Developer View, unified closed/open
+  *   book shell, single-source Compact Mode, Vision Pro Move Pill, handedness-aware
+@@ -840,7 +840,7 @@ window.addEventListener("appinstalled", () => {
+   deferredInstallPrompt = null;
+   renderPwaInstallUi();
+   refreshStorageStatus();
+-  toast("Brain Age installed for offline play", "check");
++  toast("Brain Training installed for offline play", "check");
+ });
+ 
+ el.setPwaInstall.addEventListener("click", async () => {
+@@ -2462,7 +2462,7 @@ async function loadManifest() {
+       }
+     }
+   } catch {
+-    /* keep canonical USA Rev 1 fallback SHA-256 */
++    /* keep canonical Europe (ANDP) fallback SHA-256 */
+   }
+ }
+ 
+@@ -2621,13 +2621,19 @@ async function mountAndBootRom(romBytes, romMeta, { showToast = false } = {}) {
+   if (audioCtx) {
+     wasmMod._web_audio_init(audioCtx.sampleRate);
+   }
++  if (wasmMod._web_set_language) {
++    const langSel = document.getElementById("eu-language");
++    const langVal = langSel ? Number(langSel.value) : 2;
++    const langIds = [1, 2, 4, 5, 6, 7];
++    wasmMod._web_set_language(langIds.includes(langVal) ? langVal : 2);
++  }
+   wasmMod._web_boot();
+   wasmMod._web_set_mic_enabled(state.mic === "active" ? 1 : 0);
+   syncKeysToWasm();
+   resetAudioRing();
+ 
+   state.rom = {
+-    name: romMeta.name || "Brain Age (USA) (Rev 1).nds",
++    name: romMeta.name || "Dr Kawashima's Brain Training (Europe).nds",
+     size: romBytes.length,
+     verified: romMeta.verified !== false,
+     fileCount,
+@@ -2701,10 +2707,10 @@ async function handleRomFile(file) {
+     const sha = await sha256Hex(bytes);
+     if (sha !== expectedRomSha) {
+       showMismatchCard({
+-        displayName: "Brain Age (USA Rev 1) — checksum mismatch",
++        displayName: "Dr Kawashima's Brain Training (Europe) — checksum mismatch",
+         cartridgeId: `${header.cartridgeId} · SHA ${sha.slice(0, 12)}…`,
+         detail:
+-          "Header matches Brain Age (USA Rev 1), but the SHA-256 checksum does not match a clean USA Rev 1 cartridge dump. Nothing was saved.",
++          "Header matches Dr Kawashima's Brain Training (Europe), but the SHA-256 checksum does not match a clean USA Rev 1 cartridge dump. Nothing was saved.",
+       });
+       if (state.view === "dev") {
+         toast("ROM SHA-256 mismatch · nothing saved", "alert");
+@@ -2822,7 +2828,7 @@ async function resetGame(silent = false) {
+   if (!currentRomBytes) return;
+   await persistSaveToDb({ urgent: true });
+   stopLoop();
+-  const prevMeta = state.rom || { name: "Brain Age (USA) (Rev 1).nds", verified: true };
++  const prevMeta = state.rom || { name: "Dr Kawashima's Brain Training (Europe).nds", verified: true };
+   wasmMod = null;
+   romHeapPtr = 0;
+   audioOutPtr = 0;
+@@ -3624,7 +3630,7 @@ registerServiceWorker();
+         renderRememberRomUi();
+       }
+       const meta = (await dbGet(KEY_ROM_META)) || {
+-        name: "Brain Age (USA) (Rev 1).nds",
++        name: "Dr Kawashima's Brain Training (Europe).nds",
+         size: cached.byteLength,
+         verified: true,
+       };
+diff --git a/web/manifest.webmanifest b/web/manifest.webmanifest
+index cc563ab..2167334 100644
+--- a/web/manifest.webmanifest
++++ b/web/manifest.webmanifest
+@@ -1,7 +1,7 @@
+ {
+-  "name": "Brain Age",
+-  "short_name": "Brain Age",
+-  "description": "Clean-room WebAssembly runtime for your own Brain Age backup.",
++  "name": "Dr Kawashima's Brain Training (Europe)",
++  "short_name": "Brain Training",
++  "description": "Native WebAssembly port of the European Brain Training (ANDP) release for your own ROM backup.",
+   "id": "./",
+   "start_url": "./",
+   "scope": "./",
+diff --git a/web/nds-header.js b/web/nds-header.js
+index e8b4b9c..728d0ae 100644
+--- a/web/nds-header.js
++++ b/web/nds-header.js
+@@ -7,9 +7,9 @@
+  */
+ 
+ export const EXPECTED_ROM_SHA256 =
+-  "ac83193346fdca6ea449a6cb60bbe44d327eeb66f2d619d9b1bf8f73600faf5e";
+-export const EXPECTED_ROM_TITLE = "Brain Age (USA Rev 1)";
+-export const EXPECTED_ROM_CODE = "NTR-ANDE-USA · Rev 1";
++  "6b7beaf059af57c6b53717f851554aa83996d43b9d455dcc176a44fa55f75b43";
++export const EXPECTED_ROM_TITLE = "Dr Kawashima's Brain Training (Europe)";
++export const EXPECTED_ROM_CODE = "NTR-ANDP-EUR · Rev 0";
+ 
+ const REGION_BY_CHAR = {
+   E: { name: "USA", short: "USA" },
+@@ -46,26 +46,33 @@ const BRAIN_AGE_EDITIONS = {
+       }
+       return {
+         title: `Brain Age (USA Rev ${rev})`,
+-        detail: `Brain Age (USA Rev ${rev}) — this port requires USA Rev 1. Nothing was saved.`,
++        detail: `Brain Age (USA Rev ${rev}) — this port requires the European edition (ANDP). Nothing was saved.`,
+         isTargetHeader: false,
+       };
+     },
+   },
+   ANDP: {
+-    title: "Dr. Kawashima's Brain Training (Europe)",
+-    detail: "This is the European edition — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    base: "Dr. Kawashima's Brain Training",
++    region: "Europe",
++    describe(rev) {
++      return {
++        title: "Dr Kawashima's Brain Training (Europe)",
++        detail: "Header matches Dr Kawashima's Brain Training (Europe).",
++        isTargetHeader: true,
++      };
++    },
+   },
+   ANDJ: {
+     title: "Brain Age / Tohoku Daigaku DS Training (Japan)",
+-    detail: "This is the Japanese edition — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is the Japanese edition — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   ANDK: {
+     title: "Brain Age (Korea)",
+-    detail: "This is the Korean edition — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is the Korean edition — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   ANDC: {
+     title: "Brain Age (China)",
+-    detail: "This is the Chinese edition — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is the Chinese edition — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   ANME: {
+     title: "Brain Age 2: More Training in Minutes a Day! (USA)",
+@@ -73,27 +80,27 @@ const BRAIN_AGE_EDITIONS = {
+   },
+   ANMP: {
+     title: "More Brain Training from Dr. Kawashima (Europe)",
+-    detail: "This is More Brain Training (Europe) — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is More Brain Training (Europe) — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   ANMJ: {
+     title: "Brain Age 2 / Motto Nou o Kitaeru (Japan)",
+-    detail: "This is Brain Age 2 (Japan) — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is Brain Age 2 (Japan) — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   ANMK: {
+     title: "Brain Age 2 (Korea)",
+-    detail: "This is Brain Age 2 (Korea) — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is Brain Age 2 (Korea) — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   AD9E: {
+     title: "Brain Age Express (USA)",
+-    detail: "This is Brain Age Express — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is Brain Age Express — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   AD9P: {
+     title: "A Little Bit of... Dr. Kawashima's Brain Training (Europe)",
+-    detail: "This is Brain Age Express (Europe) — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is Brain Age Express (Europe) — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+   AD9J: {
+     title: "Brain Age Express (Japan)",
+-    detail: "This is Brain Age Express (Japan) — this port requires Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This is Brain Age Express (Japan) — this port requires the European edition (ANDP). Nothing was saved.",
+   },
+ };
+ 
+@@ -415,7 +422,7 @@ export function parseNdsHeader(input) {
+     isTargetHeader: false,
+     displayName,
+     cartridgeId,
+-    detail: "This file's header doesn't match Brain Age (USA Rev 1). Nothing was saved.",
++    detail: "This file's header doesn't match Dr Kawashima's Brain Training (Europe). Nothing was saved.",
+     rawTitle,
+     gameCode,
+     regionName: regionInfo.name,
+diff --git a/web/style.css b/web/style.css
+index e62823b..b78fcfa 100644
+--- a/web/style.css
++++ b/web/style.css
+@@ -1094,6 +1094,17 @@ h1, h2, h3, p { margin: 0; }
+   font-size: clamp(24px, 6.2vh, 36px); line-height: 1.04; letter-spacing: -.02em; color: var(--ink);
+ }
+ .cover-sub { margin-top: clamp(3px, .8vh, 6px); font-size: clamp(11.5px, 2.3vh, 14px); color: var(--ink-2); }
++.eu-language {
++  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
++  gap: 8px; margin-top: clamp(5px, 1.2vh, 10px);
++  font-size: clamp(11px, 2vh, 13px); color: var(--ink-2);
++}
++.eu-language label { font-weight: 600; }
++.eu-language select {
++  font: inherit; color: var(--ink); background: var(--surface);
++  border: 1px solid var(--hair-strong); border-radius: 8px; padding: 4px 8px;
++}
++.eu-language__hint { flex-basis: 100%; text-align: center; font-size: 11px; color: var(--accent-strong); }
+ 
+ .drop {
+   position: relative;
+diff --git a/web/sw.js b/web/sw.js
+index 5f97f58..8dce7fc 100644
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -1,5 +1,5 @@
+ /**
+- * Offline-first Service Worker for Brain Age Web PWA.
++ * Offline-first Service Worker for the Dr Kawashima's Brain Training (Europe) Web PWA.
+  *
+  * - Resolves all cached URLs relative to `self.registration.scope` so offline
+  *   caching works identically at `/` and GitHub Pages subpaths (`/<repo>/`).
+@@ -10,7 +10,7 @@
+  *   refresh on HTTPS hosts.
+  */
+ 
+-const CACHE_NAME = "brainage-pwa-v10";
++const CACHE_NAME = "brainage-eu-pwa-v1";
+ 
+ const SHELL_PATHS = [
+   "./",
