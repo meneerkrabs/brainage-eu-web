@@ -1,3 +1,21 @@
+diff --git a/src/decomp/game/kawashima_scene_init.c b/src/decomp/game/kawashima_scene_init.c
+index b8b6d54..28b70a1 100644
+--- a/src/decomp/game/kawashima_scene_init.c
++++ b/src/decomp/game/kawashima_scene_init.c
+@@ -249,8 +249,12 @@ void KawashimaScene_InitScene(GameScene5AFEC *self, s32 mode) {
+         REG_DISPCNT_SUB &= ~0x00300010;
+         REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x104;
+ 
+-        FileLoader_LoadWithCallback(data_020ce014, (void *)GX_LoadBG1Char, 0, 0, 0);
++        /* EU ANDP title background: language-neutral tiles at 0, language logo tiles at 0x800
++         * (the USA ANDE code loaded one combined Title_bg_ch file at 0). */
++        FileLoader_LoadWithCallback((const signed char *)"/data/Title/Title_bg_noe_ch.cmp", (void *)GX_LoadBG1Char, 0, 0, 0);
++        FileLoader_LoadWithCallback(data_020ce014, (void *)GX_LoadBG1Char, 0, 0x800, 0);
+         FileLoader_LoadWithCallback(data_020ce030, (void *)GX_LoadBGPltt, 0, 0, 0);
++        HW_BG_PLTT_VU16[0] = 0x7fff; /* EU ANDP: main backdrop is white, not palette slot 0 (green) */
+         FileLoader_LoadWithCallback(data_020ce04c, (void *)Gfx_LoadMainBg1Scr, 0, 0, 0);
+         FileLoader_LoadWithCallback(Locale_FormatAssetPath(data_020ce068, -1), (void *)GXS_LoadBG0Char, 0, 0, 0);
+         FileLoader_LoadWithCallback(data_020ce094, (void *)GXS_LoadBGPltt, 0, 0, 0);
 diff --git a/src/decomp/game/locale_format_asset_path.c b/src/decomp/game/locale_format_asset_path.c
 index c6d5006..5144303 100644
 --- a/src/decomp/game/locale_format_asset_path.c

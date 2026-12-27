@@ -44,6 +44,12 @@ The candidate is used if it exists in the NitroFS; otherwise the original path i
 
 The EU retail release's own language-select screen lives in its ANDP ARM9 code, which is not part of the ANDE decompilation; the web shell provides a small language picker on the cover screen instead and remembers it in `localStorage`.
 
+## Title screen graphics (EU split backdrop)
+
+The EU title background is not one tile file like ANDE's `Title_bg_ch.cmp`. It consists of `Title_bg_noe_ch.cmp` (64 language-neutral tiles: orange bar, copyright line tiles) loaded at BG char offset 0 and `Title_bg_<lang>_ch.cmp` (512 tiles) loaded at BG char offset **0x800** (tile 64), with the shared `Title_bg_sc.bin` 32x32 map and `Title_bg_pl.bin` palette. The ANDE title scene loaded a single `Title_bg_ch.cmp` at offset 0, which produced the green blocks, broken logo, top garbage strip and garbled footer from the first port build. The port now issues both loads (noe at 0, localized at 0x800) and sets the main BG palette entry 0 (`HW_BG_PLTT_VU16[0]`) to white instead of the palette's dark green. Combining `Title_bg_noe_ch` + `Title_bg_<lang>_ch` render cleanly offline and on the build (orange top bar, clean title lettering, 3D head, NIKOLI copyright line).
+
+Remaining cosmetic: the EU title map references a second copyright line ("© 2005 - 2006 Nintendo") from tiles that the ANDE title scene does not load; only the NIKOLI line shows. This is a missing layer/setup from the ANDP code, not a runtime renderer bug.
+
 ## Verified on the clean build (26 Dec 2026)
 
 - English (id 2): EU title logo "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", EU menu Quick Play / Daily Training / Sudoku / Download; Quick Play shows "This is Quick Play mode..."; Quick Training -> "Which hand do you use to write?" (Left/Right) -> explanation pages.

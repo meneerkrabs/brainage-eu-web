@@ -25,10 +25,13 @@ Upstream `brainage-decomp-web` (24 december 2026) is vastgezet op de Amerikaanse
 - **Locale-hooks:** in de ANDE-decomp was `Locale_GetLanguage()` een stub die 0 teruggaf en formatteerde `Locale_FormatAssetPath()` altijd `e`. Ze gebruiken nu de EU-taal-id's (1 Nederlands, 2 Brits Engels, 4 Frans, 5 Spaans, 6 Duits, 7 Italiaans) en de bijbehorende suffix `d/e/f/g/i/s`.
 - **Taalbewuste bestandspaden:** hardgecodeerde Engelse suffixen en namen in de ANDE-code (`_e_ch.cmp`, `_e.bmg`, `_e_sc.bin`, `_e.dat`, `_US_`, kale `_ch.cmp`/`_sc.bin`, `r_syllables_us.dat`) lossen nu in de ANDP-NitroFS op naar de gekozen taalvariant wanneer die bestaat. Zes ANDE-only paden zijn gealiast naar hun `_e`-equivalent.
 - **Front-end:** de poort accepteert de ANDP-header en SHA-256, de UI-teksten noemen de Europese release, en een taalkeuzelijst op het omslagscherm roept vóór de boot de nieuwe `_web_set_language`-export aan.
+- **Titelgraphics:** de EU-achtergrondtegels zijn gesplitst over twee bestanden: `Title_bg_noe_ch.cmp` (64 taalonafhankelijke tegels, op BG-charoffset 0) en `Title_bg_<taal>_ch.cmp` (512 titeltegels, op offset 0x800). ANDE laadde één gecombineerd `Title_bg_ch.cmp` op offset 0, wat met de EU-data een verminkte titel gaf (groene blokken, kapot logo, vuile band). De titelscène laadt nu beide bestanden op de juiste offsets en zet de hoofd-backdrop (paletentry 0) op wit. Enkele in ANDE hardgecodeerde tekstpaden krijgen via de HLE de EU-taalvariant.
 
 ## Geverifieerd
 
 Getest op de schone build (headless Chrome via Playwright) op 26 december 2026:
+
+- **Titelscherm (alle talen):** schone EU-titel: oranje bovenbalk, witte achtergrond, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D-hoofd van Dr Kawashima, copyrightvoet. Eén cosmetisch detail rest: de regel "© 2005 - 2006 Nintendo" ontbreekt (alleen de NIKOLI-regel); de EU-titelmap verwacht die van een aparte laag die de ANDE-titelcode niet voorbereidt.
 
 - **English:** start naar het Europese titelscherm *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" met het EU-menu; Quick Play toont de EU-tekst "This is Quick Play mode..."; Quick Play -> Quick Training -> vraag naar schrijfhand ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
 - **Nederlands:** titelscherm "Hoe oud is uw brein?" met menu "Demoversie / Dagelijkse training / Sudoku / Download"; de Quick Play-intro toont de Nederlandse tekst "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (uit `msg_normal_d.bmg`), touchknoppen "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
