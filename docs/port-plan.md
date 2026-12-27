@@ -76,6 +76,10 @@ Two visual fixes belong to Word Colour:
 
 After these changes Quick Brain Age Check reaches the actual Word Colour test: top screen shows a single large coloured word on white (e.g. "Blue" in black), touch shows only "Quit". Verified 27 Dec 2026.
 
+## Boot splash base tile bank
+
+The logo/copyright scenes (`kawashima_guides_and_logo_scene.c`) load `/data/Title/Logo_ch.cmp` as the shared base at BG0 char offset 0 and then `Locale_FormatAssetPath("/data/Title/Logo_%c_ch.cmp")` at offset 0x5000. The generic plain `_ch.` language insertion also rewrote `Logo_ch.cmp` to `Logo_<lang>_ch.cmp`, overwriting the base bank with the localized art. The loading quote then rendered as shredded fragments with `x` filler rows and dotted noise bands. `try_eu_lang_path` now returns the original path unchanged for `Logo_ch.cmp`. Verified across all six languages on 27 Dec 2026: clean quote, attribution "Ryuta Kawashima, MD" and signature on the boot splash.
+
 ## Download Play (Descarga DS) asset branch
 
 Scene 8 (`SCENE_WIRELESS_MENU`) has two asset branches in the decompiled code, selected by `g_KawashimaHostSpecialFlag`:
