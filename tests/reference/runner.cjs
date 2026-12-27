@@ -136,20 +136,7 @@ async function eClickRaw(page, rx, ry) {
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
   await page.mouse.move(px, py); await page.mouse.down(); await sleep(80); await page.mouse.up();
 }
-async function eTapRaw(page, rx, ry) {
-  await page.bringToFront();
-  const rect = await page.locator("canvas.ejs_canvas").boundingBox();
-  const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
-  const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
-  const dbg = await page.evaluate(([x, y]) => {
-    const el = document.elementFromPoint(x, y);
-    return { tag: el && el.tagName, cls: el && el.className, vis: document.visibilityState, focus: document.hasFocus(), scrollY: window.scrollY, inner: [window.innerWidth, window.innerHeight] };
-  }, [px, py]);
-  console.log(`EJS tap raw(${rx},${ry}) box=${JSON.stringify(rect)} -> (${px.toFixed(1)},${py.toFixed(1)}) at=${JSON.stringify(dbg)}`);
-  await page.mouse.move(px, py); await page.mouse.down(); await sleep(100); await page.mouse.up();
-}
-
-function screenDiffMetric(a, b) { const s = compare(a, b, null); return s.badPct + s.mae * 0.2; }
+async function eTapRaw(page, rx, ry) { await eClickRaw(page, rx, ry); }
 async function settleNative(page, maxMs = 18000) {
   let prev = null, last = null, stable = 0; const deadline = Date.now() + maxMs;
   while (Date.now() < deadline) {
@@ -422,14 +409,6 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
-      if (process.env.REFERENCE_FAST) {
-        try {
-          await epage.evaluate(() => {
-            const gm = window.EJS_emulator.gameManager;
-            gm.setFastForwardRatio(0);
-          });
-        } catch (e) {}
-      }
       let lastE = await eCanvas(epage);
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
