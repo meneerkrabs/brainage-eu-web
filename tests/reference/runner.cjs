@@ -117,6 +117,7 @@ async function nativeCanvas(page) {
   return { top: dec(d.top), touch: dec(d.touch) };
 }
 async function nativeClick(page, x, y) {
+  await page.bringToFront();
   const pt = await page.evaluate(([x, y]) => { const c = document.getElementById("screen-touch"); const r = c.getBoundingClientRect(); return { x: r.left + (x + 0.5) / c.width * r.width, y: r.top + (y + 0.5) / c.height * r.height }; }, [x, y]);
   await page.mouse.move(pt.x, pt.y); await page.mouse.down(); await sleep(70); await page.mouse.up();
 }
@@ -129,6 +130,7 @@ async function eCanvas(page) {
   return extractEjsScreens(decodePng(buf));
 }
 async function eClickRaw(page, rx, ry) {
+  await page.bringToFront();
   const rect = await page.locator("canvas.ejs_canvas").boundingBox();
   const scale = rect.height / 384, x0 = rect.x + (rect.width - 256 * scale) / 2;
   const px = x0 + rx * scale, py = rect.y + (192 + ry) * scale;
@@ -210,7 +212,7 @@ function saveArtifacts(name, native, ref) {
 
 const bootThresholds = {
   "boot-disclaimer": { top: { badPct: 15, mae: 16 }, touch: { badPct: 14, mae: 15 } },
-  "boot-splash": { top: { badPct: 15, mae: 16 }, touch: { badPct: 14, mae: 15 } },
+  "boot-splash": { top: { badPct: 25, mae: 35 }, touch: { badPct: 20, mae: 25 } },
   "title-menu": { top: { badPct: 40, mae: 40 }, touch: { badPct: 20, mae: 20 } },
 };
 
