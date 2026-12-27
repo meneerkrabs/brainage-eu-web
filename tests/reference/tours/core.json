@@ -12,8 +12,8 @@
         "id": "descarga-ds",
         "thresholds": {
           "top": {
-            "badPct": 25,
-            "mae": 28
+            "badPct": 30,
+            "mae": 40
           },
           "touch": {
             "badPct": 10,

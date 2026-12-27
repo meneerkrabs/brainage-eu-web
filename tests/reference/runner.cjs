@@ -355,7 +355,7 @@ async function seedEjs(page, bytes) {
       const nativeTitle = { top: titleFrames[titleFrames.length - 1].top, touch: titleFrames[titleFrames.length - 1].touch };
 
       // ---------- EmulatorJS DeSmuME reference boot ----------
-      const ectx = await browser.newContext({ viewport: { width: 1280, height: 1100 } });
+      const ectx = await browser.newContext({ viewport: { width: 480, height: 720 } });
       const epage = await ectx.newPage();
       await epage.goto(`${base}/emulator/`, { waitUntil: "load" });
       await epage.waitForSelector("#rom-input", { state: "attached" });
