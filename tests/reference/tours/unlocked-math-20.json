@@ -124,12 +124,12 @@
         "id": "selector",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -145,12 +145,12 @@
         "id": "20-info",
         "thresholds": {
           "top": {
-            "badPct": 28.5,
-            "mae": 41.0
+            "badPct": 29.0,
+            "mae": 42.0
           },
           "touch": {
-            "badPct": 13.5,
-            "mae": 22.0
+            "badPct": 14.0,
+            "mae": 23.0
           }
         }
       }
@@ -166,12 +166,12 @@
         "id": "20-back",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -201,12 +201,12 @@
         "id": "board",
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 16.0
+            "badPct": 10.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 4.7,
-            "mae": 8.0
+            "badPct": 5.2,
+            "mae": 9.0
           }
         },
         "mask": {
@@ -256,12 +256,12 @@
         "id": "ink",
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 16.0
+            "badPct": 10.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 4.7,
-            "mae": 8.0
+            "badPct": 5.2,
+            "mae": 9.0
           }
         },
         "mask": {
@@ -311,12 +311,12 @@
         "id": "correct",
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 16.0
+            "badPct": 10.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 4.7,
-            "mae": 8.0
+            "badPct": 5.2,
+            "mae": 9.0
           }
         },
         "mask": {

@@ -442,11 +442,6 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
-      if (process.env.REFERENCE_FAST) {
-        try {
-          await epage.evaluate(() => { window.EJS_emulator.gameManager.toggleFastForward(0); });
-        } catch (e) {}
-      }
       await epage.bringToFront();
       await settleEjs(epage, 20000);
       let lastE = await eCanvas(epage);

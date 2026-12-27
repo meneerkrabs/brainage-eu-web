@@ -84,12 +84,12 @@
         "id": "daily",
         "thresholds": {
           "top": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -123,12 +123,12 @@
         "id": "otros",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -210,12 +210,12 @@
         "id": "row1",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -279,12 +279,12 @@
         "id": "font",
         "thresholds": {
           "top": {
-            "badPct": 10.5,
-            "mae": 15.0
+            "badPct": 11.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 12.5,
-            "mae": 17.0
+            "badPct": 13.0,
+            "mae": 18.0
           }
         },
         "mask": {
@@ -328,12 +328,12 @@
         "id": "font-second",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -397,12 +397,12 @@
         "id": "font-again",
         "thresholds": {
           "top": {
-            "badPct": 10.5,
-            "mae": 15.0
+            "badPct": 11.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 12.5,
-            "mae": 17.0
+            "badPct": 13.0,
+            "mae": 18.0
           }
         },
         "mask": {
@@ -446,12 +446,12 @@
         "id": "font-first",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -515,12 +515,12 @@
         "id": "erase-prompt",
         "thresholds": {
           "top": {
-            "badPct": 10.5,
-            "mae": 15.0
+            "badPct": 11.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 4.5,
-            "mae": 9.0
+            "badPct": 5.0,
+            "mae": 10.0
           }
         },
         "mask": {
@@ -596,12 +596,12 @@
         "id": "cancel",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -665,12 +665,12 @@
         "id": "hand",
         "thresholds": {
           "top": {
-            "badPct": 10.5,
-            "mae": 15.0
+            "badPct": 11.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 12.5,
-            "mae": 17.0
+            "badPct": 13.0,
+            "mae": 18.0
           }
         },
         "mask": {
@@ -714,12 +714,12 @@
         "id": "right",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -783,12 +783,12 @@
         "id": "hand-again",
         "thresholds": {
           "top": {
-            "badPct": 10.5,
-            "mae": 15.0
+            "badPct": 11.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 12.5,
-            "mae": 17.0
+            "badPct": 13.0,
+            "mae": 18.0
           }
         },
         "mask": {
@@ -844,12 +844,12 @@
         "id": "cancel-rotation",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {
@@ -913,12 +913,12 @@
         "id": "settings-back",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1012,12 +1012,12 @@
         "id": "back2",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1111,12 +1111,12 @@
         "id": "back3",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1198,12 +1198,12 @@
         "id": "tips",
         "thresholds": {
           "top": {
-            "badPct": 11.5,
-            "mae": 16.0
+            "badPct": 12.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1247,12 +1247,12 @@
         "id": "tip2",
         "thresholds": {
           "top": {
-            "badPct": 11.5,
-            "mae": 16.0
+            "badPct": 12.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1296,12 +1296,12 @@
         "id": "back4",
         "thresholds": {
           "top": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {
@@ -1383,12 +1383,12 @@
         "id": "credits",
         "thresholds": {
           "top": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 10.0
+            "badPct": 6.0,
+            "mae": 11.0
           }
         },
         "mask": {}

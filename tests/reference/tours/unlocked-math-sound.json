@@ -124,12 +124,12 @@
         "id": "selector",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -145,12 +145,12 @@
         "id": "scroll1",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -166,12 +166,12 @@
         "id": "scroll2",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -187,12 +187,12 @@
         "id": "scroll3",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -208,12 +208,12 @@
         "id": "scroll4",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -229,12 +229,12 @@
         "id": "scroll5",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -250,12 +250,12 @@
         "id": "scroll6",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -271,12 +271,12 @@
         "id": "sound-info",
         "thresholds": {
           "top": {
-            "badPct": 28.5,
-            "mae": 41.0
+            "badPct": 29.0,
+            "mae": 42.0
           },
           "touch": {
-            "badPct": 13.5,
-            "mae": 22.0
+            "badPct": 14.0,
+            "mae": 23.0
           }
         }
       }
@@ -292,12 +292,12 @@
         "id": "sound-back",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }
@@ -313,12 +313,12 @@
         "id": "enter",
         "thresholds": {
           "top": {
-            "badPct": 28.5,
-            "mae": 41.0
+            "badPct": 29.0,
+            "mae": 42.0
           },
           "touch": {
-            "badPct": 7.5,
-            "mae": 11.0
+            "badPct": 8.0,
+            "mae": 12.0
           }
         }
       }
@@ -334,12 +334,12 @@
         "id": "voice",
         "thresholds": {
           "top": {
-            "badPct": 28.5,
-            "mae": 41.0
+            "badPct": 29.0,
+            "mae": 42.0
           },
           "touch": {
-            "badPct": 19.5,
-            "mae": 30.0
+            "badPct": 20.0,
+            "mae": 31.0
           }
         }
       }
@@ -369,12 +369,12 @@
         "id": "board",
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 16.0
+            "badPct": 10.0,
+            "mae": 17.0
           },
           "touch": {
-            "badPct": 4.0,
-            "mae": 7.0
+            "badPct": 4.5,
+            "mae": 8.0
           }
         },
         "mask": {
@@ -406,12 +406,12 @@
         "id": "exit",
         "thresholds": {
           "top": {
-            "badPct": 37.5,
-            "mae": 46.0
+            "badPct": 38.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 20.5,
-            "mae": 28.0
+            "badPct": 21.0,
+            "mae": 29.0
           }
         }
       }

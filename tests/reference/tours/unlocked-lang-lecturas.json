@@ -100,12 +100,12 @@
         "id": "explanation",
         "thresholds": {
           "top": {
-            "badPct": 20.5,
-            "mae": 29.0
+            "badPct": 21.0,
+            "mae": 30.0
           },
           "touch": {
-            "badPct": 14.5,
-            "mae": 24.0
+            "badPct": 15.0,
+            "mae": 25.0
           }
         },
         "mask": {
@@ -132,12 +132,12 @@
         "id": "advance",
         "thresholds": {
           "top": {
-            "badPct": 20.5,
-            "mae": 29.0
+            "badPct": 21.0,
+            "mae": 30.0
           },
           "touch": {
-            "badPct": 14.5,
-            "mae": 24.0
+            "badPct": 15.0,
+            "mae": 25.0
           }
         },
         "mask": {

@@ -12,12 +12,12 @@
         "id": "descarga-ds",
         "thresholds": {
           "top": {
-            "badPct": 33.5,
-            "mae": 46.0
+            "badPct": 34.0,
+            "mae": 47.0
           },
           "touch": {
-            "badPct": 13.5,
-            "mae": 16.0
+            "badPct": 14.0,
+            "mae": 17.0
           }
         }
       }

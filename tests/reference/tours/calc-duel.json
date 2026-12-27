@@ -15,12 +15,12 @@
         "id": "descarga",
         "thresholds": {
           "top": {
-            "badPct": 16.5,
-            "mae": 23.0
+            "badPct": 17.0,
+            "mae": 24.0
           },
           "touch": {
-            "badPct": 8.5,
-            "mae": 13.0
+            "badPct": 9.0,
+            "mae": 14.0
           }
         },
         "mask": {

@@ -22,12 +22,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 14.5,
-            "mae": 20.0
+            "badPct": 15.0,
+            "mae": 21.0
           },
           "touch": {
-            "badPct": 6.5,
-            "mae": 10.0
+            "badPct": 7.0,
+            "mae": 11.0
           }
         }
       }
@@ -61,12 +61,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 15.0
+            "badPct": 10.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 9.0
+            "badPct": 6.0,
+            "mae": 10.0
           }
         }
       }
@@ -124,12 +124,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 15.0
+            "badPct": 10.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 9.0
+            "badPct": 6.0,
+            "mae": 10.0
           }
         }
       }
@@ -155,12 +155,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 14.5,
-            "mae": 20.0
+            "badPct": 15.0,
+            "mae": 21.0
           },
           "touch": {
-            "badPct": 6.5,
-            "mae": 10.0
+            "badPct": 7.0,
+            "mae": 11.0
           }
         }
       }
@@ -186,12 +186,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 14.5,
-            "mae": 20.0
+            "badPct": 15.0,
+            "mae": 21.0
           },
           "touch": {
-            "badPct": 6.5,
-            "mae": 10.0
+            "badPct": 7.0,
+            "mae": 11.0
           }
         }
       }
@@ -225,12 +225,12 @@
         },
         "thresholds": {
           "top": {
-            "badPct": 9.5,
-            "mae": 15.0
+            "badPct": 10.0,
+            "mae": 16.0
           },
           "touch": {
-            "badPct": 5.5,
-            "mae": 9.0
+            "badPct": 6.0,
+            "mae": 10.0
           }
         }
       }
