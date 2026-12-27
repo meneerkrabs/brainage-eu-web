@@ -4,7 +4,7 @@ Goal: a browser build that runs the European ANDP release (*Dr Kawashima's Brain
 
 Status (26 December 2026):
 
-- **Playable build:** [`web/index.html`](../web/index.html) (live at <https://meneerkrabs.github.io/brainage-eu-web/>) runs the ANDP ROM in an EmulatorJS / DeSmuME WebAssembly core. This is emulation, not a native port. See "Alternative B" below.
+- **Playable build:** [`index.html`](../index.html) (live at <https://meneerkrabs.github.io/brainage-eu-web/>) runs the ANDP ROM in an EmulatorJS / DeSmuME WebAssembly core. This is emulation, not a native port. See "Alternative B" below.
 - **Native decompilation port:** not started. No ANDP decompilation exists (checked: no GitHub project for ANDP, none in recompsoftware.com / recompendium.com, nds-nx only has an untested ANDE entry). The ANDE WASM was tried against the ANDP ROM as a shortcut; it does not work (next section).
 
 ## What was tried: ANDE WASM with the ANDP ROM
@@ -49,7 +49,7 @@ Conclusion: the ANDE code is not a drop-in for the ANDP assets. A native EU buil
 ## Alternatives
 
 - **A. Native decompilation port.** See above. Not finished.
-- **B. WASM DS emulator (implemented).** [`web/index.html`](../web/index.html) embeds EmulatorJS (CDN `cdn.emulatorjs.org`) with the DeSmuME 2015 core (`desmume2015`), which needs no BIOS files. The user picks their own ANDP `.nds`; the file stays local via a blob URL. The core option `desmume_pointer_type=touch` makes mouse clicks act as absolute stylus taps; `EJS_disableLocalStorage` is set so that default core option is honoured. The page offers **Rotate 90°** in the header: after picking a language the game switches to its sideways book layout, and a 90° video rotation gives the side-by-side upright view. All six languages work.
+- **B. WASM DS emulator (implemented).** [`index.html`](../index.html) embeds EmulatorJS (CDN `cdn.emulatorjs.org`) with the DeSmuME 2015 core (`desmume2015`), which needs no BIOS files. The user picks their own ANDP `.nds`; the file stays local via a blob URL. The core option `desmume_pointer_type=touch` makes mouse clicks act as absolute stylus taps; `EJS_disableLocalStorage` is set so that default core option is honoured. The page offers **Rotate 90°** in the header: after picking a language the game switches to its sideways book layout, and a 90° video rotation gives the side-by-side upright view. All six languages work.
 - **C. Partial hack.** Tried and rejected; see the experiment above.
 
 ## Next steps for the native route

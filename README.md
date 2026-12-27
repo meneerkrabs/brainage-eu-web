@@ -8,7 +8,7 @@ Research, tooling and a playable browser build for the European Nintendo DS rele
 
 **https://meneerkrabs.github.io/brainage-eu-web/**
 
-Load your own European `.nds` dump (game code `ANDP`) and play. The page runs the ROM in an EmulatorJS / DeSmuME WebAssembly core ([`web/index.html`](web/index.html)); your file stays in the browser and all six languages of the European release work. After picking a language, press **Rotate 90°** for the game's book layout.
+Load your own European `.nds` dump (game code `ANDP`) and play. The page runs the ROM in an EmulatorJS / DeSmuME WebAssembly core ([`index.html`](index.html)); your file stays in the browser and all six languages of the European release work. After picking a language, press **Rotate 90°** for the game's book layout.
 
 This player is emulator-based, not the native decompilation port this repo started on. The native route is unfinished: the USA (`ANDE`) decompiled game code boots the European (`ANDP`) ROM to the US title screen and reacts to touch, but hangs when a mode starts, and the EU language-select code has no equivalent in the ANDE decomp. See [`docs/port-plan.md`](docs/port-plan.md) for what was tried and [`docs/analysis.md`](docs/analysis.md) for the ROM measurements. The sections below describe that research.
 
@@ -50,7 +50,7 @@ This is not a small patch; the ANDE decompilation came out of a dedicated AI-age
 
 - `tools/analyze_rom.py` - parses an `.nds`, prints the header, hashes, ARM sizes, NitroFS inventory, compares it with the upstream ANDE manifest and the ANDE per-function reference hashes, and writes JSON.
 - `docs/analysis.md` - the measurements behind the table above.
-- `web/index.html` - the playable browser build (EmulatorJS / DeSmuME core loaded from cdn.emulatorjs.org).
+- `index.html` - the playable browser build (EmulatorJS / DeSmuME core loaded from cdn.emulatorjs.org).
 - `docs/port-plan.md` - routes, blockers and next steps, including what happened when the ANDE WASM was pointed at the ANDP ROM.
 - `reports/andp-analysis.json` - machine-readable report from the ROM analysed here (hashes, names and counts only, no ROM data).
 
