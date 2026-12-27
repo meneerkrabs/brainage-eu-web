@@ -44,6 +44,7 @@ Tested on the clean build (headless Chrome via Playwright) on 26 December 2026:
 
 - **Title screen (all languages):** clean EU title: orange top bar, white background, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D Dr Kawashima head, and both copyright lines "© 2005 - 2006 Nintendo" and "© 2006 NIKOLI Co.,Ltd." with the head clear of the text.
 
+- **Direct start:** `?lang=nl&rom=<CORS URL>` booted the Dutch title with both copyright lines and the head clear of the text, without any clicks; `?lang=fr` preselects French on the normal file-picker flow.
 - **English:** boots to the European title screen *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" with the EU menu; Quick Play opens the EU text "This is Quick Play mode..."; Quick Play -> Quick Training -> handedness question ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
 - **Nederlands:** title screen "Hoe oud is uw brein?" with menu "Demoversie / Dagelijkse training / Sudoku / Download"; Quick Play intro shows the Dutch text "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (loaded from `msg_normal_d.bmg`), touch buttons "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
 - **Français:** "Version Démo" screen and buttons "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
@@ -74,6 +75,7 @@ Measured with [`tools/analyze_rom.py`](tools/analyze_rom.py); details in [`docs/
 - `tools/analyze_rom.py` - ROM header, hashes, NitroFS inventory and ANDE comparison.
 - `docs/analysis.md` - the measurements above; `docs/port-plan.md` - native-port notes, verified limits and build steps.
 - `reports/andp-analysis.json` - machine-readable report (hashes, names and counts only).
+- `.github/workflows/ci.yml`, `tests/` - public-repo CI: reproducible WASM build check and Playwright browser smoke tests (details below).
 
 ## Rebuild the WASM
 
@@ -87,6 +89,15 @@ python3 tools/build_wasm.py --emsdk ~/emsdk --jobs 8 --copy-web
 ```
 
 The patched `web/` output is what this repository serves at the root. The diff was generated from a clean clone at the same commit.
+
+## CI (GitHub Actions)
+
+Every push, pull request and manual dispatch runs two jobs on GitHub's public-repo runners:
+
+- **wasm-repro**: checks out upstream `brainage-decomp-web` at commit `297fe8d`, applies `patches/andp-native.patch`, installs Emscripten 7.0.1 and rebuilds the WASM. The job fails unless the fresh `brainage.wasm` is byte-identical to `wasm/brainage.wasm` in this repo, and uploads the built file as an artifact.
+- **web-smoke**: installs Playwright Chromium and runs `tests/smoke.cjs` against a local server. It checks the `?lang=...` preselect, six language options, WASM asset delivery, rejection of an invalid ROM, and the error card for a failed `?rom=` URL fetch. No game ROM is needed.
+
+Run the browser smoke test locally with `cd tests && npm install && npx playwright install chromium && node smoke.cjs`.
 
 ## ROM identity
 

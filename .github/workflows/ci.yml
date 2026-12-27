@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wasm-repro:
+    name: Rebuild ANDP wasm from upstream + patch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Emscripten
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-7.0.1-${{ runner.os }}
+
+      - name: Install Emscripten 7.0.1
+        run: |
+          if [ ! -x "$HOME/emsdk/emsdk" ]; then
+            git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          fi
+          cd "$HOME/emsdk"
+          ./emsdk install 7.0.1
+          ./emsdk activate 7.0.1
+
+      - name: Fetch upstream brainage-decomp-web at pinned commit
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/rustygraham/brainage-decomp-web.git
+          git -C upstream fetch --depth 1 origin 297fe8d7dfb682a48c3db1c1c1e8495afe924fbb
+          git -C upstream checkout -q FETCH_HEAD
+
+      - name: Apply ANDP patch
+        run: git -C upstream apply --ignore-whitespace "$GITHUB_WORKSPACE/patches/andp-native.patch"
+
+      - name: Build wasm
+        run: |
+          cd upstream
+          python3 tools/build_wasm.py --emsdk "$HOME/emsdk" --jobs 4 --copy-web
+
+      - name: Committed wasm matches a fresh build
+        run: |
+          sha_build=$(sha256sum upstream/build/brainage.wasm | awk '{print $1}')
+          sha_repo=$(sha256sum wasm/brainage.wasm | awk '{print $1}')
+          echo "built:     $sha_build"
+          echo "committed: $sha_repo"
+          test "$sha_build" = "$sha_repo"
+
+      - name: Upload built wasm
+        uses: actions/upload-artifact@v4
+        with:
+          name: brainage-eu-wasm
+          path: upstream/build/brainage.wasm
+          if-no-files-found: error
+
+  web-smoke:
+    name: Browser smoke (URL params + intake gates)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright Chromium
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run smoke tests
+        working-directory: tests
+        run: node smoke.cjs

@@ -44,6 +44,7 @@ Getest op de schone build (headless Chrome via Playwright) op 26 december 2026:
 
 - **Titelscherm (alle talen):** schone EU-titel: oranje bovenbalk, witte achtergrond, "Dr Kawashima's BRAIN TRAINING / How Old Is Your Brain?", 3D-hoofd van Dr Kawashima, en beide copyrightregels "© 2005 - 2006 Nintendo" en "© 2006 NIKOLI Co.,Ltd." met de kop vrij van de tekst.
 
+- **Directe start:** `?lang=nl&rom=<CORS-URL>` startte de Nederlandse titel met beide copyrightregels en de kop vrij van de tekst, zonder klikken; `?lang=fr` kiest Frans vooraf in de gewone bestandskiezer-flow.
 - **English:** start naar het Europese titelscherm *Dr Kawashima's BRAIN TRAINING* / "How Old Is Your Brain?" met het EU-menu; Quick Play toont de EU-tekst "This is Quick Play mode..."; Quick Play -> Quick Training -> vraag naar schrijfhand ("Which hand do you use to write?", Left/Right) -> "Now I'll explain the training..." -> "Touch above to read more".
 - **Nederlands:** titelscherm "Hoe oud is uw brein?" met menu "Demoversie / Dagelijkse training / Sudoku / Download"; de Quick Play-intro toont de Nederlandse tekst "Dit is de Demo-versie. Handig om familie en vrienden te laten spelen." (uit `msg_normal_d.bmg`), touchknoppen "Einde / Meer / Demo hersenleeftijdstest / Demo training / Demo sudoku".
 - **Français:** het "Version Démo"-scherm en de knoppen "Fin / Démo Evaluation / Démo Entraînement / Démo Sudoku".
@@ -74,6 +75,7 @@ Gemeten met [`tools/analyze_rom.py`](tools/analyze_rom.py); details in [`docs/an
 - `tools/analyze_rom.py` - ROM-header, hashes, NitroFS-inventaris en ANDE-vergelijking.
 - `docs/analysis.md` - de metingen hierboven; `docs/port-plan.md` - native-poortnotities, geverifieerde grenzen en bouwstappen.
 - `reports/andp-analysis.json` - machinaal rapport (alleen hashes, namen en aantallen).
+- `.github/workflows/ci.yml`, `tests/` - CI voor de publieke repo: reproduceerbare WASM-buildcontrole en Playwright-browsersmoketests (zie hieronder).
 
 ## WASM opnieuw bouwen
 
@@ -87,6 +89,15 @@ python3 tools/build_wasm.py --emsdk ~/emsdk --jobs 8 --copy-web
 ```
 
 De aangepaste `web/`-uitvoer is wat deze repository op de root serveert. De diff is gemaakt tegen een schone clone op dezelfde commit.
+
+## CI (GitHub Actions)
+
+Elke push, pull request en handmatige dispatch start twee jobs op de publieke-repo-runners van GitHub:
+
+- **wasm-repro**: checkt upstream `brainage-decomp-web` uit op commit `297fe8d`, past `patches/andp-native.patch` toe, installeert Emscripten 7.0.1 en herbouwt de WASM. De job faalt tenzij de verse `brainage.wasm` byte-identiek is aan `wasm/brainage.wasm` in deze repo, en uploadt het gebouwde bestand als artifact.
+- **web-smoke**: installeert Playwright Chromium en draait `tests/smoke.cjs` tegen een lokale server. Het controleert de `?lang=...`-voorselectie, de zes taalkeuzes, levering van de WASM-assets, afwijzing van een ongeldige ROM en de foutkaart bij een mislukte `?rom=`-fetch. Er is geen game-ROM nodig.
+
+De browsersmoketest lokaal draaien: `cd tests && npm install && npx playwright install chromium && node smoke.cjs`.
 
 ## ROM-identiteit
 

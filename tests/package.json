@@ -1,0 +1,11 @@
+{
+  "name": "brainage-eu-web-tests",
+  "private": true,
+  "description": "ROM-free Playwright smoke tests for the native EU Brain Training web port",
+  "scripts": {
+    "test": "node smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}
