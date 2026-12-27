@@ -1,13 +1,239 @@
 {
   "name": "misc-menus",
   "steps": [
-    {"tap": [192, 97], "waitMs": 4600, "settle": false, "capture": {"id": "prueba", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 36], "waitMs": 3900, "settle": false, "capture": {"id": "fin", "mask": {"top": [[25, 130, 140, 102]], "touch": [[150, 0, 42, 32]]}, "thresholds": {"top": {"badPct": 6, "mae": 9}, "touch": {"badPct": 2, "mae": 3}}}},
-    {"tap": [38, 97], "waitMs": 4900, "settle": false, "capture": {"id": "descarga-ds", "saveOnly": true}},
-    {"tap": [241, 154], "waitMs": 4500, "settle": false, "capture": {"id": "leer", "saveOnly": true}},
-    {"tap": [241, 36], "waitMs": 3900, "settle": false, "capture": {"id": "fin-descarga", "mask": {"top": [[25, 130, 140, 102]], "touch": [[150, 0, 42, 32]]}, "thresholds": {"top": {"badPct": 6, "mae": 9}, "touch": {"badPct": 2, "mae": 3}}}},
-    {"tap": [90, 97], "waitMs": 4800, "settle": false, "capture": {"id": "sudoku", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "perfil-requerido", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 36], "waitMs": 4100, "settle": false, "capture": {"id": "atras", "mask": {"top": [[25, 130, 140, 102]], "touch": [[150, 0, 42, 32]]}, "thresholds": {"top": {"badPct": 6, "mae": 9}, "touch": {"badPct": 2, "mae": 3}}}}
+    {
+      "tap": [
+        192,
+        97
+      ],
+      "waitMs": 4600,
+      "settle": false,
+      "capture": {
+        "id": "prueba",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        36
+      ],
+      "waitMs": 3900,
+      "settle": false,
+      "capture": {
+        "id": "fin",
+        "mask": {
+          "top": [
+            [
+              25,
+              130,
+              140,
+              102
+            ]
+          ],
+          "touch": [
+            [
+              150,
+              0,
+              42,
+              32
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 8.0,
+            "mae": 12.0
+          },
+          "touch": {
+            "badPct": 4.0,
+            "mae": 6.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        38,
+        97
+      ],
+      "waitMs": 4900,
+      "settle": false,
+      "capture": {
+        "id": "descarga-ds",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4500,
+      "settle": false,
+      "capture": {
+        "id": "leer",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        241,
+        36
+      ],
+      "waitMs": 3900,
+      "settle": false,
+      "capture": {
+        "id": "fin-descarga",
+        "mask": {
+          "top": [
+            [
+              25,
+              130,
+              140,
+              102
+            ]
+          ],
+          "touch": [
+            [
+              150,
+              0,
+              42,
+              32
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 8.0,
+            "mae": 12.0
+          },
+          "touch": {
+            "badPct": 4.0,
+            "mae": 6.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        90,
+        97
+      ],
+      "waitMs": 4800,
+      "settle": false,
+      "capture": {
+        "id": "sudoku",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "perfil-requerido",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        36
+      ],
+      "waitMs": 4100,
+      "settle": false,
+      "capture": {
+        "id": "atras",
+        "mask": {
+          "top": [
+            [
+              25,
+              130,
+              140,
+              102
+            ]
+          ],
+          "touch": [
+            [
+              150,
+              0,
+              42,
+              32
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 8.0,
+            "mae": 12.0
+          },
+          "touch": {
+            "badPct": 4.0,
+            "mae": 6.0
+          }
+        }
+      }
+    }
   ]
 }

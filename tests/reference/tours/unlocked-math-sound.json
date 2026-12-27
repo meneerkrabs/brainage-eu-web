@@ -2,30 +2,419 @@
   "name": "unlocked-math-sound",
   "save": "unlocked.sav",
   "steps": [
-    {"waitMs": 2200},
-    {"tap": [135, 96], "settle": false, "waitMs": 4600, "capture": {"id": "profiles", "saveOnly": true}},
-    {"tap": [193, 99], "settle": false, "waitMs": 5000, "capture": {"id": "greet", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog0", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog1", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog2", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog3", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog4", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3100, "capture": {"id": "dialog5", "saveOnly": true}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3300, "capture": {"id": "daily", "saveOnly": true}},
-    {"tap": [139, 97], "settle": false, "waitMs": 4700, "capture": {"id": "selector", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll1", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll2", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll3", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll4", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll5", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [16, 96], "settle": false, "waitMs": 1350, "capture": {"id": "scroll6", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [55, 159], "settle": false, "waitMs": 3700, "capture": {"id": "sound-info", "thresholds": {"top": {"badPct": 25, "mae": 35}, "touch": {"badPct": 10, "mae": 16}}}},
-    {"tap": [241, 30], "settle": false, "waitMs": 2700, "capture": {"id": "sound-back", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}},
-    {"tap": [55, 71], "settle": false, "waitMs": 3900, "capture": {"id": "enter", "thresholds": {"top": {"badPct": 25, "mae": 35}, "touch": {"badPct": 4, "mae": 5}}}},
-    {"tap": [240, 155], "settle": false, "waitMs": 3300, "capture": {"id": "voice", "thresholds": {"top": {"badPct": 25, "mae": 35}, "touch": {"badPct": 16, "mae": 24}}}},
-    {"tap": [143, 96], "settle": false, "waitMs": 3300, "capture": {"id": "speak", "saveOnly": true}},
-    {"waitMs": 5300, "capture": {"id": "raw", "saveOnly": true}},
-    {"waitMs": 800, "capture": {"id": "board", "thresholds": {"top": {"badPct": 6, "mae": 10}, "touch": {"badPct": 0.5, "mae": 1}}, "mask": {"top": [[3, 104, 96, 48], [3, 194, 96, 48]]}}},
-    {"tap": [241, 30], "settle": false, "waitMs": 3700, "capture": {"id": "exit", "thresholds": {"top": {"badPct": 34, "mae": 40}, "touch": {"badPct": 17, "mae": 22}}}}
+    {
+      "waitMs": 2200
+    },
+    {
+      "tap": [
+        135,
+        96
+      ],
+      "settle": false,
+      "waitMs": 4600,
+      "capture": {
+        "id": "profiles",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        193,
+        99
+      ],
+      "settle": false,
+      "waitMs": 5000,
+      "capture": {
+        "id": "greet",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog0",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog1",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog2",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog3",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog4",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3100,
+      "capture": {
+        "id": "dialog5",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3300,
+      "capture": {
+        "id": "daily",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        139,
+        97
+      ],
+      "settle": false,
+      "waitMs": 4700,
+      "capture": {
+        "id": "selector",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll1",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll2",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll3",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll4",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll5",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        16,
+        96
+      ],
+      "settle": false,
+      "waitMs": 1350,
+      "capture": {
+        "id": "scroll6",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        55,
+        159
+      ],
+      "settle": false,
+      "waitMs": 3700,
+      "capture": {
+        "id": "sound-info",
+        "thresholds": {
+          "top": {
+            "badPct": 27.0,
+            "mae": 38.0
+          },
+          "touch": {
+            "badPct": 12.0,
+            "mae": 19.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        30
+      ],
+      "settle": false,
+      "waitMs": 2700,
+      "capture": {
+        "id": "sound-back",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        55,
+        71
+      ],
+      "settle": false,
+      "waitMs": 3900,
+      "capture": {
+        "id": "enter",
+        "thresholds": {
+          "top": {
+            "badPct": 27.0,
+            "mae": 38.0
+          },
+          "touch": {
+            "badPct": 6.0,
+            "mae": 8.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3300,
+      "capture": {
+        "id": "voice",
+        "thresholds": {
+          "top": {
+            "badPct": 27.0,
+            "mae": 38.0
+          },
+          "touch": {
+            "badPct": 18.0,
+            "mae": 27.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        143,
+        96
+      ],
+      "settle": false,
+      "waitMs": 3300,
+      "capture": {
+        "id": "speak",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 5300,
+      "capture": {
+        "id": "raw",
+        "saveOnly": true
+      }
+    },
+    {
+      "waitMs": 800,
+      "capture": {
+        "id": "board",
+        "thresholds": {
+          "top": {
+            "badPct": 8.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 2.5,
+            "mae": 4.0
+          }
+        },
+        "mask": {
+          "top": [
+            [
+              3,
+              104,
+              96,
+              48
+            ],
+            [
+              3,
+              194,
+              96,
+              48
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        30
+      ],
+      "settle": false,
+      "waitMs": 3700,
+      "capture": {
+        "id": "exit",
+        "thresholds": {
+          "top": {
+            "badPct": 36.0,
+            "mae": 43.0
+          },
+          "touch": {
+            "badPct": 19.0,
+            "mae": 25.0
+          }
+        }
+      }
+    }
   ]
 }

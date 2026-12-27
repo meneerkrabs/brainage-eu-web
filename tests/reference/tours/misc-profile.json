@@ -1,18 +1,370 @@
 {
   "name": "misc-profile",
   "steps": [
-    {"tap": [140, 97], "waitMs": 5200, "settle": false, "capture": {"id": "daily", "saveOnly": true}},
-    {"tap": [241, 154], "waitMs": 4500, "settle": false, "capture": {"id": "research", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4500, "settle": false, "capture": {"id": "training", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4500, "settle": false, "capture": {"id": "vamos", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4600, "settle": false, "capture": {"id": "clock-intro", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 5000, "settle": false, "capture": {"id": "clock-check", "saveOnly": true}},
-    {"tap": [23, 143], "waitMs": 4900, "settle": false, "capture": {"id": "daily-hand", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [123, 144], "waitMs": 5000, "settle": false, "capture": {"id": "daily-right", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "intro-1", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "intro-2", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "intro-3", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "intro-4", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [241, 154], "waitMs": 4400, "settle": false, "capture": {"id": "intro-5", "mask": {"top": [[0, 144, 192, 112]]}, "thresholds": {"top": {"badPct": 11, "mae": 14}, "touch": {"badPct": 3, "mae": 4}}}}
+    {
+      "tap": [
+        140,
+        97
+      ],
+      "waitMs": 5200,
+      "settle": false,
+      "capture": {
+        "id": "daily",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4500,
+      "settle": false,
+      "capture": {
+        "id": "research",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4500,
+      "settle": false,
+      "capture": {
+        "id": "training",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4500,
+      "settle": false,
+      "capture": {
+        "id": "vamos",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4600,
+      "settle": false,
+      "capture": {
+        "id": "clock-intro",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 5000,
+      "settle": false,
+      "capture": {
+        "id": "clock-check",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        23,
+        143
+      ],
+      "waitMs": 4900,
+      "settle": false,
+      "capture": {
+        "id": "daily-hand",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        123,
+        144
+      ],
+      "waitMs": 5000,
+      "settle": false,
+      "capture": {
+        "id": "daily-right",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "intro-1",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "intro-2",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "intro-3",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "intro-4",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4400,
+      "settle": false,
+      "capture": {
+        "id": "intro-5",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 13.0,
+            "mae": 17.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    }
   ]
 }

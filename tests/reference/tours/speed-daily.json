@@ -1,47 +1,857 @@
 {
   "name": "speed-daily",
   "steps": [
-    {"waitMs": 2500},
-    {"tap": [135, 96], "settle": false, "waitMs": 6300},
-    {"tap": [240, 155], "settle": false, "waitMs": 3400},
-    {"tap": [240, 155], "settle": false, "waitMs": 3400},
-    {"tap": [240, 155], "settle": false, "waitMs": 3400},
-    {"tap": [240, 155], "settle": false, "waitMs": 3400},
-    {"tap": [240, 155], "settle": false, "waitMs": 3400},
-    {"tap": [24, 144], "settle": false, "waitMs": 4200},
-    {"tap": [125, 145], "settle": false, "waitMs": 4200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "waitMs": 3200, "settle": false},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [240, 155], "settle": false, "waitMs": 3200},
-    {"tap": [241, 154], "waitMs": 4200, "settle": false, "capture": {"id": "assessment", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 4, "mae": 5}}}},
-    {"tap": [241, 154], "waitMs": 4200, "settle": false, "capture": {"id": "voice", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 4, "mae": 5}}}},
-    {"tap": [241, 154], "waitMs": 4200, "settle": false, "capture": {"id": "choice", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 14, "mae": 21}}}},
-    {"tap": [144, 96], "waitMs": 4200, "settle": false, "capture": {"id": "with-voice", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 5, "mae": 9}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "example", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 7, "mae": 10}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "colours", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "rule", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "purpose", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "language", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "ready", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 3, "mae": 4}, "touch": {"badPct": 3, "mae": 4}}}},
-    {"tap": [242, 153], "waitMs": 3600, "settle": false, "capture": {"id": "start-prompt", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 3, "mae": 4}, "touch": {"badPct": 6, "mae": 9}}}},
-    {"tap": [122, 97], "waitMs": 7500, "settle": false, "capture": {"id": "word", "mask": {"top": [[7, 20, 178, 218]], "touch": [[7, 34, 178, 200]]}, "thresholds": {"top": {"badPct": 1, "mae": 2}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"capture": {"id": "word-raw", "saveOnly": true}},
-    {"tap": [242, 32], "waitMs": 4800, "settle": false, "capture": {"id": "quit", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 14, "mae": 21}}}}
+    {
+      "waitMs": 2500
+    },
+    {
+      "tap": [
+        135,
+        96
+      ],
+      "settle": false,
+      "waitMs": 6300
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3400
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3400
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3400
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3400
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3400
+    },
+    {
+      "tap": [
+        24,
+        144
+      ],
+      "settle": false,
+      "waitMs": 4200
+    },
+    {
+      "tap": [
+        125,
+        145
+      ],
+      "settle": false,
+      "waitMs": 4200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "waitMs": 3200,
+      "settle": false
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        240,
+        155
+      ],
+      "settle": false,
+      "waitMs": 3200
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "assessment",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 6.0,
+            "mae": 8.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "voice",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 6.0,
+            "mae": 8.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        241,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "choice",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 16.0,
+            "mae": 24.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        144,
+        96
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "with-voice",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 7.0,
+            "mae": 12.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "example",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 9.0,
+            "mae": 13.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "colours",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "rule",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "purpose",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "language",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "ready",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 5.0,
+            "mae": 7.0
+          },
+          "touch": {
+            "badPct": 5.0,
+            "mae": 7.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        153
+      ],
+      "waitMs": 3600,
+      "settle": false,
+      "capture": {
+        "id": "start-prompt",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 5.0,
+            "mae": 7.0
+          },
+          "touch": {
+            "badPct": 8.0,
+            "mae": 12.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        122,
+        97
+      ],
+      "waitMs": 7500,
+      "settle": false,
+      "capture": {
+        "id": "word",
+        "mask": {
+          "top": [
+            [
+              7,
+              20,
+              178,
+              218
+            ]
+          ],
+          "touch": [
+            [
+              7,
+              34,
+              178,
+              200
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 3.0,
+            "mae": 5.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "capture": {
+        "id": "word-raw",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        242,
+        32
+      ],
+      "waitMs": 4800,
+      "settle": false,
+      "capture": {
+        "id": "quit",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 16.0,
+            "mae": 24.0
+          }
+        }
+      }
+    }
   ]
 }

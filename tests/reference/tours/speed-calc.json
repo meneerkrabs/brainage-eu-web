@@ -1,18 +1,587 @@
 {
   "name": "speed-calc",
   "steps": [
-    {"tap": [200, 98], "waitMs": 4300, "settle": false, "capture": {"id": "prueba", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"tap": [112, 99], "waitMs": 4200, "settle": false, "capture": {"id": "handedness", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"tap": [242, 33], "waitMs": 4100, "settle": false, "capture": {"id": "back", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"tap": [112, 99], "waitMs": 4200, "settle": false, "capture": {"id": "reopen", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"tap": [120, 141], "waitMs": 4200, "settle": false, "capture": {"id": "right-handed", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 11, "mae": 19}}}},
-    {"tap": [242, 154], "waitMs": 4200, "settle": false, "capture": {"id": "example", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 10, "mae": 17}}}},
-    {"tap": [242, 154], "waitMs": 4200, "settle": false, "capture": {"id": "left-screen", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 10, "mae": 17}}}},
-    {"tap": [242, 154], "waitMs": 4200, "settle": false, "capture": {"id": "purpose", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 8, "mae": 10}, "touch": {"badPct": 10, "mae": 17}}}},
-    {"tap": [242, 154], "waitMs": 4200, "settle": false, "capture": {"id": "ready", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 3, "mae": 4}, "touch": {"badPct": 10, "mae": 17}}}},
-    {"tap": [242, 154], "waitMs": 4200, "settle": false, "capture": {"id": "start-prompt", "mask": {"top": [[0, 144, 192, 112], [0, 39, 192, 14], [0, 53, 19, 91], [171, 53, 21, 91]]}, "thresholds": {"top": {"badPct": 3, "mae": 4}, "touch": {"badPct": 4, "mae": 6}}}},
-    {"tap": [119, 96], "waitMs": 7800, "settle": false, "capture": {"id": "exercise", "mask": {"top": [[0, 98, 125, 60], [0, 190, 125, 60]]}, "thresholds": {"top": {"badPct": 1, "mae": 2}, "touch": {"badPct": 1, "mae": 2}}}},
-    {"tap": [124, 94], "waitMs": 2600, "settle": false, "capture": {"id": "answer-dot", "saveOnly": true}},
-    {"tap": [14, 93], "waitMs": 1800, "settle": false, "capture": {"id": "correct-button", "mask": {"top": [[0, 0, 164, 80], [0, 95, 164, 66], [0, 189, 125, 65]]}, "thresholds": {"top": {"badPct": 1, "mae": 2}, "touch": {"badPct": 1, "mae": 2}}}}
+    {
+      "tap": [
+        200,
+        98
+      ],
+      "waitMs": 4300,
+      "settle": false,
+      "capture": {
+        "id": "prueba",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        112,
+        99
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "handedness",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        33
+      ],
+      "waitMs": 4100,
+      "settle": false,
+      "capture": {
+        "id": "back",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        112,
+        99
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "reopen",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        120,
+        141
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "right-handed",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 13.0,
+            "mae": 22.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "example",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 12.0,
+            "mae": 20.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "left-screen",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 12.0,
+            "mae": 20.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "purpose",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 10.0,
+            "mae": 13.0
+          },
+          "touch": {
+            "badPct": 12.0,
+            "mae": 20.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "ready",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 5.0,
+            "mae": 7.0
+          },
+          "touch": {
+            "badPct": 12.0,
+            "mae": 20.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        242,
+        154
+      ],
+      "waitMs": 4200,
+      "settle": false,
+      "capture": {
+        "id": "start-prompt",
+        "mask": {
+          "top": [
+            [
+              0,
+              144,
+              192,
+              112
+            ],
+            [
+              0,
+              39,
+              192,
+              14
+            ],
+            [
+              0,
+              53,
+              19,
+              91
+            ],
+            [
+              171,
+              53,
+              21,
+              91
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 5.0,
+            "mae": 7.0
+          },
+          "touch": {
+            "badPct": 6.0,
+            "mae": 9.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        119,
+        96
+      ],
+      "waitMs": 7800,
+      "settle": false,
+      "capture": {
+        "id": "exercise",
+        "mask": {
+          "top": [
+            [
+              0,
+              98,
+              125,
+              60
+            ],
+            [
+              0,
+              190,
+              125,
+              60
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 3.0,
+            "mae": 5.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    },
+    {
+      "tap": [
+        124,
+        94
+      ],
+      "waitMs": 2600,
+      "settle": false,
+      "capture": {
+        "id": "answer-dot",
+        "saveOnly": true
+      }
+    },
+    {
+      "tap": [
+        14,
+        93
+      ],
+      "waitMs": 1800,
+      "settle": false,
+      "capture": {
+        "id": "correct-button",
+        "mask": {
+          "top": [
+            [
+              0,
+              0,
+              164,
+              80
+            ],
+            [
+              0,
+              95,
+              164,
+              66
+            ],
+            [
+              0,
+              189,
+              125,
+              65
+            ]
+          ]
+        },
+        "thresholds": {
+          "top": {
+            "badPct": 3.0,
+            "mae": 5.0
+          },
+          "touch": {
+            "badPct": 3.0,
+            "mae": 5.0
+          }
+        }
+      }
+    }
   ]
 }

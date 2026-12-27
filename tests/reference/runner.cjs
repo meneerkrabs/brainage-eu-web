@@ -207,6 +207,17 @@ async function waitEjsChange(page, before, maxMs = 8000) {
   return { changed: false, screens: last };
 }
 
+async function waitNativeChange(page, before, maxMs = 8000) {
+  const deadline = Date.now() + maxMs;
+  let last = await nativeCanvas(page);
+  while (Date.now() < deadline) {
+    await sleep(280);
+    last = await nativeCanvas(page);
+    if (compare(before.top, last.top, null).badPct > 2 || compare(before.touch, last.touch, null).badPct > 2) return { changed: true, screens: last };
+  }
+  return { changed: false, screens: last };
+}
+
 const results = [];
 let resultCounter = 0;
 function record(name, score, thresholds) {
@@ -431,55 +442,60 @@ async function seedEjs(page, bytes) {
       }
 
       // ---------- Manifest driven interaction tour ----------
+      await epage.bringToFront();
       await settleEjs(epage, 20000);
       let lastE = await eCanvas(epage);
+      await npage.bringToFront();
+      let lastN = await nativeCanvas(npage);
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
         for (const step of data.steps || []) {
           if (step.tap) {
             const [rx, ry] = step.tap;
-            const beforeE = lastE;
+            const beforeE = lastE, beforeN = lastN;
             const t0 = Date.now();
-            if (process.env.REFERENCE_DEBUG) {
-              const info = await epage.evaluate(() => {
-                const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-                return { frame: gm && gm.getFrameNum ? gm.getFrameNum() : null, vis: document.visibilityState, focus: document.hasFocus() };
-              });
-              console.log("DEBUG before tap", rx, ry, JSON.stringify(info));
-            }
+            await npage.bringToFront();
             await nativeTapRaw(npage, rx, ry);
+            await epage.bringToFront();
             await eTapRaw(epage, rx, ry);
+            const changeTimeout = Math.min(20000, Math.max(8000, (step.waitMs || 0) + 4000));
             if (step.settle !== false) {
+              await epage.bringToFront();
               let ch = await waitEjsChange(epage, beforeE, step.changeMs || 8000);
               if (!ch.changed) {
                 await eTapRaw(epage, rx, ry);
                 ch = await waitEjsChange(epage, beforeE, Math.max(step.changeMs || 8000, 10000));
               }
-              await Promise.all([settleNative(npage, step.settleMs || 18000), settleEjs(epage, step.settleMs || 18000)]);
+              await settleEjs(epage, step.settleMs || 18000);
               lastE = await eCanvas(epage);
-              if (process.env.REFERENCE_DEBUG) {
-                const info2 = await epage.evaluate(() => {
-                  const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-                  return { frame: gm && gm.getFrameNum ? gm.getFrameNum() : null, vis: document.visibilityState, focus: document.hasFocus() };
-                });
-                console.log("DEBUG after tap", rx, ry, JSON.stringify(info2));
-              }
+              await npage.bringToFront();
+              await waitNativeChange(npage, beforeN, changeTimeout);
+              await settleNative(npage, step.settleMs || 18000);
+              lastN = await nativeCanvas(npage);
             } else {
               const wait = step.waitMs || 0;
-              let ch = await waitEjsChange(epage, beforeE, Math.min(20000, Math.max(8000, wait + 4000)));
+              await epage.bringToFront();
+              let ch = await waitEjsChange(epage, beforeE, changeTimeout);
               if (!ch.changed) {
                 await eTapRaw(epage, rx, ry);
                 ch = await waitEjsChange(epage, beforeE, Math.min(25000, Math.max(12000, wait + 8000)));
               }
+              await npage.bringToFront();
+              await waitNativeChange(npage, beforeN, changeTimeout);
               const rem = wait - (Date.now() - t0);
               if (rem > 0) await sleep(rem);
+              lastN = await nativeCanvas(npage);
+              await epage.bringToFront();
               lastE = await eCanvas(epage);
             }
           }
           if (step.waitMs && !step.tap) await sleep(step.waitMs);
           if (step.capture) {
             const cap = typeof step.capture === "string" ? { id: step.capture } : step.capture;
-            const native = await nativeCanvas(npage), ref = await eCanvas(epage);
+            await npage.bringToFront();
+            const native = await nativeCanvas(npage);
+            await epage.bringToFront();
+            const ref = await eCanvas(epage);
             let nt = maskPng(native.top, cap.mask && cap.mask.top), nb = maskPng(native.touch, cap.mask && cap.mask.touch);
             let rt = maskPng(ref.top, cap.mask && cap.mask.top), rb = maskPng(ref.touch, cap.mask && cap.mask.touch);
             const th = cap.thresholds || { top: { badPct: 15, mae: 18 }, touch: { badPct: 15, mae: 18 } };
