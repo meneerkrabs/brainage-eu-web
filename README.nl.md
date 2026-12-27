@@ -10,6 +10,8 @@ Onderzoek, gereedschap en een speelbare browserbuild voor de Europese Nintendo D
 
 Laad je eigen Europese `.nds`-dump (gamecode `ANDP`) en speel. De pagina draait de ROM in een EmulatorJS-/DeSmuME-WebAssembly-core ([`index.html`](index.html)); je bestand blijft in de browser en alle zes talen van de Europese release werken. Druk na het kiezen van een taal op **Rotate 90°** voor de boekweergave van het spel.
 
+Geverifieerd op de live pagina: de Europese taalkeuze toont alle zes talen; **English** komt op het Europese titelscherm met menu (Quick Play, Daily Training, Sudoku, Download); **Nederlands** komt op de Nederlandse gezondheids- en veiligheidswaarschuwing met de aanraakprompt.
+
 Deze speler gebruikt een emulator, niet de native decompilatiepoort waar dit project mee begon. De native route is niet af: de gedecodeerde Amerikaanse (`ANDE`) gamecode start de Europese (`ANDP`)-ROM wel tot het Amerikaanse titelscherm en reageert op aanraking, maar loopt vast zodra een modus start, en de EU-taal keuzecode bestaat niet in de ANDE-decomp. Zie [`docs/port-plan.md`](docs/port-plan.md) voor wat er geprobeerd is en [`docs/analysis.md`](docs/analysis.md) voor de metingen aan de ROM. De secties hieronder beschrijven dat onderzoek.
 
 ## Waarom de EU-ROM niet zomaar in de US-WASM past

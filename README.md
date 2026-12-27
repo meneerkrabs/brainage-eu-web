@@ -10,6 +10,8 @@ Research, tooling and a playable browser build for the European Nintendo DS rele
 
 Load your own European `.nds` dump (game code `ANDP`) and play. The page runs the ROM in an EmulatorJS / DeSmuME WebAssembly core ([`index.html`](index.html)); your file stays in the browser and all six languages of the European release work. After picking a language, press **Rotate 90°** for the game's book layout.
 
+Verified on the live page: the European language picker shows all six languages; choosing **English** reaches the European title screen and its menu (Quick Play, Daily Training, Sudoku, Download); choosing **Nederlands** reaches the Dutch health-and-safety warning and its touch prompt.
+
 This player is emulator-based, not the native decompilation port this repo started on. The native route is unfinished: the USA (`ANDE`) decompiled game code boots the European (`ANDP`) ROM to the US title screen and reacts to touch, but hangs when a mode starts, and the EU language-select code has no equivalent in the ANDE decomp. See [`docs/port-plan.md`](docs/port-plan.md) for what was tried and [`docs/analysis.md`](docs/analysis.md) for the ROM measurements. The sections below describe that research.
 
 ## Why the EU ROM cannot simply be dropped into the US WASM
