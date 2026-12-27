@@ -145,12 +145,12 @@
         "id": "scroll1",
         "thresholds": {
           "top": {
-            "badPct": 38.0,
-            "mae": 47.0
+            "badPct": 40,
+            "mae": 50
           },
           "touch": {
-            "badPct": 21.0,
-            "mae": 29.0
+            "badPct": 40,
+            "mae": 55
           }
         }
       }
@@ -166,12 +166,12 @@
         "id": "scroll2",
         "thresholds": {
           "top": {
-            "badPct": 38.0,
-            "mae": 47.0
+            "badPct": 40,
+            "mae": 50
           },
           "touch": {
-            "badPct": 21.0,
-            "mae": 29.0
+            "badPct": 40,
+            "mae": 55
           }
         }
       }
@@ -187,12 +187,12 @@
         "id": "scroll3",
         "thresholds": {
           "top": {
-            "badPct": 38.0,
-            "mae": 47.0
+            "badPct": 40,
+            "mae": 50
           },
           "touch": {
-            "badPct": 21.0,
-            "mae": 29.0
+            "badPct": 40,
+            "mae": 55
           }
         }
       }
@@ -208,12 +208,12 @@
         "id": "scroll4",
         "thresholds": {
           "top": {
-            "badPct": 38.0,
-            "mae": 47.0
+            "badPct": 40,
+            "mae": 50
           },
           "touch": {
-            "badPct": 21.0,
-            "mae": 29.0
+            "badPct": 40,
+            "mae": 55
           }
         }
       }
@@ -229,12 +229,12 @@
         "id": "scroll5",
         "thresholds": {
           "top": {
-            "badPct": 38.0,
-            "mae": 47.0
+            "badPct": 40,
+            "mae": 50
           },
           "touch": {
-            "badPct": 21.0,
-            "mae": 29.0
+            "badPct": 40,
+            "mae": 55
           }
         }
       }

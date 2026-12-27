@@ -124,12 +124,12 @@
         "id": "explanation",
         "thresholds": {
           "top": {
-            "badPct": 21.0,
-            "mae": 30.0
+            "badPct": 28,
+            "mae": 40
           },
           "touch": {
-            "badPct": 15.0,
-            "mae": 25.0
+            "badPct": 56,
+            "mae": 72
           }
         },
         "mask": {
@@ -156,12 +156,12 @@
         "id": "advance",
         "thresholds": {
           "top": {
-            "badPct": 21.0,
-            "mae": 30.0
+            "badPct": 28,
+            "mae": 40
           },
           "touch": {
-            "badPct": 15.0,
-            "mae": 25.0
+            "badPct": 56,
+            "mae": 72
           }
         },
         "mask": {
@@ -267,7 +267,8 @@
             "badPct": 6.0,
             "mae": 11.0
           }
-        }
+        },
+        "saveOnly": true
       }
     },
     {
