@@ -180,6 +180,18 @@ async function waitEjsLanguageScreen(page) {
   throw new Error("EJS language screen did not appear");
 }
 
+
+async function waitEjsChange(page, before, maxMs = 8000) {
+  const deadline = Date.now() + maxMs;
+  let last = null;
+  while (Date.now() < deadline) {
+    await sleep(280);
+    last = await eCanvas(page);
+    if (compare(before.top, last.top, null).badPct > 2 || compare(before.touch, last.touch, null).badPct > 2) return last;
+  }
+  return last;
+}
+
 const results = [];
 let resultCounter = 0;
 function record(name, score, thresholds) {
@@ -372,7 +384,7 @@ async function seedEjs(page, bytes) {
       const best = {};
       for (const key of Object.keys(targets)) best[key] = null;
       let titleConfirmed = 0, unchanged = 0, clickedAt = Date.now();
-      const ejsDeadline = Date.now() + 150000;
+      const ejsDeadline = Date.now() + 300000;
       while (Date.now() < ejsDeadline) {
         const screens = await eCanvas(epage);
         for (const key of Object.keys(targets)) {
@@ -402,20 +414,29 @@ async function seedEjs(page, bytes) {
           await epage.evaluate(() => {
             const gm = window.EJS_emulator.gameManager;
             gm.setFastForwardRatio(0);
-            gm.toggleFastForward(1);
           });
         } catch (e) {}
       }
+      let lastE = await eCanvas(epage);
       for (const { file, data } of tours) {
         console.log(`tour ${data.name || path.basename(file)}: ${(data.steps || []).length} steps`);
         for (const step of data.steps || []) {
           if (step.tap) {
             const [rx, ry] = step.tap;
+            const beforeE = lastE;
+            const t0 = Date.now();
             await nativeTapRaw(npage, rx, ry);
             await eTapRaw(epage, rx, ry);
-            if (step.waitMs) await sleep(step.waitMs);
             if (step.settle !== false) {
+              await waitEjsChange(epage, beforeE, step.changeMs || 10000);
               await Promise.all([settleNative(npage, step.settleMs || 18000), settleEjs(epage, step.settleMs || 18000)]);
+              lastE = await eCanvas(epage);
+            } else {
+              const wait = step.waitMs || 0;
+              await waitEjsChange(epage, beforeE, Math.min(20000, Math.max(8000, wait + 4000)));
+              const rem = wait - (Date.now() - t0);
+              if (rem > 0) await sleep(rem);
+              lastE = await eCanvas(epage);
             }
           }
           if (step.waitMs && !step.tap) await sleep(step.waitMs);
