@@ -326,6 +326,7 @@ const el = {
   setVolume: $("#set-volume"),
   setVolumeOut: $("#set-volume-out"),
   setMic: $("#set-mic"),
+  btnMic: $("#btn-mic"),
   setMicStatus: $("#set-mic-status"),
   setMicMeter: $("#set-mic-meter"),
   setPause: $("#set-pause"),
@@ -3259,6 +3260,10 @@ el.setMic.addEventListener("click", () => {
   if (micOn()) disableMic("off");
   else enableMic();
 });
+el.btnMic?.addEventListener("click", () => {
+  if (micOn()) disableMic("off");
+  else enableMic();
+});
 
 /* ---- Developer View collapsible sidebars (Inspector Left · Settings Right) ---- */
 function setDevPanels(inspectorOpenNext, settingsOpenNext) {
@@ -3557,6 +3562,11 @@ function render() {
     denied: "Permission needed",
   };
   el.setMic.setAttribute("aria-checked", String(micOn()));
+  if (el.btnMic) {
+    el.btnMic.setAttribute("aria-pressed", String(micOn()));
+    el.btnMic.setAttribute("aria-label", micOn() ? "Microphone on" : "Microphone off");
+    el.btnMic.title = micOn() ? "Microphone on" : "Microphone off";
+  }
   el.setMicStatus.dataset.state = state.mic;
   el.setMicStatus.lastChild.textContent = micLabels[state.mic];
   el.setMicMeter.dataset.off = String(state.mic !== "active");

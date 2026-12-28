@@ -113,7 +113,7 @@ index 189fd1e..c639cdf 100644
 +    return g_eu_language;
  }
 diff --git a/src/decomp/game/mic_rec_engine.c b/src/decomp/game/mic_rec_engine.c
-index a40be86..c32411a 100644
+index a40be86..6f4d7d4 100644
 --- a/src/decomp/game/mic_rec_engine.c
 +++ b/src/decomp/game/mic_rec_engine.c
 @@ -41,6 +41,17 @@ extern int Asr_FinalizeEngine(void *p);
@@ -149,8 +149,8 @@ index a40be86..c32411a 100644
  
 +static const char *const eu_col_en_s[] = { "blue", "#blU", "#blUU", "bloo", "red", "yellow", "black", "bla", 0 };
 +static const s32 eu_col_en_id[] = { 1, 1, 1, 1, 2, 3, 4, 4 };
-+static const char *const eu_col_nl_s[] = { "#blaU", "#OUt", "#ROU", "#Ro:t", "#RaUt", "#hEl", "#he:l", "#hEUl", "#zvat", "#svat", 0 };
-+static const s32 eu_col_nl_id[] = { 1, 2, 2, 2, 2, 3, 3, 3, 4, 4 };
++static const char *const eu_col_nl_s[] = { "#blaU", "#r@Ut", "#rO:t", "#r@Ud", "#geIl", "#heIl", "#gI@l", "#zw{rt", "#zwA:rt", "#sw{rt", 0 };
++static const s32 eu_col_nl_id[] = { 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
 +static const char *const eu_col_fr_s[] = { "bleu", "#bl@", "#b@l@", "#b@l9", "#b9l@", "#b9l9", "rouge", "jaune", "noir", 0 };
 +static const s32 eu_col_fr_id[] = { 1, 1, 1, 1, 1, 1, 2, 3, 4 };
 +static const char *const eu_col_es_s[] = { "azul", "rojo", "amarillo", "negro", "#suegro", "#alegro", "#megro", "#migro", "#nekro", "#nigro", "#nikro", 0 };
@@ -161,8 +161,8 @@ index a40be86..c32411a 100644
 +static const s32 eu_col_it_id[] = { 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4 };
 +static const char *const eu_num_en_s[] = { "zero", "one", "two", "#tju:", "#t@U", "#du:", "#d@U", "three", "four", "five", "six", "seven", "eight", "nine", "ten", 0 };
 +static const s32 eu_num_en_id[] = { 0, 1, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-+static const char *const eu_num_nl_s[] = { "#n@l", "#nU", "#nUl", "#nu:l", "#n2:Ul", "#EIn", "#tUe:", "#tve:", "#tve:I", "#tvE", "#dRi:", "#dRI", "#dI", "#dRRi:", "#dRe:", "#dIRi:", "#dURI", "#dIlI", "#dRe:I", "#vi:R", "#fi:R", "#fi:", "#vi:R@", "#vi:@", "#fi:R@", "#fi:@", "#vaIf", "#faIf", "#va:If", "#fa:If", "#ve:If", "#fe:If", "#zEs", "#z9s", "#ze:s", "#ze:vYn", "#se:vYn", "#ze:fYn", "#se:fYn", "#z2:v@n", "#z2:v@", "#s2:v@n", "#s2:v@", "#ze:vY", "#se:vY", "#ze:fY", "#se:fY", "#axt", "#a:xt", "#ne:h@", "#ti:n", 0 };
-+static const s32 eu_num_nl_id[] = { 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 9, 10 };
++static const char *const eu_num_nl_s[] = { "#nVl", "#nu:l", "#eIn", "#Vn", "#tveI", "#tvi:", "#dri:", "#vi:r", "#vI@", "#vaIf", "#veIf", "#zes", "#zeIv@n", "#zev@n", "#Qkt", "#neIg@n", "#ti:n", 0 };
++static const s32 eu_num_nl_id[] = { 0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 10 };
 +static const char *const eu_num_fr_s[] = { "z\xe9ro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", 0 };
 +static const s32 eu_num_fr_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 +static const char *const eu_num_es_s[] = { "cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", 0 };
@@ -173,7 +173,7 @@ index a40be86..c32411a 100644
 +static const s32 eu_num_it_id[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 +static const char *const eu_greet_en_s[] = { "doctor kawashima", "doctor", "kawashima", "glasses glasses", 0 };
 +static const s32 eu_greet_en_id[] = { 1, 2, 3, 4 };
-+static const char *const eu_greet_nl_s[] = { "#dOktORka:Ua:si:ma:", "#dOktOR", "#ka:Ua:si:ma:", "#bRIli:", 0 };
++static const char *const eu_greet_nl_s[] = { "#dQkt@kaUSi:m@", "#dQkt@", "#kaUSi:m@", "#brIl", 0 };
 +static const s32 eu_greet_nl_id[] = { 1, 2, 3, 4 };
 +static const char *const eu_greet_fr_s[] = { "docteur kawashima", "docteur", "kawashima", "Lunettes lunettes", 0 };
 +static const s32 eu_greet_fr_id[] = { 1, 2, 3, 4 };
@@ -267,6 +267,24 @@ index a40be86..c32411a 100644
          while (s->strTbl[i] != 0) {
              p += sprintf(p, data_020cc824, i + 1, s->strTbl[i]) + 1;
              s->f2e++;
+diff --git a/src/decomp/game/kawashima_scene_render.c b/src/decomp/game/kawashima_scene_render.c
+index 51f492f..a539b41 100644
+--- a/src/decomp/game/kawashima_scene_render.c
++++ b/src/decomp/game/kawashima_scene_render.c
+@@ -399,6 +399,13 @@ void KawashimaScene_RenderSprites(GameScene5AFEC *self) {
+         }
+     }
+ 
++    if (self->fea0 == 3) {
++        SpriteGroup_SelectSprite(self, 1, 0, 20);
++        self->f258 = 0x80000;
++        self->f25c = 0x60000;
++        SpriteGroup_SubmitSprite(self);
++    }
++
+     switch (self->fea0) {
+     case 4:
+     case 8:
 diff --git a/src/platform/web_main.c b/src/platform/web_main.c
 index 16eb4ef..de97af9 100644
 --- a/src/platform/web_main.c

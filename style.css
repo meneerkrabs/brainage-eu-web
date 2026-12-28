@@ -337,7 +337,7 @@ h1, h2, h3, p { margin: 0; }
 /* Sound on/off icon pairs */
 .icon--off, [aria-pressed="false"] > .icon--on { display: none; }
 [aria-pressed="false"] > .icon--off { display: block; }
-#btn-sound[aria-pressed="false"] { color: var(--ink-3); }
+#btn-sound[aria-pressed="false"], #btn-mic[aria-pressed="false"] { color: var(--ink-3); }
 
 /* Light / Dark toggle icon pair */
 .icon-btn--theme .icon--dark { display: none; }
