@@ -682,7 +682,7 @@ index 5f97f58..8dce7fc 100644
  const SHELL_PATHS = [
    "./",
 diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
-index deb1dc5..55ae510 100644
+index deb1dc5..c92871d 100644
 --- a/src/platform/hle/hle_fs.c
 +++ b/src/platform/hle/hle_fs.c
 @@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
@@ -759,7 +759,7 @@ index deb1dc5..55ae510 100644
  const char *hle_fs_get_recent_path(uint32_t idx) {
      uint32_t total = hle_fs_get_recent_count();
      if (idx >= total) {
-@@ -326,6 +386,132 @@ void FS_InitFile(void *file_ctx) {
+@@ -326,6 +386,139 @@ void FS_InitFile(void *file_ctx) {
      }
  }
  
@@ -815,6 +815,13 @@ index deb1dc5..55ae510 100644
 +        memcmp(rel, "/data/Title/Logo_ch.cmp", lr) == 0) {
 +        return 0;
 +    }
++    /* Guide scenes load Guide_ch.cmp as the shared highlight/frame bank at
++     * OBJ offset 0 and Guide_<lang>_ch.cmp separately at offset 0x3000. */
++    if (lr == sizeof("/data/Menu/Guide/Guide_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/Guide/Guide_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
 +    /* EU DocDialog loads Stay_ch.cmp as the shared base char bank for the
 +     * guide bubble and frame art. The localized Stay_<lang>_ch.cmp is the
 +     * small button sheet used by later scenes and must not replace it here. */
@@ -892,7 +899,7 @@ index deb1dc5..55ae510 100644
  int32_t FS_OpenFile(void *file_ctx, const char *path) {
      uint32_t *words = (uint32_t *)file_ctx;
      const NitroFsArchive *arc = &g_rom_arc;
-@@ -367,15 +553,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+@@ -367,15 +560,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
          return 0;
      }
  
