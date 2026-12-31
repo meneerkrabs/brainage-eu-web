@@ -10,7 +10,7 @@
  *   refresh on HTTPS hosts.
  */
 
-const CACHE_NAME = "brainage-eu-pwa-v9";
+const CACHE_NAME = "brainage-eu-pwa-v10";
 
 const SHELL_PATHS = [
   "./",
@@ -20,6 +20,7 @@ const SHELL_PATHS = [
   "./nds-header.js",
   "./audio-worklet.js",
   "./mic-worklet.js",
+  "./local-net.js",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./icon.svg",

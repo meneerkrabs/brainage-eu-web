@@ -19,6 +19,7 @@ import {
   EXPECTED_ROM_CODE,
   parseNdsHeader,
 } from "./nds-header.js";
+import { createLocalNet } from "./local-net.js";
 
 /* -------------------------------------------------------------------- utils */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -378,6 +379,7 @@ const gateVisible = () => !state.rom || state.gateOpen;
 /* ----------------------------------------------------------- runtime state */
 let expectedRomSha = EXPECTED_ROM_SHA256;
 let wasmMod = null;
+const localNet = createLocalNet();
 let romHeapPtr = 0;
 let currentRomBytes = null;
 let running = false;
@@ -2576,6 +2578,7 @@ function startLoop() {
         frameAccumMs -= DS_FRAME_MS;
         flushNextTouchForFrame();
         wasmMod._web_step_frame();
+        localNet.stepFrame(wasmMod);
         checkSramDirtyAfterStep();
         pumpAudioFrame();
         steps++;
@@ -2664,6 +2667,7 @@ async function mountAndBootRom(romBytes, romMeta, { showToast = false } = {}) {
     wasmMod._web_set_language(langIds.includes(langVal) ? langVal : 2);
   }
   wasmMod._web_boot();
+  localNet.attachWasm(wasmMod);
   wasmMod._web_set_mic_enabled(state.mic === "active" ? 1 : 0);
   syncKeysToWasm();
   resetAudioRing();
@@ -2846,6 +2850,7 @@ function stepFrame() {
   try {
     flushNextTouchForFrame();
     wasmMod._web_step_frame();
+    localNet.stepFrame(wasmMod);
     checkSramDirtyAfterStep();
     renderScreens();
     updateInspector(true);
