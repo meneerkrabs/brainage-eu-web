@@ -42,6 +42,7 @@ The upstream `brainage-decomp-web` (24 December 2026) hardcodes the USA `ANDE` r
 - **Word Colour (Stroop):** the scene loads the language-neutral `CalculationR_ch.cmp` background (not the calculation exercise's `_<lang>_ch` variant), restoring the white board and coloured words.
 - **Download Play (Descarga DS):** the title now sets `g_KawashimaHostSpecialFlag` to 1, so scene 8 uses the EU asset pack `Com_HomeR_EU_*.cmp` plus `Com_HomeR_EU.NCER/NANR`. The language-tag rule leaves the base `Com_HomeR_EU_ch.cmp` tile bank (the grey shadow tiles) untouched. Without these two changes the sprite cells and tile banks do not match and black fragments appear under the cards.
 - **Boot splash (Logo/Copyright):** the logo scenes load `Logo_ch.cmp` as the shared base tile bank at offset 0 and `Logo_<lang>_ch.cmp` separately at offset 0x5000. The generic `_ch.` language rule rewrote `Logo_ch.cmp` to `Logo_<lang>_ch.cmp`, overwriting the base bank with the wrong artwork and scrambling the loading-screen quote into fragments and `x` rows. `Logo_ch.cmp` now stays unremapped; the loading screen is clean in all six languages.
+- **Sudoku button captions:** the localised corner buttons (Salir / Rehacer / Atrás / Corregir and their equivalents) are in `Sudoku_fwd_<lang>_ch.cmp`, which the ANDE code never loads. Like the European ARM9, `SudokuScene_InitScene` now copies its twelve label chunks into the main OBJ bank and loads the whole file as the second half of the sub OBJ bank.
 
 ## Verified
 

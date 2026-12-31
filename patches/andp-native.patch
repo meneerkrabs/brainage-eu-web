@@ -1045,3 +1045,30 @@ index 13601ba..d5a5142 100644
      }
  }
  
+diff --git a/src/decomp/game/sudoku_scene_init.cpp b/src/decomp/game/sudoku_scene_init.cpp
+index 9bdebaa..12cbcd8 100644
+--- a/src/decomp/game/sudoku_scene_init.cpp
++++ b/src/decomp/game/sudoku_scene_init.cpp
+@@ -127,6 +127,22 @@ void SudokuScene_InitScene(SudokuScene *s, u8 flag) {
+     SpriteGroup_LoadSlot(&s->spriteGroup, 0, 0, data_020cb73c, data_020cb758);
+     FileLoader_LoadWithCallback(data_020cb774, (void *)GXS_LoadOBJ, 0, 0, 0);
+     SpriteGroup_LoadSlot(&s->spriteGroup, 1, 0, data_020cb794, data_020cb7b0);
++    /* EU build: the localised button captions (Salir / Rehacer / Atrás /
++     * Corregir instead of Quit / Undo / Zoom Out / Erase) live in
++     * Sudoku_fwd_<lang>_ch.cmp, the localised second half of the SudokuBG OBJ
++     * bank. Like the EU ARM9, patch the main OBJ bank with only the twelve
++     * 0x280-byte label chunks (buffer 0x1000.., stride 0x400 -> OBJ 0x5000..)
++     * so the zoomed view keeps the rest of Sudoku_ch.cmp, and replace the whole
++     * second half of the sub OBJ bank used by the board-overview buttons. */
++    {
++        void *buf = AppHeap_AllocArray(0x4000);
++        FileLoader_ReadToBuffer(Locale_FormatAssetPath("/data/Sudoku/Sudoku_fwd_%c_ch.cmp", -1), buf, 0x4000, 0);
++        for (s32 j = 4, off = 0x1000; j < 16; j++, off += 0x400) {
++            MIi_CpuCopyFast((u8 *)buf + off, (u8 *)G2_GetOBJCharPtr() + 0x4000 + off, 0x280);
++        }
++        GXS_LoadOBJ(buf, 0x4000, 0x4000);
++        AppHeap_FreeArray(buf);
++    }
+ 
+     if (s->isCleared != 0) {
+         u8 *buf = (u8 *)AppHeap_AllocArray(0x800);

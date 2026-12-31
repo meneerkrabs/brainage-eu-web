@@ -89,6 +89,10 @@ Scene 8 (`SCENE_WIRELESS_MENU`) has two asset branches in the decompiled code, s
 
 The title scene originally reset the flag to 0, so the ANDE code loaded US assets against EU files. The EU build sets it to 1 in title init. `Com_HomeR_EU_ch.cmp` is a base tile bank (160 tiles) holding the flat grey shadow tiles (tile 44 is colour index 11 throughout; rows at +32 update in 2D OBJ mapping) and must not be locale-remapped. The generic `_ch.` insertion rule used to rewrite it to `Com_HomeR_EU_<lang>_ch.cmp`, overwriting the base bank with the localised card art; that is what produced the black dashed strips under the three cards. `try_eu_lang_path` now skips insertion when the tag before `_ch.` is an uppercase token such as `_EU` (`upper_tag`). Result: three rounded cards, Cálculo 30: Duelo / Demo / Descargar sudoku, with flat grey shadows; top screen message stays clean. Verified in Spanish on 27 Dec 2026.
 
+## Sudoku button captions
+
+The ANDE banks `Sudoku_ch.cmp` (main OBJ) and `SudokuBG_ch.cmp` (sub OBJ) contain English captions. ANDP adds `Sudoku_fwd_<lang>_ch.cmp` (0x4000 bytes; the English one equals `SudokuBG_ch.cmp[0x4000:]`). The ANDP ARM9 scene init (around `0x02047840`) loads it, copies 0x280 bytes per 0x400 from buffer offset 0x1000 (12 rows) into main OBJ at 0x5000 onwards, and loads all 0x4000 bytes into sub OBJ at 0x4000. `SudokuScene_InitScene` does the same.
+
 ## Build
 
 ```sh
