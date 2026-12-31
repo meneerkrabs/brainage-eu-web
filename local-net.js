@@ -1,9 +1,10 @@
 /**
  * Local Wi-Fi Calculation Battle for Brain Age EU web port.
  *
- * Pure browser WebRTC DataChannel with manual offer/answer exchange and host
- * candidates only: no Worker, no TURN, no STUN, no internet required once the
- * page is loaded. Both devices must be on the same LAN (AP isolation off).
+ * Pure browser WebRTC DataChannel with manual offer/answer exchange:
+ * no Worker, no TURN. Same-LAN host candidates connect directly; optional
+ * Cloudflare STUN is only included as a fallback when browsers hide LAN IPs
+ * behind unresolved mDNS candidates.
  *
  * The DS game's WhComm seam is virtualised by src/platform/web_net.c; this
  * module starts the same native 2-player VS Calc flow and forwards the tiny
@@ -40,7 +41,7 @@ function decodeSignal(text) {
   return obj;
 }
 
-function waitIceComplete(pc, timeoutMs = 1800) {
+function waitIceComplete(pc, timeoutMs = 2600) {
   if (pc.iceGatheringState === "complete") return Promise.resolve();
   return new Promise((resolve) => {
     let done = false;
@@ -219,7 +220,7 @@ export function createLocalNet() {
   }
 
   function makePeer() {
-    const pc = new RTCPeerConnection({ iceServers: [] });
+    const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }] });
     pc.onconnectionstatechange = () => {
       if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
         setStatus("Verbinding mislukt. Zelfde wifi? Client-isolatie uit?", "err");
@@ -452,7 +453,7 @@ export function createLocalNet() {
 
         <div class="ln-row">
           <button type="button" class="ln-btn warn" id="ln-stop" hidden>Duel stoppen</button>
-          <span style="font-size:.72rem;opacity:.7">Alleen lokaal netwerk (WebRTC host-candidates, geen server/TURN).</span>
+          <span style="font-size:.72rem;opacity:.7">WebRTC P2P op je netwerk · geen Worker/TURN · Cloudflare STUN als fallback</span>
         </div>
       </div>`;
     document.body.appendChild(wrap);
