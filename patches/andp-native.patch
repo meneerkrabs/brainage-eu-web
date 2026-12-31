@@ -682,7 +682,7 @@ index 5f97f58..8dce7fc 100644
  const SHELL_PATHS = [
    "./",
 diff --git a/src/platform/hle/hle_fs.c b/src/platform/hle/hle_fs.c
-index deb1dc5..c92871d 100644
+index deb1dc5..a5c5dfc 100644
 --- a/src/platform/hle/hle_fs.c
 +++ b/src/platform/hle/hle_fs.c
 @@ -69,6 +69,56 @@ static int ascii_eq_nocase(const char *a, const char *b, size_t len) {
@@ -759,7 +759,7 @@ index deb1dc5..c92871d 100644
  const char *hle_fs_get_recent_path(uint32_t idx) {
      uint32_t total = hle_fs_get_recent_count();
      if (idx >= total) {
-@@ -326,6 +386,139 @@ void FS_InitFile(void *file_ctx) {
+@@ -326,6 +386,180 @@ void FS_InitFile(void *file_ctx) {
      }
  }
  
@@ -801,6 +801,47 @@ index deb1dc5..c92871d 100644
 +    size_t o = 0, i = 0;
 +    int changed = 0;
 +    size_t lr = strlen(rel);
++
++    /* Calculation game: neutral base bank at OBJ offset 0 and localized at 0x6000. */
++    if (lr == sizeof("/data/Calculation/Calculation_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Calculation/Calculation_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* Quiz/interview screens load Quiz_ch.cmp as the shared base bank at OBJ
++     * offset 0 and BG2 char offset 0, with localized sheets at 0x5000. */
++    if (lr == sizeof("/data/Menu/Quiz/Quiz_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/Quiz/Quiz_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* Time confirmation loads File_Time_ch.cmp as the shared base bank at BG0
++     * char offset 0 and OBJ offset 0; localized sheets sit at 0x2800/0x7000. */
++    if (lr == sizeof("/data/Menu/File/File_Time_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/File/File_Time_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* Stamp check loads Cld_Check_ch.cmp as the shared base bank at OBJ offset
++     * 0, with the localized glyph sheet at 0x6000. */
++    if (lr == sizeof("/data/Calendar/Cld_Check_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Calendar/Cld_Check_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* Signature entry loads File_User_ch.cmp as the shared base bank at BG0
++     * char offset 0, with localized sheets at 0x3800/0x7000. */
++    if (lr == sizeof("/data/Menu/File/File_User_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/File/File_User_ch.cmp", lr) == 0) {
++        return 0;
++    }
++
++    /* Option erase loads Opt_Setup_ch.cmp as the shared base bank at OBJ
++     * offset 0x4000; localized sheets load at 0 and 0x7000. */
++    if (lr == sizeof("/data/Menu/Option/Opt_Setup_ch.cmp") - 1 &&
++        memcmp(rel, "/data/Menu/Option/Opt_Setup_ch.cmp", lr) == 0) {
++        return 0;
++    }
 +
 +    /* The EU Stroop scene loads the language-neutral CalculationR background
 +     * (clean white board); the _<lang>_ch variants belong to the calculation game. */
@@ -899,7 +940,7 @@ index deb1dc5..c92871d 100644
  int32_t FS_OpenFile(void *file_ctx, const char *path) {
      uint32_t *words = (uint32_t *)file_ctx;
      const NitroFsArchive *arc = &g_rom_arc;
-@@ -367,15 +560,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
+@@ -367,15 +601,34 @@ int32_t FS_OpenFile(void *file_ctx, const char *path) {
          return 0;
      }
  
