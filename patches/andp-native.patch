@@ -268,9 +268,44 @@ index a40be86..6f4d7d4 100644
              p += sprintf(p, data_020cc824, i + 1, s->strTbl[i]) + 1;
              s->f2e++;
 diff --git a/src/decomp/game/kawashima_scene_render.c b/src/decomp/game/kawashima_scene_render.c
-index 51f492f..a539b41 100644
+index 51f492f..1949857 100644
 --- a/src/decomp/game/kawashima_scene_render.c
 +++ b/src/decomp/game/kawashima_scene_render.c
+@@ -187,7 +187,7 @@ void KawashimaScene_RenderSprites(GameScene5AFEC *self) {
+     case 0x84:
+         if (self->f6bc == 1) {
+             if (self->fea0 == 0x42) {
+-                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 0x1e : 0x1f) : 0x1d);
++                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 0x25 : 0x26) : 0x24);
+             } else if (self->fea0 == 0x80 || self->fea0 == 0x81) {
+                 SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 1 : 0) : 0);
+             } else if (self->fea0 == 0x82 || self->fea0 == 0x83) {
+@@ -195,14 +195,14 @@ void KawashimaScene_RenderSprites(GameScene5AFEC *self) {
+             } else if (self->fea0 == 0x84) {
+                 SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 10 : 9) : 9);
+             } else {
+-                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 0x18 : 0x19) : 0x17);
++                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 0 ? (self->f6d4 != 0 ? 0x1c : 0x1d) : 0x1b);
+             }
+             self->f258 = 0x90000;
+             self->f25c = 0x60000;
+             Scene_SetActive(self, self->f6c4 == 0);
+             SpriteGroup_SubmitSprite(self);
+             if (self->fea0 == 0x42) {
+-                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 0x21 : 0x22) : 0x20);
++                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 0x28 : 0x29) : 0x27);
+             } else if (self->fea0 == 0x80 || self->fea0 == 0x81) {
+                 SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 3 : 2) : 2);
+             } else if (self->fea0 == 0x82 || self->fea0 == 0x83) {
+@@ -210,7 +210,7 @@ void KawashimaScene_RenderSprites(GameScene5AFEC *self) {
+             } else if (self->fea0 == 0x84) {
+                 SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 13 : 12) : 12);
+             } else {
+-                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 0x1b : 0x1c) : 0x1a);
++                SpriteGroup_SelectSprite(self, 1, 0, self->f6c4 == 1 ? (self->f6d4 != 0 ? 0x1f : 0x20) : 0x1e);
+             }
+             self->f258 = 0x50000;
+             self->f25c = 0x60000;
 @@ -399,6 +399,13 @@ void KawashimaScene_RenderSprites(GameScene5AFEC *self) {
          }
      }
