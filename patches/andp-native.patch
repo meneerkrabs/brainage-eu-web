@@ -1013,6 +1013,33 @@ index deb1dc5..a5c5dfc 100644
      return 1;
  }
  
+diff --git a/src/platform/hle/hle_mic.c b/src/platform/hle/hle_mic.c
+index 40d8cd7..62b3e9d 100644
+--- a/src/platform/hle/hle_mic.c
++++ b/src/platform/hle/hle_mic.c
+@@ -309,6 +309,22 @@ void hle_mic_asr_start(const void *worker_args) {
+         }
+     }
+ 
++    /* Prime the capture ring with ~0.19 s of silence. The ASR endpoint
++       detector latches its noise floor from the first frames of a session;
++       if the session starts mid-speech (or with continuous noise) it treats
++       everything as background and never raises a speech event. */
++    {
++        const uint32_t prime_samples = 2048u;
++        uint32_t prime_bytes = prime_samples * 2u;
++        if (g_mic_cfg.buffer && prime_bytes < g_mic_cfg.size) {
++            uint8_t *pb = (uint8_t *)g_mic_cfg.buffer;
++            uint32_t i;
++            for (i = 0; i < prime_bytes; i++) pb[i] = 0;
++            g_mic_write_off = prime_bytes;
++            g_mic_last_addr = (uint32_t)(uintptr_t)pb + prime_bytes - 2u;
++        }
++    }
++
+     data_020e60f0 = 1;
+     g_asr_callback = cb;
+     g_asr_status = status;
 diff --git a/src/platform/ppu2d.c b/src/platform/ppu2d.c
 index a2d650d..ce0ded5 100644
 --- a/src/platform/ppu2d.c

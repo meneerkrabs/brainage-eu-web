@@ -411,6 +411,7 @@ let micSource = null;
 let micNode = null;
 let micHeapPtr = 0;
 let micWorkletLoaded = false;
+let micCtx = null;
 
 /* ---- High-Frequency Stylus & Touch Queue State ---- */
 let activePointerId = null;
@@ -1807,6 +1808,14 @@ async function disableMic(nextState = "off") {
     }
     micSource = null;
   }
+  if (micCtx && micCtx !== audioCtx) {
+    try {
+      micCtx.close();
+    } catch {
+      /* ignore */
+    }
+  }
+  micCtx = null;
   if (micStream) {
     for (const t of micStream.getTracks()) t.stop();
     micStream = null;
@@ -1842,17 +1851,43 @@ async function enableMic() {
         autoGainControl: false,
       },
     });
-    if (!micWorkletLoaded) {
-      await audioCtx.audioWorklet.addModule(new URL("./mic-worklet.js", import.meta.url).href);
-      micWorkletLoaded = true;
+    const targetRate = wasmMod ? wasmMod._web_get_mic_sample_rate() || 11025 : 11025;
+    micCtx = null;
+    try {
+      const preferred = new (window.AudioContext || window.webkitAudioContext)({
+        sampleRate: targetRate,
+      });
+      if (preferred.sampleRate === targetRate) {
+        micCtx = preferred;
+      } else {
+        preferred.close().catch(() => {});
+      }
+    } catch {
+      micCtx = null;
     }
-    micSource = audioCtx.createMediaStreamSource(micStream);
-    micNode = new AudioWorkletNode(audioCtx, "brainage-mic-processor", {
+    if (!micCtx) micCtx = audioCtx;
+    if (micCtx === audioCtx) {
+      if (!micWorkletLoaded) {
+        await audioCtx.audioWorklet.addModule(new URL("./mic-worklet.js", import.meta.url).href);
+        micWorkletLoaded = true;
+      }
+    } else if (!micCtx.__micWorkletLoaded) {
+      await micCtx.audioWorklet.addModule(new URL("./mic-worklet.js", import.meta.url).href);
+      micCtx.__micWorkletLoaded = true;
+    }
+    if (micCtx.state === "suspended") {
+      try {
+        await micCtx.resume();
+      } catch {
+        /* resume will retry on the next gesture */
+      }
+    }
+    micSource = micCtx.createMediaStreamSource(micStream);
+    micNode = new AudioWorkletNode(micCtx, "brainage-mic-processor", {
       numberOfInputs: 1,
       numberOfOutputs: 0,
       channelCount: 1,
     });
-    const targetRate = wasmMod ? wasmMod._web_get_mic_sample_rate() || 11025 : 11025;
     micNode.port.postMessage({ type: "rate", value: targetRate });
     micNode.port.onmessage = (ev) => {
       const msg = ev.data;
